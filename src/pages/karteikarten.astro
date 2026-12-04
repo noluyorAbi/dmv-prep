@@ -184,7 +184,14 @@ const signData = signCards.map(({ svg: _svg, ...rest }) => rest);
 
   // swipe left/right on touch screens
   let x0: number | null = null;
-  card.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+  // End of the last swipe. A click right after it belongs to the swipe and must not flip the new
+  // card. Most swipes end without a click, so the next pointerdown (a new gesture) clears it, and
+  // the time limit covers a later keyboard click, which comes without a pointerdown.
+  let swipedAt = -Infinity;
+  card.addEventListener('pointerdown', (e) => {
+    swipedAt = -Infinity;
+    if (e.pointerType !== 'mouse') x0 = e.clientX;
+  });
   card.addEventListener('pointerup', (e) => {
     if (x0 === null) return;
     const dx = e.clientX - x0;
@@ -192,14 +199,13 @@ const signData = signCards.map(({ svg: _svg, ...rest }) => rest);
     if (Math.abs(dx) > 60) {
       e.preventDefault();
       go(dx < 0 ? 1 : -1);
-      card.dataset.swiped = '1';
+      swipedAt = performance.now();
     }
   });
   card.addEventListener('click', (e) => {
-    if (card.dataset.swiped) {
-      delete card.dataset.swiped;
+    if (performance.now() - swipedAt < 400) {
+      swipedAt = -Infinity;
       e.stopImmediatePropagation();
-      card.classList.remove('is-flipped');
     }
   }, { capture: true });
 
