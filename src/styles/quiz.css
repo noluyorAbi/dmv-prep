@@ -242,7 +242,12 @@
 }
 
 .opt.is-locked:not(.is-correct):not(.is-wrong) {
-  opacity: 0.55;
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+.opt.is-locked:not(.is-correct):not(.is-wrong) .opt__en {
+  color: var(--text-2);
 }
 
 .opt.is-correct {
@@ -532,6 +537,20 @@
   font-size: 1.25rem;
   color: var(--text-3);
   font-weight: 700;
+}
+
+@media (max-height: 520px) {
+  .quiz__actions {
+    bottom: 8px;
+  }
+
+  body:has(.quiz) .tabbar {
+    display: none;
+  }
+
+  body:has(.quiz) .topbar {
+    position: static;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

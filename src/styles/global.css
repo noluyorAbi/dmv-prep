@@ -15,6 +15,7 @@
   --surface-3: oklch(0.935 0.008 250);
   --border: oklch(0.9 0.008 250);
   --border-strong: oklch(0.82 0.01 250);
+  --control-border: oklch(0.58 0.015 258);
   --text: oklch(0.23 0.02 258);
   --text-2: oklch(0.4 0.02 258);
   --text-3: oklch(0.5 0.016 258);
@@ -60,6 +61,7 @@
   --surface-3: oklch(0.285 0.014 258);
   --border: oklch(0.3 0.013 258);
   --border-strong: oklch(0.38 0.014 258);
+  --control-border: oklch(0.64 0.015 258);
   --text: oklch(0.955 0.004 258);
   --text-2: oklch(0.82 0.01 258);
   --text-3: oklch(0.7 0.012 258);
@@ -90,6 +92,13 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px);
+}
+
+@media (min-width: 900px) {
+  html {
+    scroll-padding-bottom: 24px;
+  }
 }
 
 body {
@@ -355,7 +364,8 @@ a.card:active {
   font-size: 1rem;
   line-height: 1.2;
   text-decoration: none;
-  white-space: nowrap;
+  text-align: center;
+  text-wrap: balance;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
@@ -368,6 +378,11 @@ a.card:active {
 .btn:active {
   transform: scale(0.97);
   transition-duration: 80ms;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  color: var(--btn-fg);
 }
 
 .btn--primary {
@@ -591,7 +606,7 @@ details.disclosure > .disclosure__body > * + * {
   margin: 0;
   width: 24px;
   height: 24px;
-  border: 2px solid var(--border-strong);
+  border: 2px solid var(--control-border);
   border-radius: 8px;
   display: grid;
   place-items: center;

@@ -66,7 +66,6 @@ import '../styles/quiz.css';
 </Base>
 
 <script>
-  import { BANK, BY_ID } from '../data/bank';
   import { EXAM } from '../data/exam';
   import { TOPICS, TOPIC_BY_ID } from '../data/topics';
   import type { Question } from '../lib/types';
@@ -85,8 +84,8 @@ import '../styles/quiz.css';
   renderHistory();
 
   /** Round-robin across topics in random order, so every topic is represented. */
-  function draw(n: number): Question[] {
-    const pools = shuffle(TOPICS.map((t) => shuffle(BANK.filter((q) => q.topic === t.id))));
+  function draw(bank: readonly Question[], n: number): Question[] {
+    const pools = shuffle(TOPICS.map((t) => shuffle(bank.filter((q) => q.topic === t.id))));
     const out: Question[] = [];
     while (out.length < n && pools.some((p) => p.length)) {
       for (const pool of pools) {
@@ -98,17 +97,22 @@ import '../styles/quiz.css';
     return shuffle(out);
   }
 
-  setup.addEventListener('submit', (e) => {
+  setup.addEventListener('submit', async (e) => {
     e.preventDefault();
+    // the question bank is only needed once the exam starts
+    const { BANK } = await import('../data/bank');
     const format = (setup.elements.namedItem('format') as RadioNodeList).value === 'minor' ? EXAM.minor : EXAM.adult;
     const timer = (setup.elements.namedItem('timer') as HTMLInputElement).checked;
     const de = (setup.elements.namedItem('de') as HTMLInputElement).checked;
     setSettings({ timer, de, examLen: format.questions === 46 ? 46 : 36 });
-    const questions = draw(Math.min(format.questions, BANK.length));
+    const questions = draw(BANK, Math.min(format.questions, BANK.length));
     // exact threshold for the full format; scaled (rounded up) only if the bank were smaller
     const need = questions.length === format.questions ? format.pass : Math.ceil((format.pass * questions.length) / format.questions - 1e-9);
     const stage = document.createElement('div');
-    root.replaceChildren(stage);
+    const title = document.createElement('h1');
+    title.className = 'sr-only';
+    title.textContent = 'Prüfungssimulation';
+    root.replaceChildren(title, stage);
     const quiz = new Quiz({
       root: stage,
       questions,
@@ -127,8 +131,9 @@ import '../styles/quiz.css';
     const correct = log.filter((l) => l.correct).length;
     const passed = correct >= need;
     const topics: ExamRecord['topics'] = {};
+    const byId = new Map(questions.map((q) => [q.id, q]));
     for (const l of log) {
-      const q = BY_ID.get(l.id);
+      const q = byId.get(l.id);
       if (!q) continue;
       const t = (topics[q.topic] ??= [0, 0]);
       t[1] += 1;
@@ -184,7 +189,7 @@ import '../styles/quiz.css';
         wrong.length
           ? `<section class="section" aria-labelledby="wrong-title"><h2 id="wrong-title">Deine Fehler (${wrong.length})</h2><div class="stack" style="--gap:8px">${wrong
               .map((l) => {
-                const q = BY_ID.get(l.id);
+                const q = byId.get(l.id);
                 return q ? reviewItemHtml(q, l.chosen, showDe) : '';
               })
               .join('')}</div></section>`
@@ -295,7 +300,7 @@ import '../styles/quiz.css';
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    border: 2px solid var(--border-strong);
+    border: 2px solid var(--control-border);
     background: var(--surface);
     display: grid;
     place-items: center;
@@ -364,19 +369,19 @@ import '../styles/quiz.css';
     height: 26px;
     border-radius: 999px;
     background: var(--surface-3);
-    border: 1px solid var(--border-strong);
+    border: 2px solid var(--control-border);
     transition: background-color var(--t) var(--ease-out);
   }
 
   .toggle__track span {
     position: absolute;
-    top: 2px;
-    left: 2px;
+    top: 1px;
+    left: 1px;
     width: 20px;
     height: 20px;
     border-radius: 50%;
     background: var(--surface);
-    box-shadow: 0 1px 2px oklch(0 0 0 / 0.2);
+    box-shadow: 0 0 0 1px var(--control-border), 0 1px 2px oklch(0 0 0 / 0.2);
     transition: transform var(--t) var(--ease-out);
   }
 

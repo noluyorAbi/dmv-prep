@@ -26,13 +26,18 @@ const { group, items, label } = Astro.props;
     {items.map((item) => (
       <li>
         <label class="check">
-          <input type="checkbox" data-check={`${group}:${item.id}`} />
+          <input
+            type="checkbox"
+            data-check={`${group}:${item.id}`}
+            aria-labelledby={`${group}-${item.id}-t`}
+            aria-describedby={item.body ? `${group}-${item.id}-b` : undefined}
+          />
           <span>
-            <span class="check__title">
+            <span class="check__title" id={`${group}-${item.id}-t`}>
               {item.title}
               {item.tag && <span class={item.tag === 'Pflicht' ? 'tag-required' : 'tag-optional'}>{item.tag}</span>}
             </span>
-            {item.body && <span class="check__body" set:html={item.body} />}
+            {item.body && <span class="check__body" id={`${group}-${item.id}-b`} set:html={item.body} />}
           </span>
         </label>
       </li>

@@ -17,7 +17,8 @@ interface Props {
 
 const { title, description, rawTitle = false, noindex = false, narrow = false } = Astro.props;
 const SITE_NAME = 'DMV Prep Kalifornien';
-const fullTitle = rawTitle ? title : `${title} | ${SITE_NAME}`;
+// keep titles short enough for search results: drop the suffix when it would pass 60 characters
+const fullTitle = rawTitle || title.length + SITE_NAME.length + 3 > 60 ? title : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 const path = Astro.url.pathname;
@@ -40,7 +41,7 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#f7f8fa" />
     <meta name="color-scheme" content="light dark" />
@@ -54,7 +55,7 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     <meta property="og:locale" content="de_DE" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -64,23 +65,23 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <Font cssVariable="--font-overpass" preload />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    {path === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: SITE_NAME,
       url: new URL('/', Astro.site).href,
       inLanguage: 'de',
       description: 'Inoffizielle Lernhilfe für den California DMV Knowledge Test und die Fahrprüfung, auf Deutsch mit englischen Originalfragen.',
-    })} />
+    })} />}
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
     <header class="topbar">
       <div class="topbar__inner">
-        <a class="brand" href="/" aria-label="DMV Prep Kalifornien, zur Startseite">
+        <a class="brand" href="/">
           <Logo />
-          <span class="brand__text"><span class="brand__name">DMV Prep</span><span class="brand__sub">Kalifornien</span></span>
+          <span class="brand__text"><span class="brand__name">DMV Prep</span> <span class="brand__sub">Kalifornien</span><span class="sr-only">, zur Startseite</span></span>
         </a>
         <nav class="desktop-nav" aria-label="Hauptnavigation">
           {PRIMARY.slice(1).map((item) => (
@@ -92,7 +93,7 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
           {PRACTICE.map((item) => (
             <a href={item.href} class="desktop-nav__link" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
           ))}
-          <button class="desktop-nav__link desktop-nav__more" type="button" popovertarget="more-menu" aria-haspopup="true">
+          <button class="desktop-nav__link desktop-nav__more" type="button" popovertarget="more-menu">
             Ratgeber
             <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
@@ -133,13 +134,14 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
           <span class="tabbar__label">{item.short ?? item.label}</span>
         </a>
       ))}
-      <button class="tabbar__item" type="button" popovertarget="more-menu" aria-haspopup="true">
+      <button class="tabbar__item" type="button" popovertarget="more-menu">
         <span class="tabbar__icon"><Icon name="menu" /></span>
         <span class="tabbar__label">Mehr</span>
       </button>
     </nav>
 
-    <div id="more-menu" popover class="more-menu" aria-label="Weitere Bereiche">
+    <div id="more-menu" popover class="more-menu">
+      <nav aria-label="Weitere Bereiche">
       <div class="more-menu__head">
         <p class="eyebrow">Mehr</p>
         <button class="icon-btn" type="button" popovertarget="more-menu" popovertargetaction="hide" aria-label="Menü schließen">
@@ -168,6 +170,7 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
           </li>
         ))}
       </ul>
+      </nav>
     </div>
 
     <script>
@@ -181,7 +184,6 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
       const syncToggle = () => {
         const dark = effectiveTheme() === 'dark';
         toggle?.setAttribute('aria-label', dark ? 'Helles Design einschalten' : 'Dunkles Design einschalten');
-        toggle?.setAttribute('aria-pressed', String(dark));
       };
       syncToggle();
       document.addEventListener('themechange', syncToggle);

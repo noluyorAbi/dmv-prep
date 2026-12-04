@@ -25,7 +25,7 @@ const questions = questionsFor(topic.id);
 <Base
   narrow
   title={`${topic.de} (${topic.en})`}
-  description={`${questions.length} Übungsfragen zum Thema ${topic.de} (${topic.en}) für den California DMV Knowledge Test: ${topic.blurb}`}
+  description={`${questions.length} Fragen zu ${topic.de} (${topic.en}) für den DMV Knowledge Test. ${topic.blurb}`}
 >
   <nav class="crumbs small" aria-label="Brotkrumen">
     <a href="/lernen/">Lernen</a><span aria-hidden="true">/</span><span aria-current="page">{topic.de}</span>
@@ -57,7 +57,7 @@ const questions = questionsFor(topic.id);
 
   <section class="section" aria-labelledby="all-title">
     <details class="disclosure study">
-      <summary><span id="all-title">Alle {questions.length} Fragen mit Lösungen ansehen</span></summary>
+      <summary><h2 class="study__title" id="all-title">Alle {questions.length} Fragen mit Lösungen ansehen</h2></summary>
       <div class="disclosure__body">
         <p class="small muted">Zum Nachlesen. Zum Lernen besser erst selbst antworten, dann hier vergleichen.</p>
         <div class="stack" style="--gap: 8px">
@@ -182,6 +182,11 @@ const questions = questionsFor(topic.id);
     .start__actions .btn {
       flex: 1 1 100%;
     }
+  }
+
+  .study__title {
+    font-size: 1rem;
+    letter-spacing: 0;
   }
 
   .pager {

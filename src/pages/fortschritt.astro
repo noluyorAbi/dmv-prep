@@ -32,7 +32,17 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
     <section class="section" aria-labelledby="topics-title">
       <h2 id="topics-title">Nach Thema</h2>
       <p class="small muted">Sortiert nach Handlungsbedarf. „Sicher“ heißt: zuletzt richtig beantwortet.</p>
-      <ul class="tstats" data-tstats></ul>
+      <ul class="tstats" data-tstats>
+        {TOPICS.map((t) => (
+          <li>
+            <a class="tstat" href={`/lernen/${t.id}/`}>
+              <span class="tstat__name">{t.de}</span>
+              <span class="tstat__val num">0/{ids[t.id]!.length} sicher</span>
+              <span class="meter meter--ok" aria-hidden="true"><span style="--p:0"></span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section class="section" aria-labelledby="exams-title">
@@ -475,7 +485,7 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
     margin: 0;
     border-radius: 999px;
     background: var(--surface-3);
-    border: 1px solid var(--border-strong);
+    border: 2px solid var(--control-border);
     cursor: pointer;
     transition: background-color var(--t) var(--ease-out);
   }
@@ -483,13 +493,13 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
   .switch::after {
     content: '';
     position: absolute;
-    top: 3px;
-    left: 3px;
+    top: 2px;
+    left: 2px;
     width: 20px;
     height: 20px;
     border-radius: 50%;
     background: var(--surface);
-    box-shadow: 0 1px 2px oklch(0 0 0 / 0.25);
+    box-shadow: 0 0 0 1px var(--control-border), 0 1px 2px oklch(0 0 0 / 0.25);
     transition: transform var(--t) var(--ease-out);
   }
 

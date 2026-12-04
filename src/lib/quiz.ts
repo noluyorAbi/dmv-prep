@@ -40,8 +40,8 @@ const ICON_BOOK =
 
 export function refLine(q: Question): string {
   const { section, heading } = q.ref;
-  if (!heading || heading === section) return esc(section);
-  return `${esc(section)}, <span lang="en">${esc(heading)}</span>`;
+  if (!heading || heading === section) return `<span lang="en">${esc(section)}</span>`;
+  return `<span lang="en">${esc(section)}</span>, <span lang="en">${esc(heading)}</span>`;
 }
 
 /** Static review block for a question (used on result screens and study lists). */
@@ -109,9 +109,9 @@ export class Quiz {
         <div class="quiz__bar">
           <p class="quiz__count num" aria-live="off"></p>
           <div class="quiz__meta">
-            ${this.cfg.timer ? '<span class="chip num quiz__clock" aria-label="Verstrichene Zeit">0:00</span>' : ''}
-            ${!isExam ? '<span class="quiz__score num" aria-label="Zwischenstand"></span>' : ''}
-            <button type="button" class="chip chip--btn quiz__de" aria-pressed="${this.showDe}" title="Deutsche Übersetzung ein- oder ausblenden">DE</button>
+            ${this.cfg.timer ? '<span class="chip num"><span class="sr-only">Verstrichene Zeit: </span><span class="quiz__clock">0:00</span></span>' : ''}
+            ${!isExam ? '<span class="quiz__score num"></span>' : ''}
+            <button type="button" class="chip chip--btn quiz__de" aria-pressed="${this.showDe}" aria-label="Deutsche Übersetzung anzeigen" title="Deutsche Übersetzung ein- oder ausblenden">DE</button>
           </div>
         </div>
         <div class="meter quiz__meter" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${questions.length}" aria-valuenow="0"><span></span></div>
@@ -146,6 +146,14 @@ export class Quiz {
     }
     this.started = performance.now();
     this.render(false);
+    this.focusQuestion();
+  }
+
+  private focusQuestion(): void {
+    const heading = this.els.stage.querySelector<HTMLElement>('.qcard__q');
+    if (!heading) return;
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
   }
 
   destroy(): void {
@@ -165,6 +173,7 @@ export class Quiz {
     this.perm = shuffle([0, 1, 2]);
     this.selected = null;
     this.answered = false;
+    this.els.live.textContent = '';
     const isExam = this.cfg.mode === 'exam';
     const topic = TOPIC_BY_ID[q.topic];
 
@@ -178,9 +187,9 @@ export class Quiz {
       .map((orig, d) => {
         const o = q.options[orig]!;
         return `<button type="button" class="opt" data-d="${d}">
-          <span class="opt__key" aria-hidden="true">${KEYS[d]}</span>
+          <span class="opt__key"><span class="sr-only">Antwort </span>${KEYS[d]}<span class="sr-only">: </span></span>
           <span class="opt__text"><span class="opt__en" lang="en">${esc(o.en)}</span><span class="opt__de"${this.showDe ? '' : ' hidden'}>${esc(o.de)}</span></span>
-          <span class="opt__mark" aria-hidden="true"></span>
+          <span class="opt__mark"></span>
         </button>`;
       })
       .join('');
@@ -240,12 +249,11 @@ export class Quiz {
       b.classList.add('is-locked');
       if (d === rightDisplay) {
         b.classList.add('is-correct');
-        b.querySelector('.opt__mark')!.innerHTML = ICON_CHECK;
+        b.querySelector('.opt__mark')!.innerHTML = `${ICON_CHECK}<span class="sr-only">${d === display ? 'Deine Antwort, richtig' : 'Richtige Antwort'}</span>`;
       } else if (d === display) {
         b.classList.add('is-wrong');
-        b.querySelector('.opt__mark')!.innerHTML = ICON_X;
+        b.querySelector('.opt__mark')!.innerHTML = `${ICON_X}<span class="sr-only">Deine Antwort, falsch</span>`;
       }
-      if (d === display) b.setAttribute('aria-describedby', 'fb-verdict');
     });
 
     const right = q.options[q.answer]!;
@@ -258,7 +266,9 @@ export class Quiz {
       <p class="fb__ref">${ICON_BOOK}<span>Handbuch: ${refLine(q)}</span></p>`;
     fb.hidden = false;
 
-    this.els.live.textContent = correct ? 'Richtig.' : `Falsch. Richtig ist ${KEYS[rightDisplay]}: ${right.en}`;
+    this.els.live.innerHTML = correct
+      ? 'Richtig.'
+      : `Falsch. Richtig ist ${KEYS[rightDisplay]}: <span lang="en">${esc(right.en)}</span>`;
     this.updateScore();
     this.updateMeter(this.idx + 1);
     this.els.next.disabled = false;
@@ -291,12 +301,8 @@ export class Quiz {
     this.idx += 1;
     const hadFocus = this.cfg.root.contains(document.activeElement) || document.activeElement === document.body;
     this.render(true);
-    if (hadFocus) {
-      // move focus to the new question for keyboard and screen reader users
-      const heading = this.els.stage.querySelector<HTMLElement>('.qcard__q');
-      heading?.setAttribute('tabindex', '-1');
-      heading?.focus({ preventScroll: true });
-    }
+    // move focus to the new question for keyboard and screen reader users
+    if (hadFocus) this.focusQuestion();
   }
 
   private finish(): void {
@@ -341,11 +347,13 @@ export class Quiz {
     if (!this.els.score) return;
     const right = this.log.filter((l) => l.correct).length;
     const wrong = this.log.length - right;
-    this.els.score.innerHTML = `<span class="chip chip--ok" title="Richtig">${ICON_CHECK}${right}</span><span class="chip chip--bad" title="Falsch">${ICON_X}${wrong}</span>`;
+    this.els.score.innerHTML = `<span class="chip chip--ok">${ICON_CHECK}<span class="sr-only">Richtig: </span>${right}</span><span class="chip chip--bad">${ICON_X}<span class="sr-only">Falsch: </span>${wrong}</span>`;
   }
 
   private handleKey(e: KeyboardEvent): void {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // WCAG 2.1.4: character shortcuts only while the quiz itself has focus
+    if (!this.cfg.root.contains(document.activeElement)) return;
     const target = e.target as HTMLElement | null;
     if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
     const k = e.key.toUpperCase();

@@ -120,7 +120,7 @@ test('flashcards flip and switch decks', async ({ page }) => {
   const card = page.locator('[data-card]');
   await card.click();
   await expect(card).toHaveClass(/is-flipped/);
-  await page.getByRole('tab', { name: /Schilder/ }).click();
+  await page.getByRole('button', { name: /Schilder/ }).click();
   await expect(page.locator('[data-front] .sign')).toBeVisible();
   await page.getByRole('button', { name: 'Nächste Karte' }).click();
   await expect(page.locator('[data-pos]')).toHaveText('2');

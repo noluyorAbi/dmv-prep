@@ -7,11 +7,12 @@ import { signSvg } from '../lib/sign-svg';
 import '../styles/quiz.css';
 
 const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de: s.de, meaning: s.meaning, ref: s.ref }));
+const signData = signCards.map(({ svg: _svg, ...rest }) => rest);
 ---
 <Base
   narrow
   title="Karteikarten: Schilder und Zahlen"
-  description={`Karteikarten für den California DMV Knowledge Test: ${NUMBER_CARDS.length} Zahlen (Fuß, mph, Tage, Promille, Punkte) und ${SIGNS.length} Verkehrszeichen mit Bedeutung, geprüft am Driver's Handbook.`}
+  description={`Karteikarten für den California DMV Knowledge Test: ${NUMBER_CARDS.length} Zahlen (Fuß, mph, Tage, Promille, Punkte) und ${SIGNS.length} Verkehrszeichen, geprüft am Handbuch.`}
 >
   <header class="th">
     <p class="eyebrow">Karteikarten</p>
@@ -20,19 +21,20 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
   </header>
 
   <div class="fc" data-fc>
-    <div class="seg" role="tablist" aria-label="Kartenstapel">
-      <button type="button" role="tab" class="seg__btn" aria-selected="true" aria-controls="fc-stage" data-deck="numbers">Zahlen <span class="seg__n num">{NUMBER_CARDS.length}</span></button>
-      <button type="button" role="tab" class="seg__btn" aria-selected="false" aria-controls="fc-stage" data-deck="signs">Schilder <span class="seg__n num">{SIGNS.length}</span></button>
+    <div class="seg" role="group" aria-label="Kartenstapel">
+      <button type="button" class="seg__btn" aria-pressed="true" data-deck="numbers">Zahlen <span class="seg__n num">{NUMBER_CARDS.length}</span></button>
+      <button type="button" class="seg__btn" aria-pressed="false" data-deck="signs">Schilder <span class="seg__n num">{SIGNS.length}</span></button>
     </div>
 
-    <div class="fc__stage" id="fc-stage" role="tabpanel">
+    <div class="fc__stage" id="fc-stage">
       <button type="button" class="card3d" data-card aria-describedby="fc-hint">
         <span class="card3d__inner">
           <span class="card3d__face card3d__front" data-front></span>
-          <span class="card3d__face card3d__back" data-back></span>
+          <span class="card3d__face card3d__back" data-back aria-hidden="true"></span>
         </span>
       </button>
       <p id="fc-hint" class="sr-only">Mit Leertaste oder Enter umdrehen, mit den Pfeiltasten blättern.</p>
+      <p class="sr-only" aria-live="polite" data-fc-live></p>
     </div>
 
     <div class="fc__controls">
@@ -71,7 +73,7 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
       <div class="disclosure__body">
         <ul class="signlist">
           {signCards.map((c) => (
-            <li class="signlist__row">
+            <li class="signlist__row" data-sign-id={c.id}>
               <div class="signlist__art" set:html={c.svg} />
               <div>
                 <p class="signlist__en" lang="en">{c.en}</p>
@@ -86,14 +88,14 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
     </details>
   </section>
 
-  <script is:inline type="application/json" id="fc-data" set:html={JSON.stringify({ numbers: NUMBER_CARDS, signs: signCards })} />
+  <script is:inline type="application/json" id="fc-data" set:html={JSON.stringify({ numbers: NUMBER_CARDS, signs: signData })} />
 </Base>
 
 <script>
   import { esc, shuffle, prefersReducedMotion } from '../lib/util';
 
   interface NumberCard { id: string; q: string; a: string; detail: string; en: string; ref: string }
-  interface SignCard { id: string; svg: string; en: string; de: string; meaning: string; ref: string }
+  interface SignCard { id: string; en: string; de: string; meaning: string; ref: string }
 
   const data = JSON.parse(document.getElementById('fc-data')!.textContent || '{}') as { numbers: NumberCard[]; signs: SignCard[] };
   const root = document.querySelector<HTMLElement>('[data-fc]')!;
@@ -102,6 +104,8 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
   const back = root.querySelector<HTMLElement>('[data-back]')!;
   const pos = root.querySelector<HTMLElement>('[data-pos]')!;
   const len = root.querySelector<HTMLElement>('[data-len]')!;
+  const live = root.querySelector<HTMLElement>('[data-fc-live]')!;
+  const signSvgFor = (id: string) => document.querySelector(`[data-sign-id="${id}"] svg`)?.outerHTML ?? '';
 
   let deck: 'numbers' | 'signs' = 'numbers';
   let order: number[] = data.numbers.map((_, i) => i);
@@ -110,16 +114,17 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
   function render(dir = 0) {
     card.classList.remove('is-flipped');
     card.setAttribute('aria-pressed', 'false');
+    front.removeAttribute('aria-hidden');
+    back.setAttribute('aria-hidden', 'true');
+    live.textContent = '';
     if (deck === 'numbers') {
       const c = data.numbers[order[i]!]!;
       front.innerHTML = `<span class="fc-kicker">Frage</span><span class="fc-q">${esc(c.q)}</span><span class="fc-tap">Tippen zum Umdrehen</span>`;
       back.innerHTML = `<span class="fc-a num">${esc(c.a)}</span><span class="fc-detail">${esc(c.detail)}</span><span class="fc-en" lang="en">${esc(c.en)}</span><span class="fc-ref">${esc(c.ref)}</span>`;
-      card.setAttribute('aria-label', `Karte ${i + 1}: ${c.q}`);
     } else {
       const c = data.signs[order[i]!]!;
-      front.innerHTML = `<span class="fc-kicker">Was bedeutet dieses Schild?</span><span class="fc-sign">${c.svg}</span><span class="fc-tap">Tippen zum Umdrehen</span>`;
+      front.innerHTML = `<span class="fc-kicker">Was bedeutet dieses Schild?</span><span class="fc-sign">${signSvgFor(c.id)}</span><span class="fc-tap">Tippen zum Umdrehen</span>`;
       back.innerHTML = `<span class="fc-a fc-a--sign" lang="en">${esc(c.en)}</span><span class="fc-de">${esc(c.de)}</span><span class="fc-detail">${esc(c.meaning)}</span><span class="fc-ref">${esc(c.ref)}</span>`;
-      card.setAttribute('aria-label', `Karte ${i + 1}: Was bedeutet dieses Schild?`);
     }
     pos.textContent = String(i + 1);
     len.textContent = String(order.length);
@@ -134,6 +139,16 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
     const on = !card.classList.contains('is-flipped');
     card.classList.toggle('is-flipped', on);
     card.setAttribute('aria-pressed', String(on));
+    // only the visible face is exposed; announce the answer when it turns up
+    if (on) {
+      front.setAttribute('aria-hidden', 'true');
+      back.removeAttribute('aria-hidden');
+      live.textContent = back.textContent ?? '';
+    } else {
+      back.setAttribute('aria-hidden', 'true');
+      front.removeAttribute('aria-hidden');
+      live.textContent = '';
+    }
   }
 
   function go(d: number) {
@@ -145,7 +160,7 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
     deck = next;
     order = (next === 'numbers' ? data.numbers : data.signs).map((_, k) => k);
     i = 0;
-    root.querySelectorAll<HTMLButtonElement>('[data-deck]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.deck === next)));
+    root.querySelectorAll<HTMLButtonElement>('[data-deck]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.deck === next)));
     render();
   }
 
@@ -162,6 +177,7 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
     b.addEventListener('click', () => setDeck(b.dataset.deck as 'numbers' | 'signs')),
   );
   root.addEventListener('keydown', (e) => {
+    if ((e.target as HTMLElement).closest('.seg')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
   });
@@ -223,7 +239,7 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
       color var(--t-fast) var(--ease-out);
   }
 
-  .seg__btn[aria-selected='true'] {
+  .seg__btn[aria-pressed='true'] {
     background: var(--surface);
     color: var(--text);
     box-shadow: 0 1px 2px oklch(0 0 0 / 0.08), 0 0 0 1px var(--border);
@@ -256,7 +272,7 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
 
   .card3d__inner {
     position: relative;
-    display: block;
+    display: grid;
     min-height: 340px;
     transform-style: preserve-3d;
     transition: transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -267,8 +283,7 @@ const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de
   }
 
   .card3d__face {
-    position: absolute;
-    inset: 0;
+    grid-area: 1 / 1;
     display: flex;
     flex-direction: column;
     align-items: center;

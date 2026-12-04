@@ -31,6 +31,6 @@ const { q } = Astro.props;
   <p class="rv__explain">{q.explain}</p>
   <p class="rv__ref">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-    <span>{q.ref.section}{q.ref.heading && q.ref.heading !== q.ref.section && <>, <span lang="en">{q.ref.heading}</span></>}</span>
+    <span><span lang="en">{q.ref.section}</span>{q.ref.heading && q.ref.heading !== q.ref.section && <>, <span lang="en">{q.ref.heading}</span></>}</span>
   </p>
 </article>
