@@ -64,6 +64,14 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <Font cssVariable="--font-overpass" preload />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: new URL('/', Astro.site).href,
+      inLanguage: 'de',
+      description: 'Inoffizielle Lernhilfe für den California DMV Knowledge Test und die Fahrprüfung, auf Deutsch mit englischen Originalfragen.',
+    })} />
     <slot name="head" />
   </head>
   <body>
