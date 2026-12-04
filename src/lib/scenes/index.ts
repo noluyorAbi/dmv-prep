@@ -61,6 +61,9 @@ export interface StillScene {
 export type Scene = VideoScene | CompareScene | StillScene;
 
 const S = 720;
+/** label size in the 720 px scenes, which are shown at about 0.43x on phones */
+const L = 1.85;
+const BR = 27;
 
 // ------------------------------------------------------------------ four-way stop
 
@@ -89,10 +92,10 @@ function fourWayStop(s: number): string {
   b += car(390, yy, 0, { color: P.you, brake: stopped(1.9, 4), settle: span(s, 1.9, 2.15) });
   b += car(330, cy, 180, { color: P.butter, brake: stopped(2.3, 5), settle: span(s, 2.3, 2.55) });
 
-  b += badge(220, 336, '1', span(s, 1.45, 1.75) - span(s, 3, 3.2));
-  b += badge(338, 500, '2', span(s, 1.95, 2.25) - span(s, 4, 4.2));
-  b += badge(382, 220, '3', span(s, 2.35, 2.65) - span(s, 5, 5.2));
-  if (yy < 760 && yy > -60) b += tag(390, yy + 58, 'Du');
+  b += badge(220, 334, '1', span(s, 1.45, 1.75) - span(s, 3, 3.2), P.ink, P.white, BR);
+  b += badge(336, 500, '2', span(s, 1.95, 2.25) - span(s, 4, 4.2), P.ink, P.white, BR);
+  b += badge(330, 152, '3', span(s, 2.35, 2.65) - span(s, 5, 5.2), P.ink, P.white, BR);
+  if (yy < 760 && yy > -60) b += tag(390, yy + 66, 'Du', P.you, 1, L);
   return svg(S, S, b);
 }
 
@@ -139,10 +142,10 @@ function rightOnRed(s: number): string {
   b += curve([[390, 452], [390, 392], [530, 392]], P.green, span(s, 4.1, 4.4) - span(s, 5, 5.3));
   if (y < 790 && x < 800) {
     b += car(x, y, a, { color: P.you, blink: s > 0.4 && s < 6 ? 'right' : undefined, lit: blink(s), brake: waiting, settle: span(s, 1.5, 1.75) });
-    if (s < 4.8) b += tag(x, y + 58, 'Du');
+    b += tag(x, y + 66, 'Du', P.you, 1 - span(s, 4.55, 4.9), L);
   }
-  b += tag(332, 500, 'Halt', P.red, span(s, 1.55, 1.85) - span(s, 2.6, 2.9));
-  b += mark(332, 500, 'wait', span(s, 2.75, 3.05) - span(s, 4.1, 4.4));
+  b += tag(314, 500, 'Halt', P.red, span(s, 1.55, 1.85) - span(s, 2.6, 2.9), L);
+  b += mark(330, 500, 'wait', span(s, 2.75, 3.05) - span(s, 4.1, 4.4), 26);
   return svg(S, S, b);
 }
 
@@ -171,21 +174,21 @@ function schoolBus(s: number): string {
   const mx = s < 6.3 ? arrive(s, 0.9, 2.2, 800, 600) : leave(s, 6.3, 7.8, 600, -80);
   b += car(mx, 325, 270, { color: P.mint, brake: s >= 2.2 && s < 6.3, settle: span(s, 2.2, 2.45) });
   // you, opposite direction
-  const yx = s < 6.4 ? arrive(s, 0.8, 2.3, -60, 236) : leave(s, 6.4, 7.8, 236, 800);
+  const yx = s < 6.4 ? arrive(s, 0.8, 2.3, -60, 216) : leave(s, 6.4, 7.8, 216, 800);
   b += car(yx, 395, 90, { color: P.you, brake: s >= 2.3 && s < 6.4, settle: span(s, 2.3, 2.55) });
-  if (yx > -50 && yx < 790) b += tag(yx, 448, 'Du');
+  if (yx > -50 && yx < 790) b += tag(yx, 458, 'Du', P.you, 1, L);
 
   // both stop: stop marks while the red lights flash
-  b += mark(600, 272, 'stop', span(s, 2.25, 2.55) - span(s, 5.8, 6.1));
-  b += mark(236, 342, 'stop', span(s, 2.35, 2.65) - span(s, 5.8, 6.1));
+  b += mark(600, 266, 'stop', span(s, 2.25, 2.55) - span(s, 5.8, 6.1), 26);
+  b += mark(216, 344, 'stop', span(s, 2.35, 2.65) - span(s, 5.8, 6.1), 26);
 
   // two kids cross in front of the bus
   const kOp = span(s, 2.4, 2.65) - span(s, 5.2, 5.6);
   if (kOp > 0) {
     const ky = lerp(272, 470, smooth(span(s, 2.6, 5)));
     const kx = s > 5 ? (s - 5) * 40 : 0;
-    b += person(318 + kx, ky, 180, '#ef6f8e', P.skin[0]!, s * 1.6, true, kOp);
-    b += person(344 + kx, ky - 12, 180, '#4aa3df', P.skin[2]!, s * 1.6 + 0.4, true, kOp);
+    b += person(286 + kx, ky, 180, '#ef6f8e', P.skin[0]!, s * 1.6, true, kOp);
+    b += person(316 + kx, ky - 14, 180, '#4aa3df', P.skin[2]!, s * 1.6 + 0.4, true, kOp);
   }
   return svg(S, S, b);
 }
@@ -244,7 +247,7 @@ function freewayMerge(s: number): string {
   const [x, y, a] = mergePos(s);
   if (x < 790) {
     b += car(x, y, a, { color: P.you, blink: s > 1.8 && s < 3.9 ? 'left' : undefined, lit: blink(s) });
-    b += tag(x, y + 54, 'Du');
+    b += tag(x, y + 62, 'Du', P.you, 1, L);
   }
   return svg(S, S, b);
 }
@@ -313,7 +316,7 @@ function ambulance(x: number, y: number): string {
 function emergency(rule: 'de' | 'ca'): string {
   let b = rect(0, 0, PW, PW, P.grass);
   b += rect(86, 0, 214, PW, P.walk) + rect(100, 0, 186, PW, P.road);
-  b += rect(104, 0, 3.5, PW, P.yellow) + rect(278, 0, 3.5, PW, P.line) + dashedV(0, PW, 191, P.line);
+  b += rect(104, 0, 3.5, PW, rule === 'de' ? P.line : P.yellow) + rect(278, 0, 3.5, PW, P.line) + dashedV(0, PW, 191, P.line);
   b += tree(40, 60, 26) + tree(36, 250, 22) + tree(330, 140, 22) + tree(332, 320, 20);
   const colors = [P.coral, P.butter, P.mint, P.lilac, P.sky];
   if (rule === 'de') {
@@ -347,18 +350,18 @@ function bikeLane(rule: 'de' | 'ca'): string {
   b += dashedH(0, PW, 108, P.line, 18, 16, 3.5);
   // bike lane x 238..288, solid line, dashed in the last stretch before the corner
   b += rect(235, 300, 4, 60, P.line) + dashedV(166, 300, 237, P.line, 16, 12, 4);
-  b += rect(198, 166, 3, PW, P.yellow);
+  b += rect(198, 166, 3, PW, rule === 'de' ? P.line : P.yellow);
   b += tree(40, 250, 26) + tree(44, 340, 20) + tree(332, 250, 20) + tree(40, 20, 18);
   b += `<path d="M300 154 v-4" stroke="${P.curb}"/>`;
-  b += bicycle(263, 190, 0);
+  b += bicycle(263, rule === 'de' ? 190 : 96, 0);
   if (rule === 'de') {
     b += guide([[263, 168], [263, 70]], P.green, 1, 5);
     b += car(218, 236, 0, { color: P.you, blink: 'right', lit: true, brake: true });
     b += tag(218, 290, 'Du') + mark(176, 236, 'wait') + mark(300, 196, 'go');
   } else {
-    b += curve([[263, 228], [263, 122], [356, 122]], P.green, 1, 5);
-    b += car(263, 268, 0, { color: P.you, blink: 'right', lit: true });
-    b += tag(263, 322, 'Du');
+    b += curve([[263, 226], [263, 138], [354, 134]], P.green, 1, 5);
+    b += car(263, 266, 0, { color: P.you, blink: 'right', lit: true });
+    b += tag(263, 320, 'Du');
     b += rect(306, 166, 3, 134, P.ink, 1.5) + rect(300, 166, 15, 3, P.ink, 1.5) + rect(300, 297, 15, 3, P.ink, 1.5);
     b += group(330, 233, -90, text(0, 5, '200 ft', 15, P.ink, 900));
   }
@@ -423,7 +426,7 @@ function hov(): string {
   b += dashedH(300, 470, 101.5, P.line, 18, 14, 4);
   b += dashedH(0, W, 166, P.line) + dashedH(12, W, 230, P.line);
   b += diamond(140, 70) + diamond(620, 70);
-  b += car(400, 70, 90, { color: P.mint, people: 2 }) + tag(400, 126, '2+', P.green);
+  b += car(400, 70, 90, { color: P.mint, people: 2 }) + tag(470, 70, '2+', P.green, 1, 1.6);
   b += car(230, 134, 90, { color: P.coral, people: 1 });
   b += car(560, 198, 90, { color: P.butter, people: 1 }) + car(90, 262, 90, { color: P.lilac, people: 1 });
   b += tree(80, 308, 0);
@@ -445,7 +448,7 @@ export const SCENES: Record<SceneId, Scene> = {
   },
   'school-bus': {
     kind: 'video', w: S, h: S, duration: 9, fps: 30, render: schoolBus, stillAt: 3.6,
-    alt: 'Ein Schulbus hält mit roten Blinklichtern und Stopp-Arm. Das Auto dahinter und dein Auto im Gegenverkehr halten, bis die Kinder die Straße überquert haben.',
+    alt: 'Ein Schulbus hält mit roten Blinklichtern und Stopp-Arm. Das Auto dahinter und dein Auto im Gegenverkehr halten, bis die Kinder die Straße überquert haben und die roten Lichter aus sind.',
     caption: 'Rote Blinklichter und STOP-Arm: Beide Richtungen halten, bis die Kinder drüben sind und die Lichter aus sind.',
   },
   'freeway-merge': {

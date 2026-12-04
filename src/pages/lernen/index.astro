@@ -30,7 +30,7 @@ const ids = Object.fromEntries(TOPICS.map((t) => [t.id, BANK.filter((q) => q.top
     </a>
     <a class="card quick__item" href="/lernen/deutschland-kalifornien/">
       <span class="quick__icon"><Icon name="flag" /></span>
-      <span><span class="quick__title">Deutschland vs. Kalifornien</span><span class="quick__text">{deCa} Fragen, bei denen deutsche Regeln in die Irre führen</span></span>
+      <span><span class="quick__title">Deutschland vs. Kalifornien</span><span class="quick__text">{deCa} Fragen zu den Unterschieden zwischen Deutschland und Kalifornien</span></span>
     </a>
   </div>
 
@@ -92,7 +92,7 @@ const ids = Object.fromEntries(TOPICS.map((t) => [t.id, BANK.filter((q) => q.top
 
   @media (min-width: 640px) {
     .quick {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

@@ -12,6 +12,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Lernen',
     `- [Lernen nach Thema](${o}/lernen/): ${TOPICS.length} Themen mit Sofort-Feedback`,
     ...TOPICS.map((t) => `- [${t.de} (${t.en})](${o}/lernen/${t.id}/): ${t.blurb}`),
+    `- [Deutschland vs. Kalifornien üben](${o}/lernen/deutschland-kalifornien/): ${BANK.filter((q) => q.tags?.includes('de-vs-ca')).length} Fragen zu den Regeln der Vergleichsseite (Tag de-vs-ca)`,
     `- [Prüfungssimulation](${o}/pruefung/): 36 Fragen, bestanden ab 30 richtigen`,
     `- [Karteikarten](${o}/karteikarten/): Zahlen und Verkehrszeichen`,
     '',

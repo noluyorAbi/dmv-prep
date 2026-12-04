@@ -349,5 +349,36 @@
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Mountain Roads"
     }
+  },
+  {
+    "id": "row-13",
+    "topic": "right-of-way",
+    "q": {
+      "en": "At an intersection with STOP signs on all four corners, a car on your left arrived and stopped before you. Who goes first?",
+      "de": "An einer Kreuzung mit STOP-Schildern an allen vier Ecken ist ein Auto links von dir vor dir angekommen und hat angehalten. Wer fährt zuerst?"
+    },
+    "options": [
+      {
+        "en": "The car on your left, because it arrived first",
+        "de": "Das Auto links von dir, weil es zuerst angekommen ist"
+      },
+      {
+        "en": "You, because you are on its right",
+        "de": "Du, weil du von rechts kommst"
+      },
+      {
+        "en": "Whoever starts moving first",
+        "de": "Wer zuerst losfährt"
+      }
+    ],
+    "answer": 0,
+    "explain": "An einer Kreuzung mit STOP-Schildern an allen vier Ecken (4-way stop) hält jeder zuerst an. Dann hat Vorfahrt (right-of-way), wer zuerst an der Kreuzung angekommen ist. Die gewohnte Regel „rechts vor links“ gilt hier nur, wenn ihr gleichzeitig ankommt.",
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Intersections"
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   }
 ]

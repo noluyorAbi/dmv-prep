@@ -31,3 +31,6 @@ for (const id of ids) {
   rmSync(raw);
   console.log(`${id}: webm ${kb(webm)}, mp4 ${kb(mp4)}`);
 }
+
+// the bundle is a temporary webpack build in the OS temp folder; remove it
+rmSync(serveUrl, { recursive: true, force: true });

@@ -9,7 +9,12 @@ import '../../styles/quiz.css';
 const questions = BANK.filter((q) => q.tags?.includes(DE_CA_TAG));
 const ids = new Set(questions.map((q) => q.id));
 // every card must point at tagged questions, and every tagged question must belong to a card
+const cardIds = new Set<string>();
 for (const c of CARDS) {
+  if (cardIds.has(c.id)) throw new Error(`duplicate de-ca card id "${c.id}"`);
+  cardIds.add(c.id);
+  if (!c.questions.length) throw new Error(`de-ca card "${c.id}" lists no questions`);
+  if (new Set(c.questions).size !== c.questions.length) throw new Error(`de-ca card "${c.id}" lists a question twice`);
   for (const id of c.questions) if (!ids.has(id)) throw new Error(`de-ca card "${c.id}" lists ${id}, which is not tagged ${DE_CA_TAG}`);
 }
 const covered = new Set(CARDS.flatMap((c) => c.questions));
@@ -20,7 +25,7 @@ const cards = Object.fromEntries(CARDS.map((c) => [c.id, { title: c.title, ids: 
 <Base
   narrow
   title="Deutschland vs. Kalifornien üben"
-  description={`${questions.length} Fragen zu den Verkehrsregeln, die in Kalifornien anders sind als in Deutschland: Vorfahrt, Rot rechts abbiegen, Schulbus, Tempo, Alkohol.`}
+  description={`${questions.length} Fragen zu den Verkehrsregeln, die in Kalifornien anders sind als in Deutschland oder ähnlich: Vorfahrt, Rot rechts abbiegen, Schulbus, Tempo, Alkohol.`}
 >
   <nav class="crumbs small" aria-label="Brotkrumen">
     <a href="/lernen/">Lernen</a><span aria-hidden="true">/</span><span aria-current="page">Deutschland vs. Kalifornien</span>
@@ -30,18 +35,18 @@ const cards = Object.fromEntries(CARDS.map((c) => [c.id, { title: c.title, ids: 
     <p class="eyebrow">Fragen mit Tag „DE vs. CA“</p>
     <h1>Deutschland vs. Kalifornien</h1>
     <p class="lead">
-      Nur die Fragen, bei denen deutsche Gewohnheiten zur falschen Antwort führen. Die Regeln dazu stehen nebeneinander unter <a href="/deutschland-kalifornien/">Deutschland vs. Kalifornien</a>.
+      Alle Fragen zu den Regeln, die unter <a href="/deutschland-kalifornien/">Deutschland vs. Kalifornien</a> nebeneinanderstehen. Bei den meisten führen deutsche Gewohnheiten zur falschen Antwort.
     </p>
   </header>
 
-  <div class="practice" data-practice data-cards={JSON.stringify(cards)}>
-    <p class="filter callout small" data-filter hidden>
-      <span data-filter-text></span>
-      <a href="/lernen/deutschland-kalifornien/" data-filter-reset>Alle {questions.length} Fragen</a>
-    </p>
+  <p class="filter callout small" data-filter hidden>
+    <span data-filter-text></span>
+    <a href="/lernen/deutschland-kalifornien/" data-filter-reset>Alle {questions.length} Fragen</a>
+  </p>
+  <div class="practice" data-practice data-cards={JSON.stringify(cards)} data-total={questions.length}>
     <div class="start card card--pad-lg">
       <div class="start__info">
-        <p class="start__count num"><strong data-count>{questions.length}</strong> Fragen</p>
+        <p class="start__count num"><strong data-count>{questions.length}</strong> <span data-noun>Fragen</span></p>
         <p class="muted small" data-start-stat>Sofort-Feedback nach jeder Antwort, Fehler landen automatisch im Fehlertraining.</p>
       </div>
       <div class="start__actions">
@@ -91,14 +96,16 @@ const cards = Object.fromEntries(CARDS.map((c) => [c.id, { title: c.title, ids: 
     const card = Object.hasOwn(cards, key) ? cards[key] : undefined;
     const all = card ? every.filter((q) => card.ids.includes(q.id)) : every;
     if (card && all.length) {
-      const box = root.querySelector<HTMLElement>('[data-filter]');
-      const label = root.querySelector<HTMLElement>('[data-filter-text]');
+      const box = document.querySelector<HTMLElement>('[data-filter]');
+      const label = document.querySelector<HTMLElement>('[data-filter-text]');
       const count = root.querySelector<HTMLElement>('[data-count]');
+      const noun = root.querySelector<HTMLElement>('[data-noun]');
       if (box && label) {
         label.textContent = `Gefiltert: ${card.title}.`;
         box.hidden = false;
       }
       if (count) count.textContent = String(all.length);
+      if (noun) noun.textContent = all.length === 1 ? 'Frage' : 'Fragen';
     }
 
     const s = load();
@@ -132,6 +139,7 @@ const cards = Object.fromEntries(CARDS.map((c) => [c.id, { title: c.title, ids: 
               ? [{ label: `Fehler nochmal (${wrongIds.size})`, primary: true, run: () => shuffle(all.filter((q) => wrongIds.has(q.id))) }]
               : []),
             { label: card ? 'Diese Fragen nochmal' : 'Alle nochmal', primary: !wrongIds.size, run: ordered },
+            ...(card ? [{ label: `Alle ${root.dataset.total} Fragen`, href: '/lernen/deutschland-kalifornien/' }] : []),
             { label: 'Zum Vergleich DE und CA', href: card ? `/deutschland-kalifornien/#${key}` : '/deutschland-kalifornien/' },
           ];
         },
@@ -197,6 +205,16 @@ const cards = Object.fromEntries(CARDS.map((c) => [c.id, { title: c.title, ids: 
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  @media (min-width: 640px) {
+    .start__actions {
+      flex: none;
+    }
+
+    .start__actions .btn {
+      white-space: nowrap;
+    }
   }
 
   @media (max-width: 639px) {

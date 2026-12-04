@@ -84,3 +84,45 @@ test('reduced motion: no video is requested, the poster stays, play on demand', 
   await expect.poll(() => fig.locator('video').evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
   expect(requested.some((p) => p.startsWith('/media/school-bus.'))).toBe(true);
 });
+
+test('explainer on a slow connection: the button shows the intent and a tap pauses, the next tap plays', async ({ page }) => {
+  await page.route(/\/media\/[a-z-]+\.(webm|mp4)$/, async (route) => {
+    await new Promise((r) => setTimeout(r, 1500));
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/deutschland-kalifornien/');
+  const fig = page.locator('#four-way-stop figure.explainer');
+  await fig.scrollIntoViewIfNeeded();
+  // autoplay was requested, so the button already offers to pause while the file loads
+  const pauseBtn = fig.getByRole('button', { name: 'Animation anhalten' });
+  await expect(pauseBtn).toBeVisible();
+  await pauseBtn.click();
+  await expect(fig.getByRole('button', { name: 'Animation abspielen' })).toBeVisible();
+  await page.waitForTimeout(2000);
+  expect(await fig.locator('video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await fig.getByRole('button', { name: 'Animation abspielen' }).click();
+  await expect.poll(() => fig.locator('video').evaluate((v: HTMLVideoElement) => !v.paused && v.readyState >= 2)).toBe(true);
+  // playback starts at the poster frame, so the picture does not jump
+  expect(await fig.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(2);
+});
+
+test('explainer when the media cannot load: poster stays and the dead button disappears', async ({ page }) => {
+  await page.route(/\/media\/[a-z-]+\.(webm|mp4)$/, (route) => route.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/deutschland-kalifornien/');
+  const fig = page.locator('#four-way-stop figure.explainer');
+  await fig.scrollIntoViewIfNeeded();
+  await expect(fig.locator('[data-toggle]')).toBeHidden();
+  await expect(fig.locator('img')).toBeVisible();
+});
+
+test('card filter: singular count, notice stays during the round, summary offers all questions', async ({ page }) => {
+  await page.goto('/lernen/deutschland-kalifornien/?karte=hupe');
+  await expect(page.locator('.start__count')).toHaveText('1 Frage');
+  await page.getByRole('button', { name: /Übung starten/ }).click();
+  await expect(page.locator('[data-filter]')).toBeVisible();
+  await page.locator('.qcard .opt').first().click();
+  await page.getByRole('button', { name: /^(Weiter|Fertig|Auswertung)/ }).click();
+  await expect(page.getByRole('link', { name: /^Alle \d+ Fragen$/ }).last()).toBeVisible();
+});

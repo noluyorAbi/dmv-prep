@@ -105,7 +105,7 @@ const ART: Record<SignId, { vb: string; body: string }> = {
   'rr-crossbuck': {
     vb: '0 0 120 120',
     body:
-      `<g transform="rotate(-45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(30, 65, 12, INK, 'RAIL', 'letter-spacing="1"')}${txt(90, 65, 12, INK, 'ROAD', 'letter-spacing="1"')}</g>` +
+      `<g transform="rotate(-45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(28, 65, 12, INK, 'RAIL', 'letter-spacing="1"')}${txt(93, 65, 12, INK, 'ROAD', 'letter-spacing="1"')}</g>` +
       `<g transform="rotate(45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(28, 65, 12, INK, 'CROSS', 'letter-spacing="1"')}${txt(92, 65, 12, INK, 'ING', 'letter-spacing="1"')}</g>`,
   },
   school: {

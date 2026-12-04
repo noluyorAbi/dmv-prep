@@ -14,7 +14,7 @@ const img = (name: string) => `/media/scenes/${name}.svg`;
 ---
 {
   sc.kind === 'video' && (
-    <figure class="scene explainer" data-explainer data-webm={`/media/${id}.webm`} data-mp4={`/media/${id}.mp4`}>
+    <figure class="scene explainer" data-explainer data-webm={`/media/${id}.webm`} data-mp4={`/media/${id}.mp4`} data-start={sc.stillAt}>
       <div class="explainer__frame">
         <img src={img(id)} alt={sc.alt} width={sc.w} height={sc.h} loading="lazy" decoding="async" />
         <video muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback aria-hidden="true" tabindex="-1" width={sc.w} height={sc.h} />
@@ -45,6 +45,7 @@ const img = (name: string) => `/media/scenes/${name}.svg`;
           <p class="compare__cap">{sc.caCaption}</p>
         </div>
       </div>
+      <figcaption class="compare__fig">Dieselbe Situation, einmal nach deutscher und einmal nach kalifornischer Regel.</figcaption>
     </figure>
   )
 }
@@ -60,7 +61,8 @@ const img = (name: string) => `/media/scenes/${name}.svg`;
 <script>
   // Videos load only when they come into view, play muted in a loop and pause off screen.
   // With prefers-reduced-motion nothing loads; the static poster stays and a play button
-  // lets the learner start the animation on purpose.
+  // lets the learner start the animation on purpose. Playback starts at the poster frame,
+  // so the picture does not jump when the video fades in.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   for (const fig of document.querySelectorAll<HTMLElement>('[data-explainer]')) {
@@ -68,13 +70,23 @@ const img = (name: string) => `/media/scenes/${name}.svg`;
     const btn = fig.querySelector<HTMLButtonElement>('[data-toggle]');
     if (!video || !btn) continue;
     let loaded = false;
+    let failed = false;
     let userPaused = false;
     let visible = false;
+    // what the learner should see: the button shows this intent, not the media state,
+    // because play() can take a while on a slow connection
+    let wants = false;
 
-    const sync = () => {
-      const playing = !video.paused;
-      btn.setAttribute('aria-label', playing ? 'Animation anhalten' : 'Animation abspielen');
-      fig.classList.toggle('is-playing', playing);
+    const show = (v: boolean) => {
+      wants = v;
+      btn.setAttribute('aria-label', v ? 'Animation anhalten' : 'Animation abspielen');
+      fig.classList.toggle('is-playing', v);
+    };
+    const fail = () => {
+      failed = true;
+      show(false);
+      btn.hidden = true;
+      fig.classList.remove('has-video');
     };
     const load = () => {
       if (loaded) return;
@@ -83,33 +95,47 @@ const img = (name: string) => `/media/scenes/${name}.svg`;
         ['video/webm; codecs=vp9', fig.dataset.webm],
         ['video/mp4', fig.dataset.mp4],
       ];
+      let last: HTMLSourceElement | null = null;
       for (const [type, src] of sources) {
         if (!src) continue;
-        const s = document.createElement('source');
-        s.src = src;
-        s.type = type;
-        video.append(s);
+        const el = document.createElement('source');
+        el.src = src;
+        el.type = type;
+        video.append(el);
+        last = el;
       }
+      // when every source fails, the error fires on the last <source>, not on the video
+      last?.addEventListener('error', fail);
+      video.addEventListener('error', fail);
+      const start = Number(fig.dataset.start) || 0;
+      video.addEventListener('loadedmetadata', () => {
+        if (start > 0 && start < video.duration) video.currentTime = start;
+      }, { once: true });
       video.load();
     };
     const play = () => {
+      if (failed) return;
+      show(true);
       load();
-      video.play().catch(() => sync());
+      video.play().catch(() => {
+        // autoplay refused or the source failed: fall back to the poster and an idle button
+        if (!failed) show(false);
+      });
+    };
+    const pause = () => {
+      show(false);
+      video.pause();
     };
 
-    video.addEventListener('playing', () => {
-      fig.classList.add('has-video');
-      sync();
-    });
-    video.addEventListener('pause', sync);
+    video.addEventListener('playing', () => fig.classList.add('has-video'));
     btn.hidden = false;
     btn.addEventListener('click', () => {
-      if (video.paused) {
+      if (wants) {
+        userPaused = true;
+        pause();
+      } else {
         userPaused = false;
         play();
-      } else {
-        userPaused = true;
-        video.pause();
       }
     });
 
@@ -117,13 +143,13 @@ const img = (name: string) => `/media/scenes/${name}.svg`;
       ([entry]) => {
         visible = !!entry?.isIntersecting;
         if (visible && !reduce.matches && !userPaused) play();
-        else if (!visible && !video.paused) video.pause();
+        else if (!visible && wants) pause();
       },
       { rootMargin: '120px 0px' },
     );
     io.observe(fig);
     reduce.addEventListener('change', () => {
-      if (reduce.matches && !video.paused) video.pause();
+      if (reduce.matches && wants) pause();
       else if (!reduce.matches && visible && !userPaused) play();
     });
   }
@@ -198,6 +224,11 @@ const img = (name: string) => `/media/scenes/${name}.svg`;
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--text-2);
+  }
+
+  .compare__fig {
+    font-size: 0.8125rem;
+    color: var(--text-3);
   }
 
   .explainer figcaption {

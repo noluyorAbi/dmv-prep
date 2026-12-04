@@ -193,7 +193,7 @@ export function bus(x: number, y: number, angle: number, o: BusOpts = {}): strin
 }
 
 /** A walking person seen from above. phase cycles the feet. */
-export function person(x: number, y: number, angle: number, shirt: string, skin: string, phase: number, kid = false, opacity = 1, scale = 1.5): string {
+export function person(x: number, y: number, angle: number, shirt: string, skin: string, phase: number, kid = false, opacity = 1, scale = 1.9): string {
   const k = kid ? 0.82 : 1;
   const step = Math.sin(phase * Math.PI * 2) * 4;
   let s = '';
@@ -243,26 +243,27 @@ export function badge(x: number, y: number, label: string, t = 1, fill: string =
 }
 
 /** Pill label such as "Du". */
-export function tag(x: number, y: number, label: string, fill: string = P.you, t = 1): string {
+export function tag(x: number, y: number, label: string, fill: string = P.you, t = 1, size = 1): string {
   if (t <= 0) return '';
   const w = 14 + label.length * 9.5;
   const s =
     rect(-w / 2 + 1.5, -12 + 2.5, w, 24, P.shadow, 12) +
     rect(-w / 2, -12, w, 24, fill, 12, `stroke="${P.white}" stroke-width="2.5"`) +
     text(0, 5.6, label, 15, P.white, 900);
-  return group(x, y, 0, s, clamp(t * 2.2), 0.9 + 0.1 * pop(t));
+  return group(x, y, 0, s, clamp(t * 2.2), size * (0.9 + 0.1 * pop(t)));
 }
 
 /** Green "go" check or amber "wait" bars in a white disc. */
 export function mark(x: number, y: number, kind: 'go' | 'wait' | 'stop', t = 1, r = 14): string {
+  const k = r / 14;
   if (t <= 0) return '';
   let icon = '';
   if (kind === 'go') icon = `<path d="M-6.5 0.5 -1.8 5.2 7 -4.6" fill="none" stroke="${P.white}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`;
   else if (kind === 'wait') icon = rect(-5.5, -6, 4, 12, P.white, 1.5) + rect(1.5, -6, 4, 12, P.white, 1.5);
   else icon = rect(-6.5, -2, 13, 4, P.white, 2);
   const fill = kind === 'go' ? P.green : kind === 'wait' ? P.amber : P.red;
-  const s = circle(1.5, 2.5, r, P.shadow) + circle(0, 0, r, fill, `stroke="${P.white}" stroke-width="3"`) + icon;
-  return group(x, y, 0, s, clamp(t * 2.2), 0.85 + 0.15 * pop(t));
+  const s = circle(1.5, 2.5, 14, P.shadow) + circle(0, 0, 14, fill, `stroke="${P.white}" stroke-width="3"`) + icon;
+  return group(x, y, 0, s, clamp(t * 2.2), k * (0.85 + 0.15 * pop(t)));
 }
 
 /** Dashed guide arrow along a polyline (points in order), with a head at the end. */

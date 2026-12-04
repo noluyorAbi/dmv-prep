@@ -10,6 +10,10 @@ const tagged = BANK.filter((q) => q.tags?.includes('de-vs-ca'));
 const different = CARDS.filter((c) => c.kind === 'anders').length;
 const practice = '/lernen/deutschland-kalifornien/';
 const fragen = (n: number) => (n === 1 ? '1 Frage' : `${n} Fragen`);
+// group sections and cards share one id namespace on this page (anchors and ?karte links)
+const pageIds = [...GROUPS.map((g) => g.id), ...CARDS.map((c) => c.id)];
+const dup = pageIds.find((id, i) => pageIds.indexOf(id) !== i);
+if (dup) throw new Error(`duplicate id "${dup}" on /deutschland-kalifornien/`);
 ---
 <Base
   narrow
@@ -19,7 +23,7 @@ const fragen = (n: number) => (n === 1 ? '1 Frage' : `${n} Fragen`);
   <PageHeader
     eyebrow="Deutschland vs. Kalifornien"
     title="Was in Kalifornien anders ist"
-    lead={`${different} Regeln, bei denen dich dein deutscher Führerschein auf die falsche Fährte bringt, und ${CARDS.length - different} fast gleiche. Links die Regel aus der StVO, rechts die aus dem California Driver's Handbook, dazu Skizzen und kurze Animationen.`}
+    lead={`${different} Regeln, bei denen dich dein deutscher Führerschein auf die falsche Fährte bringt, und ${CARDS.length - different} fast gleiche. Zu jeder Regel die deutsche Fassung aus der StVO und die kalifornische aus dem California Driver's Handbook, dazu Skizzen und kurze Animationen.`}
   >
     <a class="btn btn--primary" href={practice}>{tagged.length} Fragen dazu üben <Icon name="right" /></a>
   </PageHeader>
@@ -91,9 +95,7 @@ const fragen = (n: number) => (n === 1 ? '1 Frage' : `${n} Fragen`);
   <section class="section" aria-labelledby="dc-sources">
     <h2 id="dc-sources">Woher die Regeln stammen</h2>
     <p>
-      Die kalifornische Seite folgt dem <a href="https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/" rel="noopener" lang="en">California Driver's Handbook</a> (DL 600, REV. 6/2025),
-      die deutsche der <a href="https://www.gesetze-im-internet.de/stvo_2013/" rel="noopener">Straßenverkehrs-Ordnung (StVO)</a> und dem
-      <a href="https://www.gesetze-im-internet.de/stvg/" rel="noopener">Straßenverkehrsgesetz (StVG)</a> auf gesetze-im-internet.de, Stand 4. Dezember 2026.
+      Die kalifornische Seite folgt dem <a href="https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/" rel="noopener" lang="en">California Driver's Handbook</a> (DL 600, REV. 6/2025), die deutsche der <a href="https://www.gesetze-im-internet.de/stvo_2013/" rel="noopener">Straßenverkehrs-Ordnung (StVO)</a> und dem <a href="https://www.gesetze-im-internet.de/stvg/" rel="noopener">Straßenverkehrsgesetz (StVG)</a> auf gesetze-im-internet.de, Stand 4. Dezember 2026.
       Jede Aussage wurde mit einem wörtlichen Zitat aus der jeweiligen Quelle belegt. Die Texte hier sind kurze Zusammenfassungen, keine Rechtsberatung.
     </p>
     <p class="small muted">Skizzen und Animationen sind eigene Zeichnungen. Die Animationen sind mit <a href="https://www.remotion.dev/" rel="noopener">Remotion</a> gerendert; der Quellcode liegt im Repository.</p>
@@ -110,6 +112,8 @@ const fragen = (n: number) => (n === 1 ? '1 Frage' : `${n} Fragen`);
   }
 
   .jump .chip {
+    min-height: 40px;
+    padding: 6px 12px;
     text-decoration: none;
   }
 
@@ -202,6 +206,13 @@ const fragen = (n: number) => (n === 1 ? '1 Frage' : `${n} Fragen`);
   .dc__short strong {
     font-size: 0.9375rem;
     line-height: 1.35;
+    hyphenate-limit-chars: 10 4 4;
+  }
+
+  @media (max-width: 400px) {
+    .dc__short strong {
+      font-size: 0.875rem;
+    }
   }
 
   .dc__who {

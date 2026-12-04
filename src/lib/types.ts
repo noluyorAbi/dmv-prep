@@ -6,7 +6,7 @@ export interface Bilingual {
   de: string;
 }
 
-/** Cross-topic question tags. 'de-vs-ca': rules that differ between Germany and California. */
+/** Cross-topic question tags. 'de-vs-ca': the question belongs to a card on the Germany vs. California page. */
 export type QuestionTag = 'de-vs-ca';
 
 export interface Question {
