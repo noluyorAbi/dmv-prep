@@ -7,13 +7,25 @@
       "de": "Du biegst von einer Straße mit Gegenverkehr nach rechts in eine andere Straße mit Gegenverkehr ab, ohne Richtungspfeile. Wie biegst du ab?"
     },
     "options": [
-      { "en": "Stay close to the right edge and end the turn in the right lane", "de": "Nah am rechten Fahrbahnrand bleiben und die Kurve in der rechten Spur beenden" },
-      { "en": "Swing wide to the left first, then turn into any open lane", "de": "Erst nach links ausholen und dann in eine beliebige freie Spur einbiegen" },
-      { "en": "Start near the middle of the street and end in the lane closest to the center line", "de": "Nahe der Straßenmitte beginnen und in der Spur neben der Mittellinie enden" }
+      {
+        "en": "Stay close to the right edge and end the turn in the right lane",
+        "de": "Nah am rechten Fahrbahnrand bleiben und in die rechte Spur einbiegen"
+      },
+      {
+        "en": "Swing wide to the left first, then turn into any open lane",
+        "de": "Erst nach links ausholen und dann in eine beliebige freie Spur einbiegen"
+      },
+      {
+        "en": "Start near the middle of the street and end in the lane closest to the center line",
+        "de": "Nahe der Straßenmitte beginnen und in der Spur neben der Mittellinie enden"
+      }
     ],
     "answer": 0,
-    "explain": "Beim Rechtsabbiegen beginnst und beendest du die Kurve in der Spur am rechten Fahrbahnrand und holst nicht weit in eine andere Spur aus (do not swing wide). Halte hinter der Haltelinie (limit line) an, ohne Haltelinie vor dem Fußgängerüberweg und ohne Überweg vor der Kreuzung. Einen Radfahrstreifen darfst du innerhalb von 200 Fuß vor der Kurve benutzen.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Examples of Turns" }
+    "explain": "Beim Rechtsabbiegen startest du in der Spur am rechten Fahrbahnrand, biegst in die rechte Spur ein und holst nicht weit in eine andere Spur aus (do not swing wide). Halte hinter der Haltelinie (limit line) an, ohne Haltelinie vor dem Fußgängerüberweg und ohne Überweg vor der Kreuzung. Einen Radfahrstreifen darfst du innerhalb von 200 Fuß vor dem Abbiegen benutzen.",
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Examples of Turns"
+    }
   },
   {
     "id": "trn-02",
@@ -23,13 +35,25 @@
       "de": "Du willst rechts abbiegen. In welcher Situation darfst du nach vollständigem Halt abbiegen?"
     },
     "options": [
-      { "en": "At a red arrow pointing right, if no one is coming", "de": "Bei einem roten Rechtspfeil, wenn niemand kommt" },
-      { "en": "At a solid red light with no NO TURN ON RED sign", "de": "Bei rotem Licht, wenn kein Schild NO TURN ON RED steht" },
-      { "en": "At a red light with a NO TURN ON RED sign, if the road is clear", "de": "Bei rotem Licht mit Schild NO TURN ON RED, wenn die Straße frei ist" }
+      {
+        "en": "At a red arrow pointing right, if no one is coming",
+        "de": "Bei einem roten Rechtspfeil, wenn niemand kommt"
+      },
+      {
+        "en": "At a solid red light with no NO TURN ON RED sign",
+        "de": "Bei rotem Licht, wenn kein Schild NO TURN ON RED steht"
+      },
+      {
+        "en": "At a red light with a NO TURN ON RED sign, if the road is clear",
+        "de": "Bei rotem Licht mit Schild NO TURN ON RED, wenn die Straße frei ist"
+      }
     ],
     "answer": 1,
     "explain": "Bei roter Ampel darfst du nach vollständigem Halt rechts abbiegen, wenn kein Schild NO TURN ON RED steht; Fußgängern lässt du dabei den Vortritt. Bei einem roten Pfeil (red arrow) darfst du nicht abbiegen und wartest, bis die Ampel auf Grün schaltet.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Right Turn Against a Red Light" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Right Turn Against a Red Light"
+    }
   },
   {
     "id": "trn-03",
@@ -39,13 +63,25 @@
       "de": "Eine Spur am Bordstein ist nur für Busse markiert. Du willst an der nächsten Ecke rechts abbiegen. Was ist richtig?"
     },
     "options": [
-      { "en": "You may drive in the bus lane for up to 200 feet before the turn", "de": "Du darfst bis zu 200 Fuß vor der Kurve im Busfahrstreifen fahren" },
-      { "en": "You may not turn, because crossing a bus lane is illegal", "de": "Du darfst nicht abbiegen, weil das Überqueren eines Busfahrstreifens verboten ist" },
-      { "en": "You may cross the bus lane to make your right turn", "de": "Du darfst den Busfahrstreifen überqueren, um rechts abzubiegen" }
+      {
+        "en": "You may drive in the bus lane for up to 200 feet before the turn",
+        "de": "Du darfst bis zu 200 Fuß vor dem Abbiegen im Busfahrstreifen fahren"
+      },
+      {
+        "en": "You may not turn, because crossing a bus lane is illegal",
+        "de": "Du darfst nicht abbiegen, weil das Überqueren eines Busfahrstreifens verboten ist"
+      },
+      {
+        "en": "You may cross the bus lane to make your right turn",
+        "de": "Du darfst den Busfahrstreifen überqueren, um rechts abzubiegen"
+      }
     ],
     "answer": 2,
     "explain": "In einem Busfahrstreifen (bus lane) darfst du nicht fahren, halten, parken oder dein Fahrzeug abstellen. Zum Rechtsabbiegen darfst du ihn aber überqueren (cross a bus lane to make a right turn); die 200-Fuß-Regel stammt vom Radfahrstreifen und gilt hier nicht.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Right Turn at a Public Transit Bus Lane" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Right Turn at a Public Transit Bus Lane"
+    }
   },
   {
     "id": "trn-04",
@@ -55,13 +91,25 @@
       "de": "Du bist auf einer eigenen Rechtsabbiegespur (dedicated right turn lane), die nicht in eine andere Spur einmündet. Sie hat keine eigene Ampel und kein Schild, und der Geradeausverkehr hat Rot. Was ist richtig?"
     },
     "options": [
-      { "en": "You may turn without stopping, but you must yield to pedestrians in the crosswalk", "de": "Du darfst ohne Anhalten abbiegen, musst aber Fußgängern im Überweg den Vortritt lassen" },
-      { "en": "You must wait for the green light like the through traffic", "de": "Du musst wie der Geradeausverkehr auf Grün warten" },
-      { "en": "You must come to a complete stop before you turn", "de": "Du musst vor dem Abbiegen vollständig anhalten" }
+      {
+        "en": "You may turn without stopping, but you must yield to pedestrians in the crosswalk",
+        "de": "Du darfst ohne Anhalten abbiegen, musst aber Fußgängern im Überweg den Vortritt lassen"
+      },
+      {
+        "en": "You must wait for the green light like the through traffic",
+        "de": "Du musst wie der Geradeausverkehr auf Grün warten"
+      },
+      {
+        "en": "You must come to a complete stop before you turn",
+        "de": "Du musst vor dem Abbiegen vollständig anhalten"
+      }
     ],
     "answer": 0,
     "explain": "Eine eigene Rechtsabbiegespur (dedicated right turn lane), die nicht in eine andere Spur einmündet, erlaubt dir das Abbiegen ohne Anhalten, auch wenn der Geradeausverkehr Rot hat. Steht am rechten Bordstein dieser Spur eine Ampel oder ein Schild, musst du sie befolgen; Fußgängern im Überweg lässt du immer den Vortritt.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Right Turn onto a Road with a Dedicated Lane" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Right Turn onto a Road with a Dedicated Lane"
+    }
   },
   {
     "id": "trn-05",
@@ -71,29 +119,53 @@
       "de": "Du wartest darauf, links abzubiegen, während Gegenverkehr vorbeifährt. Wohin sollen deine Vorderräder zeigen?"
     },
     "options": [
-      { "en": "To the left, so you are ready to turn", "de": "Nach links, damit du gleich abbiegen kannst" },
-      { "en": "Straight ahead until it is safe to start your turn", "de": "Geradeaus, bis du sicher abbiegen kannst" },
-      { "en": "To the right, toward the curb", "de": "Nach rechts, zum Bordstein" }
+      {
+        "en": "To the left, so you are ready to turn",
+        "de": "Nach links, damit du gleich abbiegen kannst"
+      },
+      {
+        "en": "Straight ahead until it is safe to start your turn",
+        "de": "Geradeaus, bis du sicher abbiegen kannst"
+      },
+      {
+        "en": "To the right, toward the curb",
+        "de": "Nach rechts, zum Bordstein"
+      }
     ],
     "answer": 1,
     "explain": "Lass die Räder geradeaus stehen (wheels pointed straight ahead), bis du sicher abbiegen kannst. Sind sie schon nach links eingeschlagen und jemand fährt dir hinten auf, wirst du in den Gegenverkehr geschoben.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Left Turns" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Left Turns"
+    }
   },
   {
     "id": "trn-06",
     "topic": "turns",
     "q": {
       "en": "You turn left from a two-way street onto another two-way street with two lanes in each direction. In which lane should you end your turn?",
-      "de": "Du biegst von einer Straße mit Gegenverkehr nach links in eine andere Straße mit Gegenverkehr und je zwei Spuren pro Richtung ab. In welcher Spur beendest du die Kurve?"
+      "de": "Du biegst von einer Straße mit Gegenverkehr nach links in eine andere Straße mit Gegenverkehr und je zwei Spuren pro Richtung ab. In welche Spur biegst du ein?"
     },
     "options": [
-      { "en": "The right lane, closest to the curb of the street", "de": "In der rechten Spur, am nächsten zum Bordstein" },
-      { "en": "Any lane on the new street that is open", "de": "In jeder freien Spur der neuen Straße" },
-      { "en": "The left lane, closest to the middle of the street", "de": "In der linken Spur nahe der Straßenmitte" }
+      {
+        "en": "The right lane, closest to the curb of the street",
+        "de": "In der rechten Spur, am nächsten zum Bordstein"
+      },
+      {
+        "en": "Any lane on the new street that is open",
+        "de": "In jeder freien Spur der neuen Straße"
+      },
+      {
+        "en": "The left lane, closest to the middle of the street",
+        "de": "In der linken Spur nahe der Straßenmitte"
+      }
     ],
     "answer": 2,
-    "explain": "Beim Linksabbiegen zwischen zwei Straßen mit Gegenverkehr beginnst und beendest du die Kurve in der linken Spur nahe der Straßenmitte (left lane closest to the middle). In jeder freien Spur darfst du beim Linksabbiegen nur enden, wenn du in eine Einbahnstraße (one-way street) mit 3 oder mehr Spuren abbiegst; aus einer Einbahnstraße startest du von der Spur ganz links.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Examples of Turns" }
+    "explain": "Beim Linksabbiegen von einer Straße mit Gegenverkehr in eine andere beginnst und beendest du das Abbiegen in der linken Spur nahe der Straßenmitte (left lane closest to the middle). In jeder freien Spur darfst du nur enden, wenn du in eine Einbahnstraße (one-way street) mit 3 oder mehr Spuren in deiner Richtung abbiegst oder wenn Schilder oder Pfeile es erlauben; aus einer Einbahnstraße startest du von der Spur ganz links.",
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Examples of Turns"
+    }
   },
   {
     "id": "trn-07",
@@ -103,13 +175,25 @@
       "de": "Wann darfst du bei Rot links abbiegen, wenn kein Schild es verbietet?"
     },
     "options": [
-      { "en": "From a one-way street onto a one-way street", "de": "Von einer Einbahnstraße in eine Einbahnstraße" },
-      { "en": "From a two-way street onto a one-way street", "de": "Von einer Straße mit Gegenverkehr in eine Einbahnstraße" },
-      { "en": "Never, because left turns on red are always illegal", "de": "Nie, weil Linksabbiegen bei Rot immer verboten ist" }
+      {
+        "en": "From a one-way street onto a one-way street",
+        "de": "Von einer Einbahnstraße in eine Einbahnstraße"
+      },
+      {
+        "en": "From a two-way street onto a one-way street",
+        "de": "Von einer Straße mit Gegenverkehr in eine Einbahnstraße"
+      },
+      {
+        "en": "Never, because left turns on red are always illegal",
+        "de": "Nie, weil Linksabbiegen bei Rot immer verboten ist"
+      }
     ],
     "answer": 0,
     "explain": "Links abbiegen bei Rot darfst du nur von einer Einbahnstraße (one-way street) in eine andere Einbahnstraße, wenn kein Schild es verbietet. Lass allen Fahrzeugen, Fußgängern und Radfahrern mit Grün den Vortritt und biege erst ab, wenn es sicher ist.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Left Turn Against a Red Light" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Left Turn Against a Red Light"
+    }
   },
   {
     "id": "trn-08",
@@ -119,13 +203,25 @@
       "de": "In einem Wohngebiet (residential district) darfst du einen U-Turn machen, wenn innerhalb dieser Entfernung kein Fahrzeug auf dich zukommt:"
     },
     "options": [
-      { "en": "100 feet", "de": "100 Fuß" },
-      { "en": "500 feet", "de": "500 Fuß" },
-      { "en": "200 feet", "de": "200 Fuß" }
+      {
+        "en": "100 feet",
+        "de": "100 Fuß"
+      },
+      {
+        "en": "500 feet",
+        "de": "500 Fuß"
+      },
+      {
+        "en": "200 feet",
+        "de": "200 Fuß"
+      }
     ],
     "answer": 2,
     "explain": "Im Wohngebiet (residential district) ist ein U-Turn erlaubt, wenn sich innerhalb von 200 Fuß (ca. 60 m) keine Fahrzeuge nähern. Kannst du nicht in jede Richtung 200 Fuß weit klar sehen, ist ein U-Turn verboten.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "U-TURN" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "U-TURN"
+    }
   },
   {
     "id": "trn-09",
@@ -135,13 +231,25 @@
       "de": "An welchem dieser Orte ist ein U-Turn verboten?"
     },
     "options": [
-      { "en": "Across a single set of double yellow lines", "de": "Über ein einzelnes Paar doppelter gelber Linien" },
-      { "en": "In front of a fire station", "de": "Vor einer Feuerwache" },
-      { "en": "At an intersection on a green arrow, with no sign against it", "de": "An einer Kreuzung bei grünem Pfeil, wenn kein Schild es verbietet" }
+      {
+        "en": "Across a single set of double yellow lines",
+        "de": "Über ein einzelnes Paar doppelter gelber Linien"
+      },
+      {
+        "en": "In front of a fire station",
+        "de": "Vor einer Feuerwache"
+      },
+      {
+        "en": "At an intersection on a green arrow, with no sign against it",
+        "de": "An einer Kreuzung bei grünem Pfeil, wenn kein Schild es verbietet"
+      }
     ],
     "answer": 1,
     "explain": "Vor einer Feuerwache (fire station) ist ein U-Turn nie erlaubt, und ihre Einfahrt darfst du nie zum Wenden benutzen. Ebenfalls verboten: bei einem NO U-TURN-Schild, an Bahnübergängen, auf Einbahnstraßen, bei weniger als 200 Fuß Sicht in jede Richtung, quer über den Mittelstreifen einer geteilten Straße und in Geschäftsvierteln, außer an Kreuzungen oder Öffnungen im Mittelstreifen. Über ein einzelnes Paar doppelter gelber Linien darfst du dagegen wenden.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "U-TURN" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "U-TURN"
+    }
   },
   {
     "id": "trn-10",
@@ -151,13 +259,25 @@
       "de": "Du hast für einen Spurwechsel geblinkt und in die Spiegel geschaut. Was solltest du noch tun, bevor du rüberziehst?"
     },
     "options": [
-      { "en": "Slow down well below the speed of traffic", "de": "Deutlich unter das Tempo des Verkehrs abbremsen" },
-      { "en": "Rely on your mirrors only, without turning your head", "de": "Dich nur auf die Spiegel verlassen, ohne den Kopf zu drehen" },
-      { "en": "Look over your shoulder in the direction you plan to move", "de": "Über die Schulter in die Richtung schauen, in die du wechseln willst" }
+      {
+        "en": "Slow down well below the speed of traffic",
+        "de": "Deutlich unter das Tempo des Verkehrs abbremsen"
+      },
+      {
+        "en": "Rely on your mirrors only, without turning your head",
+        "de": "Dich nur auf die Spiegel verlassen, ohne den Kopf zu drehen"
+      },
+      {
+        "en": "Look over your shoulder in the direction you plan to move",
+        "de": "Über die Schulter in die Richtung schauen, in die du wechseln willst"
+      }
     ],
     "answer": 2,
     "explain": "Vor jedem Spurwechsel blinkst du, prüfst die Spiegel und den Verkehr hinter und neben dir und schaust über die Schulter in die Zielrichtung (look over your shoulder), um den toten Winkel zu prüfen. Langsamer werden musst du vor einem Spurwechsel nicht (not necessary to slow down).",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Changing Lanes" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Changing Lanes"
+    }
   },
   {
     "id": "trn-11",
@@ -167,13 +287,25 @@
       "de": "Du fährst auf einer Straße mit je einer Spur pro Richtung, neben deiner Spur ist die Mittellinie unterbrochen gelb, und es kommt kein Gegenverkehr. In welcher Situation darfst du mit dem Überholen beginnen?"
     },
     "options": [
-      { "en": "A bridge is 75 feet ahead", "de": "Eine Brücke ist 75 Fuß entfernt" },
-      { "en": "A curve is at least one-third of a mile ahead", "de": "Eine Kurve ist mindestens eine Drittelmeile entfernt" },
-      { "en": "A railroad crossing is 50 feet ahead", "de": "Ein Bahnübergang ist 50 Fuß entfernt" }
+      {
+        "en": "A bridge is 75 feet ahead",
+        "de": "Eine Brücke ist 75 Fuß entfernt"
+      },
+      {
+        "en": "A curve is at least one-third of a mile ahead",
+        "de": "Eine Kurve ist mindestens eine Drittelmeile entfernt"
+      },
+      {
+        "en": "A railroad crossing is 50 feet ahead",
+        "de": "Ein Bahnübergang ist 50 Fuß entfernt"
+      }
     ],
     "answer": 1,
     "explain": "Nicht überholen innerhalb von 100 Fuß (ca. 30 m) vor einer Kreuzung, einer Brücke, einem Tunnel, einem Bahnübergang oder einer anderen Gefahrenstelle. Für sicheres Überholen sollte ein Hügel oder eine Kurve mindestens eine Drittelmeile (one-third of a mile, ca. 540 m) entfernt sein.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Passing" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Passing"
+    }
   },
   {
     "id": "trn-12",
@@ -183,13 +315,25 @@
       "de": "Wann darfst du ein anderes Fahrzeug rechts überholen?"
     },
     "options": [
-      { "en": "On an open highway with two or more lanes going in your direction", "de": "Auf einem Highway (open highway) mit zwei oder mehr Spuren in deine Richtung" },
-      { "en": "On a road with one lane each way, by using the unpaved shoulder", "de": "Auf einer Straße mit je einer Spur pro Richtung, über den unbefestigten Seitenstreifen" },
-      { "en": "Never, because passing on the right is always illegal", "de": "Nie, weil Rechtsüberholen immer verboten ist" }
+      {
+        "en": "On an open highway with two or more lanes going in your direction",
+        "de": "Auf einem Highway mit zwei oder mehr Spuren in deine Richtung"
+      },
+      {
+        "en": "On a road with one lane each way, by using the unpaved shoulder",
+        "de": "Auf einer Straße mit je einer Spur pro Richtung, über den unbefestigten Seitenstreifen"
+      },
+      {
+        "en": "Never, because passing on the right is always illegal",
+        "de": "Nie, weil Rechtsüberholen immer verboten ist"
+      }
     ],
     "answer": 0,
     "explain": "Rechts überholen darfst du nur, wenn ein Highway (open highway) zwei oder mehr Spuren in deine Richtung hat, wenn der Fahrer vor dir links abbiegt und du sicher rechts vorbeikommst, oder auf einer Einbahnstraße. Verlasse dazu nie den befestigten Teil der Fahrbahn (paved or main-traveled part).",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "How to Pass" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "How to Pass"
+    }
   },
   {
     "id": "trn-13",
@@ -199,13 +343,25 @@
       "de": "Ein Fahrzeug hinter dir zeigt an, dass es dich überholen will. Was tust du?"
     },
     "options": [
-      { "en": "Speed up so you do not fall behind", "de": "Beschleunigen, damit du nicht zurückfällst" },
-      { "en": "Pull onto the shoulder and stop", "de": "Auf den Seitenstreifen fahren und anhalten" },
-      { "en": "Keep your lane position and your speed", "de": "Spurposition und Tempo beibehalten" }
+      {
+        "en": "Speed up so you do not fall behind",
+        "de": "Beschleunigen, damit du nicht zurückfällst"
+      },
+      {
+        "en": "Pull onto the shoulder and stop",
+        "de": "Auf den Seitenstreifen fahren und anhalten"
+      },
+      {
+        "en": "Keep your lane position and your speed",
+        "de": "Spurposition und Tempo beibehalten"
+      }
     ],
     "answer": 2,
     "explain": "Wenn dich jemand überholt oder das ankündigt, lass ihn vorbei (allow the vehicle to pass): Bleib in deiner Spurposition und halte dein Tempo (maintain your lane position and your speed).",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Being Passed" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Being Passed"
+    }
   },
   {
     "id": "trn-14",
@@ -215,12 +371,24 @@
       "de": "Du wartest darauf, links abzubiegen. Ein entgegenkommendes Auto blinkt rechts. Was tust du?"
     },
     "options": [
-      { "en": "Wait until the car actually starts its turn before you begin yours", "de": "Warten, bis das Auto wirklich abbiegt, bevor du selbst abbiegst" },
-      { "en": "Turn now, because the car will turn before it reaches you", "de": "Jetzt abbiegen, weil das Auto abbiegt, bevor es dich erreicht" },
-      { "en": "Start your turn as soon as the car begins to slow down", "de": "Losfahren, sobald das Auto langsamer wird" }
+      {
+        "en": "Wait until the car actually starts its turn before you begin yours",
+        "de": "Warten, bis das Auto wirklich abbiegt, bevor du selbst abbiegst"
+      },
+      {
+        "en": "Turn now, because the car will turn before it reaches you",
+        "de": "Jetzt abbiegen, weil das Auto abbiegt, bevor es dich erreicht"
+      },
+      {
+        "en": "Start your turn as soon as the car begins to slow down",
+        "de": "Losfahren, sobald das Auto langsamer wird"
+      }
     ],
     "answer": 0,
     "explain": "Verlass dich nicht auf den Blinker: Der Fahrer kann versehentlich blinken oder erst hinter dir abbiegen wollen. Warte, bis das Fahrzeug tatsächlich abbiegt (wait for the vehicle to start its turn), bevor du links abbiegst.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Crossing or Entering Traffic" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Crossing or Entering Traffic"
+    }
   }
 ]

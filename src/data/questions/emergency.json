@@ -7,13 +7,25 @@
       "de": "Du hörst eine Sirene und siehst hinter dir einen Krankenwagen mit roten Blinklichtern. Was tust du?"
     },
     "options": [
-      { "en": "Drive to the right edge of the road and stop until it has passed", "de": "An den rechten Fahrbahnrand fahren und anhalten, bis er vorbei ist" },
-      { "en": "Stop right away where you are, even in the middle of your lane", "de": "Sofort anhalten, wo du bist, auch mitten in deiner Spur" },
-      { "en": "If you are in the left lane, move to the left edge to open a corridor", "de": "Wenn du auf der linken Spur bist, an den linken Rand fahren und eine Gasse bilden" }
+      {
+        "en": "Drive to the right edge of the road and stop until it has passed",
+        "de": "An den rechten Fahrbahnrand fahren und anhalten, bis er vorbei ist"
+      },
+      {
+        "en": "Stop right away where you are, even in the middle of your lane",
+        "de": "Sofort anhalten, wo du bist, auch mitten in deiner Spur"
+      },
+      {
+        "en": "If you are in the left lane, move to the left edge to open a corridor",
+        "de": "Wenn du auf der linken Spur bist, an den linken Rand fahren und eine Gasse bilden"
+      }
     ],
     "answer": 0,
     "explain": "Einsatzfahrzeugen mit Sirene und roten Lichtern (siren and red lights) gibst du Vorfahrt: Fahr an den rechten Fahrbahnrand und halte an, bis sie vorbei sind. Das Handbuch nennt dafür nur den rechten Rand, nicht den linken wie bei der deutschen Rettungsgasse. Wer nicht ranfährt, kann ein Ticket bekommen.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Emergency Vehicles" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Emergency Vehicles"
+    }
   },
   {
     "id": "emg-02",
@@ -23,13 +35,25 @@
       "de": "Du bist schon in einer Kreuzung, als sich ein Einsatzfahrzeug mit Sirene nähert. Was tust du?"
     },
     "options": [
-      { "en": "Stop right away in the intersection", "de": "Sofort in der Kreuzung anhalten" },
-      { "en": "Continue through the intersection, then pull to the right and stop", "de": "Weiter durch die Kreuzung fahren, dann rechts ranfahren und anhalten" },
-      { "en": "Back up out of the intersection to make room", "de": "Aus der Kreuzung zurücksetzen, um Platz zu machen" }
+      {
+        "en": "Stop right away in the intersection",
+        "de": "Sofort in der Kreuzung anhalten"
+      },
+      {
+        "en": "Continue through the intersection, then pull to the right and stop",
+        "de": "Weiter durch die Kreuzung fahren, dann rechts ranfahren und anhalten"
+      },
+      {
+        "en": "Back up out of the intersection to make room",
+        "de": "Aus der Kreuzung zurücksetzen, um Platz zu machen"
+      }
     ],
     "answer": 1,
     "explain": "Bist du schon in der Kreuzung (intersection), fährst du weiter hindurch, statt dort anzuhalten oder zurückzusetzen. Danach fährst du nach rechts, sobald es sicher ist, und hältst an, bis das Einsatzfahrzeug vorbei ist.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Emergency Vehicles" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Emergency Vehicles"
+    }
   },
   {
     "id": "emg-03",
@@ -39,13 +63,25 @@
       "de": "Innerhalb welcher Entfernung ist es verboten, einem Feuerwehrauto, Krankenwagen oder Polizeiauto mit eingeschalteter Sirene oder Blinklicht zu folgen?"
     },
     "options": [
-      { "en": "100 feet", "de": "100 Fuß" },
-      { "en": "500 feet", "de": "500 Fuß" },
-      { "en": "300 feet", "de": "300 Fuß" }
+      {
+        "en": "100 feet",
+        "de": "100 Fuß"
+      },
+      {
+        "en": "500 feet",
+        "de": "500 Fuß"
+      },
+      {
+        "en": "300 feet",
+        "de": "300 Fuß"
+      }
     ],
     "answer": 2,
     "explain": "Einem Einsatzfahrzeug mit Sirene oder Blinklicht darfst du nicht näher als 300 Fuß (ca. 90 m) folgen (follow within 300 feet). 500 Fuß ist der Abstand zum Gegenverkehr, ab dem du abblendest, 100 Fuß die Strecke, die du vor dem Abbiegen mindestens blinkst.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Emergency Vehicles" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Emergency Vehicles"
+    }
   },
   {
     "id": "emg-04",
@@ -55,13 +91,25 @@
       "de": "Auf dem Freeway näherst du dich einem Abschleppwagen, der mit gelben Warnblinklichtern (amber) auf dem Seitenstreifen steht. Was musst du tun?"
     },
     "options": [
-      { "en": "Move over and slow down", "de": "Ausweichen (move over) und langsamer fahren" },
-      { "en": "Nothing special, because the rule only covers police cars, fire engines, and ambulances", "de": "Nichts Besonderes, die Regel gilt nur für Polizei, Feuerwehr und Krankenwagen" },
-      { "en": "Stop behind the tow truck until it drives away", "de": "Hinter dem Abschleppwagen anhalten, bis er wegfährt" }
+      {
+        "en": "Move over and slow down",
+        "de": "Auf eine andere Spur ausweichen und langsamer fahren"
+      },
+      {
+        "en": "Nothing special, because the rule only covers police cars, fire engines, and ambulances",
+        "de": "Nichts Besonderes, die Regel gilt nur für Polizei, Feuerwehr und Krankenwagen"
+      },
+      {
+        "en": "Stop behind the tow truck until it drives away",
+        "de": "Hinter dem Abschleppwagen anhalten, bis er wegfährt"
+      }
     ],
     "answer": 0,
     "explain": "Die Regel Move Over and Slow Down gilt für stehende Einsatzfahrzeuge mit Warnlicht, für Abschleppwagen mit gelben Warnblinklichtern (amber warning lights) und für haltende Straßenbaufahrzeuge mit Warnblinklicht: Du musst ausweichen und langsamer fahren. Sie gilt also nicht nur für Polizei, Feuerwehr und Krankenwagen.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Move Over and Slow Down" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Move Over and Slow Down"
+    }
   },
   {
     "id": "emg-05",
@@ -71,13 +119,25 @@
       "de": "Deine Ampel zeigt Grün, aber ein Feuerwehrmann, der den Verkehr regelt, gibt dir ein Zeichen anzuhalten. Was tust du?"
     },
     "options": [
-      { "en": "Keep going, because a green light overrides hand signals", "de": "Weiterfahren, weil Grün Vorrang vor Handzeichen hat" },
-      { "en": "Stop and follow the firefighter's directions", "de": "Anhalten und den Anweisungen des Feuerwehrmanns folgen" },
-      { "en": "Slow down and drive through carefully", "de": "Langsamer werden und vorsichtig durchfahren" }
+      {
+        "en": "Keep going, because a green light overrides hand signals",
+        "de": "Weiterfahren, weil Grün Vorrang vor Handzeichen hat"
+      },
+      {
+        "en": "Stop and follow the firefighter's directions",
+        "de": "Anhalten und den Anweisungen des Feuerwehrmanns folgen"
+      },
+      {
+        "en": "Slow down and drive through carefully",
+        "de": "Langsamer werden und vorsichtig durchfahren"
+      }
     ],
     "answer": 1,
     "explain": "Anweisungen von Polizei (law enforcement officer) und Feuerwehr (firefighter) musst du befolgen, auch wenn sie Schildern, Ampeln oder Gesetzen widersprechen. Hier hältst du also an, obwohl deine Ampel grün ist.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Emergency Vehicles" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Emergency Vehicles"
+    }
   },
   {
     "id": "emg-06",
@@ -87,13 +147,25 @@
       "de": "Was kann passieren, wenn du nur zum Zuschauen zu einem Brand oder Unfall fährst?"
     },
     "options": [
-      { "en": "Nothing, as long as you park at least 300 feet away", "de": "Nichts, solange du mindestens 300 Fuß entfernt parkst" },
-      { "en": "Nothing, as long as your emergency flashers are on", "de": "Nichts, solange deine Warnblinkanlage eingeschaltet ist" },
-      { "en": "You can be arrested, because you get in the way of rescue crews", "de": "Du kannst festgenommen werden, weil du Rettungskräfte behinderst" }
+      {
+        "en": "Nothing, as long as you park at least 300 feet away",
+        "de": "Nichts, solange du mindestens 300 Fuß entfernt parkst"
+      },
+      {
+        "en": "Nothing, as long as your emergency flashers are on",
+        "de": "Nichts, solange deine Warnblinkanlage eingeschaltet ist"
+      },
+      {
+        "en": "You can be arrested, because you get in the way of rescue crews",
+        "de": "Du kannst festgenommen werden, weil du Rettungskräfte behinderst"
+      }
     ],
     "answer": 2,
     "explain": "Wer zu einem Brand, Unfall oder einer anderen Katastrophe fährt, kann festgenommen werden (arrested), weil er Feuerwehr, Rettungsdienst und andere Einsatzkräfte behindert. Die 300-Fuß-Regel betrifft etwas anderes: das Hinterherfahren hinter Einsatzfahrzeugen mit Sirene oder Blinklicht.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Emergency Vehicles" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Emergency Vehicles"
+    }
   },
   {
     "id": "emg-07",
@@ -103,13 +175,25 @@
       "de": "Ein Streifenwagen mit Blinklicht fordert dich zum Anhalten auf, während du auf der Fahrgemeinschaftsspur (HOV lane) fährst. Was tust du?"
     },
     "options": [
-      { "en": "Turn on your right turn signal and move all the way onto the right shoulder", "de": "Rechts blinken und ganz auf den rechten Seitenstreifen fahren" },
-      { "en": "Stop on the left shoulder next to the carpool lane", "de": "Auf dem linken Seitenstreifen neben der Fahrgemeinschaftsspur anhalten" },
-      { "en": "Stop in the carpool lane and wait there for the officer", "de": "In der Fahrgemeinschaftsspur anhalten und dort auf den Beamten warten" }
+      {
+        "en": "Turn on your right turn signal and move all the way onto the right shoulder",
+        "de": "Rechts blinken und ganz auf den rechten Seitenstreifen fahren"
+      },
+      {
+        "en": "Stop on the left shoulder next to the carpool lane",
+        "de": "Auf dem linken Seitenstreifen neben der Fahrgemeinschaftsspur anhalten"
+      },
+      {
+        "en": "Stop in the carpool lane and wait there for the officer",
+        "de": "In der Fahrgemeinschaftsspur anhalten und dort auf den Beamten warten"
+      }
     ],
     "answer": 0,
     "explain": "Bei einer Polizeikontrolle (law enforcement stop) blinkst du rechts, um zu zeigen, dass du den Beamten gesehen hast, und fährst ganz auf den rechten Seitenstreifen, auch aus der HOV-Spur, möglichst an einer gut beleuchteten Stelle. Danach: Radio aus, im Auto bleiben, Fenster herunterlassen und die Hände gut sichtbar halten, bevor der Beamte bei dir ist.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "During a Law Enforcement Stop" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "During a Law Enforcement Stop"
+    }
   },
   {
     "id": "emg-08",
@@ -119,13 +203,25 @@
       "de": "Auf dem Freeway schaltet ein Streifenwagen vor dir seine Einsatzlichter ein und fährt langsam in Schlangenlinien über die Spuren (traffic break). Was tust du?"
     },
     "options": [
-      { "en": "Pass the patrol car carefully, since it is moving slowly", "de": "Den Streifenwagen vorsichtig überholen, weil er langsam fährt" },
-      { "en": "Turn on your emergency flashers, slow to the officer's speed, and stay behind the patrol car", "de": "Warnblinkanlage einschalten, auf das Tempo des Beamten abbremsen und hinter dem Streifenwagen bleiben" },
-      { "en": "Brake hard and stop right away in your lane", "de": "Stark bremsen und sofort in deiner Spur anhalten" }
+      {
+        "en": "Pass the patrol car carefully as soon as there is a gap, since it is moving so slowly",
+        "de": "Den Streifenwagen vorsichtig überholen, sobald eine Lücke frei ist, weil er so langsam fährt"
+      },
+      {
+        "en": "Turn on your emergency flashers, slow to the officer's speed, and stay behind the patrol car",
+        "de": "Warnblinkanlage einschalten, auf das Tempo des Beamten abbremsen und hinter dem Streifenwagen bleiben"
+      },
+      {
+        "en": "Brake hard and stop right away in your lane so you do not get too close to the patrol car",
+        "de": "Stark bremsen und sofort in deiner Spur anhalten, damit du dem Streifenwagen nicht zu nahe kommst"
+      }
     ],
     "answer": 1,
     "explain": "Bei einer Verkehrsbremse durch die Polizei (traffic break) schaltest du die Warnblinkanlage ein, verringerst langsam dein Tempo auf das des Beamten und hältst Abstand zum Streifenwagen. Bremse nicht plötzlich, außer um einen Unfall zu vermeiden, und überhole den Streifenwagen nicht. Beschleunige erst wieder, wenn der Beamte seine Einsatzlichter ausschaltet und der Verkehr es zulässt.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Law Enforcement Traffic Breaks" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Law Enforcement Traffic Breaks"
+    }
   },
   {
     "id": "emg-09",
@@ -135,12 +231,24 @@
       "de": "Ein Trauerzug, angeführt von einem Verkehrspolizisten, fährt durch eine Kreuzung, an der du Grün hast. Was tust du?"
     },
     "options": [
-      { "en": "Drive through a gap between the cars, since your light is green", "de": "Durch eine Lücke zwischen den Autos fahren, weil du Grün hast" },
-      { "en": "Go as soon as the lead officer's vehicle has passed", "de": "Losfahren, sobald das Fahrzeug des Polizisten an der Spitze vorbei ist" },
-      { "en": "Wait until the whole procession has passed, because it has the right-of-way", "de": "Warten, bis der ganze Trauerzug vorbei ist, weil er Vorfahrt hat" }
+      {
+        "en": "Drive through a gap between the cars, since your light is green",
+        "de": "Durch eine Lücke zwischen den Autos fahren, weil du Grün hast"
+      },
+      {
+        "en": "Go as soon as the lead officer's vehicle has passed",
+        "de": "Losfahren, sobald das Fahrzeug des Polizisten an der Spitze vorbei ist"
+      },
+      {
+        "en": "Wait until the whole procession has passed, because it has the right-of-way",
+        "de": "Warten, bis der ganze Trauerzug vorbei ist, weil er Vorfahrt hat"
+      }
     ],
     "answer": 2,
     "explain": "Ein Trauerzug (funeral procession) wird von einem Verkehrspolizisten angeführt und hat Vorfahrt (right-of-way). Die Fahrzeuge im Zug haben Markierungen an der Windschutzscheibe und fahren mit Licht. Wer einen Trauerzug unterbricht, kann ein Ticket bekommen.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Other Important Roadway Information" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Other Important Roadway Information"
+    }
   }
 ]

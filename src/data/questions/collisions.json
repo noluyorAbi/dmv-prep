@@ -2,131 +2,281 @@
   {
     "id": "col-01",
     "topic": "collisions",
-    "q": { "en": "What minimum amounts must your vehicle insurance cover for death or injury and for property damage?", "de": "Welche Mindestbeträge muss deine Kfz-Versicherung für Tod oder Verletzung und für Sachschäden abdecken?" },
+    "q": {
+      "en": "What minimum amounts must your vehicle insurance cover for death or injury and for property damage?",
+      "de": "Welche Mindestbeträge muss deine Kfz-Versicherung für Tod oder Verletzung und für Sachschäden abdecken?"
+    },
     "options": [
-      { "en": "$15,000 for one person, $30,000 for more than one person, $5,000 for property damage", "de": "15.000 $ für eine Person, 30.000 $ für mehr als eine Person, 5.000 $ für Sachschäden" },
-      { "en": "$30,000 for one person, $60,000 for more than one person, $15,000 for property damage", "de": "30.000 $ für eine Person, 60.000 $ für mehr als eine Person, 15.000 $ für Sachschäden" },
-      { "en": "$50,000 for one person, $100,000 for more than one person, $25,000 for property damage", "de": "50.000 $ für eine Person, 100.000 $ für mehr als eine Person, 25.000 $ für Sachschäden" }
+      {
+        "en": "$15,000 for one person, $30,000 for more than one person, $5,000 for property damage",
+        "de": "15.000 $ für eine Person, 30.000 $ für mehr als eine Person, 5.000 $ für Sachschäden"
+      },
+      {
+        "en": "$30,000 for one person, $60,000 for more than one person, $15,000 for property damage",
+        "de": "30.000 $ für eine Person, 60.000 $ für mehr als eine Person, 15.000 $ für Sachschäden"
+      },
+      {
+        "en": "$50,000 for one person, $100,000 for more than one person, $25,000 for property damage",
+        "de": "50.000 $ für eine Person, 100.000 $ für mehr als eine Person, 25.000 $ für Sachschäden"
+      }
     ],
     "answer": 1,
     "explain": "Deine Versicherung muss mindestens 30.000 $ für Tod oder Verletzung einer Person, 60.000 $ für Tod oder Verletzung mehrerer Personen und 15.000 $ für Sachschäden (property damage) abdecken. Den Versicherungsnachweis (proof of insurance) musst du beim Fahren und zur Fahrprüfung dabeihaben.",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "Insurance Requirements" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "Insurance Requirements"
+    }
   },
   {
     "id": "col-02",
     "topic": "collisions",
-    "q": { "en": "You are in a collision and do not have the required insurance. The other driver caused the collision. What happens to your driving privilege?", "de": "Du hast einen Unfall und keine ausreichende Versicherung. Der andere Fahrer hat den Unfall verursacht. Was passiert mit deiner Fahrerlaubnis?" },
+    "q": {
+      "en": "You are in a collision and do not have the required insurance. The other driver caused the collision. What happens to your driving privilege?",
+      "de": "Du hast einen Unfall und keine ausreichende Versicherung. Der andere Fahrer hat den Unfall verursacht. Was passiert mit deiner Fahrerlaubnis?"
+    },
     "options": [
-      { "en": "Nothing, because you did not cause the collision", "de": "Nichts, weil du den Unfall nicht verursacht hast" },
-      { "en": "It will be suspended for up to four years", "de": "Sie wird für bis zu vier Jahre ausgesetzt (suspended)" },
-      { "en": "It will be suspended for 10 days", "de": "Sie wird für 10 Tage ausgesetzt" }
+      {
+        "en": "Nothing, because you did not cause the collision",
+        "de": "Nichts, weil du den Unfall nicht verursacht hast"
+      },
+      {
+        "en": "It will be suspended for up to four years",
+        "de": "Sie wird für bis zu vier Jahre ausgesetzt"
+      },
+      {
+        "en": "It will be suspended for 10 days",
+        "de": "Sie wird für 10 Tage ausgesetzt"
+      }
     ],
     "answer": 1,
     "explain": "Hast du bei einem Unfall keine ausreichende Versicherung, wird deine Fahrerlaubnis für bis zu vier Jahre ausgesetzt, egal wer schuld war. In den letzten drei Jahren der Sperre kannst du den Führerschein zurückbekommen, wenn du einen Versicherungsnachweis (SR 22/SR 1P) vorlegst und drei Jahre lang aufrechterhältst.",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "Driving Without Insurance" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "Driving Without Insurance"
+    }
   },
   {
     "id": "col-03",
     "topic": "collisions",
-    "q": { "en": "Which of these is one of the most common causes of collisions?", "de": "Was davon gehört zu den häufigsten Unfallursachen?" },
+    "q": {
+      "en": "Which of these is one of the most common causes of collisions?",
+      "de": "Was davon gehört zu den häufigsten Unfallursachen?"
+    },
     "options": [
-      { "en": "Driving faster or slower than the flow of traffic", "de": "Schneller oder langsamer fahren als der Verkehrsfluss" },
-      { "en": "Driving with your headlights on during the day", "de": "Tagsüber mit eingeschaltetem Licht fahren" },
-      { "en": "Keeping a three-second following distance", "de": "Drei Sekunden Abstand zum Vorderfahrzeug halten" }
+      {
+        "en": "Driving faster or slower than the flow of traffic",
+        "de": "Schneller oder langsamer fahren als der Verkehrsfluss"
+      },
+      {
+        "en": "Driving with your headlights on during the day",
+        "de": "Tagsüber mit eingeschaltetem Licht fahren"
+      },
+      {
+        "en": "Keeping a three-second following distance",
+        "de": "Drei Sekunden Abstand zum Vorderfahrzeug halten"
+      }
     ],
     "answer": 0,
     "explain": "Zu den häufigsten Unfallursachen gehören Ablenkung (driver distractions), unangepasste Geschwindigkeit, falsches Abbiegen, Missachten der Vorfahrt sowie von Ampeln und Schildern, Fahren auf der falschen Straßenseite und ein Fahrzeug, das schneller oder langsamer als der Verkehrsfluss fährt (flow of traffic). Auch langsamer als der Verkehrsfluss zu fahren kann also zu Unfällen führen.",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "Causes of Collisions" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "Causes of Collisions"
+    }
   },
   {
     "id": "col-04",
     "topic": "collisions",
-    "q": { "en": "You see a vehicle's emergency flashers ahead. What should you do?", "de": "Du siehst vor dir die Warnblinkanlage (emergency flashers) eines Fahrzeugs. Was solltest du tun?" },
+    "q": {
+      "en": "You see a vehicle's emergency flashers ahead. What should you do?",
+      "de": "Du siehst vor dir die Warnblinkanlage (emergency flashers) eines Fahrzeugs. Was solltest du tun?"
+    },
     "options": [
-      { "en": "Speed up to get past the area quickly", "de": "Beschleunigen, um schnell vorbeizukommen" },
-      { "en": "Stop in your lane until the flashers are turned off", "de": "Auf deiner Spur anhalten, bis die Warnblinker ausgeschaltet werden" },
-      { "en": "Slow down, because there may be a collision or other road emergency", "de": "Langsamer fahren, weil dort ein Unfall oder ein anderer Notfall sein kann" }
+      {
+        "en": "Speed up to get past the area quickly",
+        "de": "Beschleunigen, um schnell vorbeizukommen"
+      },
+      {
+        "en": "Stop in your lane until the flashers are turned off",
+        "de": "Auf deiner Spur anhalten, bis die Warnblinker ausgeschaltet werden"
+      },
+      {
+        "en": "Slow down, because there may be a collision or other road emergency",
+        "de": "Langsamer fahren, weil dort ein Unfall oder ein anderer Notfall sein kann"
+      }
     ],
     "answer": 2,
     "explain": "Siehst du vorne Warnblinker (emergency flashers), fahr langsamer: Dort kann ein Unfall oder ein anderer Notfall auf der Straße sein. Fahr vorsichtig vorbei und meide Unfallstellen nach Möglichkeit, damit Verletzte schneller Hilfe bekommen.",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "Causes of Collisions" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "Causes of Collisions"
+    }
   },
   {
     "id": "col-05",
     "topic": "collisions",
-    "q": { "en": "You are in a minor collision on a busy street, and no one is hurt. What should you do?", "de": "Du hast auf einer belebten Straße einen leichten Unfall, und niemand ist verletzt. Was solltest du tun?" },
+    "q": {
+      "en": "You are in a minor collision on a busy street, and no one is hurt. What should you do?",
+      "de": "Du hast auf einer belebten Straße einen leichten Unfall, und niemand ist verletzt. Was solltest du tun?"
+    },
     "options": [
-      { "en": "Leave the vehicles where they are until law enforcement arrives", "de": "Die Fahrzeuge stehen lassen, bis die Polizei eintrifft" },
-      { "en": "Move your vehicle out of traffic, then call 911", "de": "Dein Fahrzeug aus dem Verkehr fahren und dann 911 anrufen" },
-      { "en": "Drive away, since no one was hurt", "de": "Weiterfahren, da niemand verletzt wurde" }
+      {
+        "en": "Leave the vehicles where they are until law enforcement arrives",
+        "de": "Die Fahrzeuge stehen lassen, bis die Polizei eintrifft"
+      },
+      {
+        "en": "Move your vehicle out of traffic, then call 911",
+        "de": "Dein Fahrzeug aus dem Verkehr fahren und dann 911 anrufen"
+      },
+      {
+        "en": "Drive away, since no one was hurt",
+        "de": "Weiterfahren, da niemand verletzt wurde"
+      }
     ],
     "answer": 1,
     "explain": "Nach einem Unfall musst du immer anhalten; wer wegfährt, begeht Fahrerflucht (hit-and-run) und wird hart bestraft. Ist niemand verletzt, fahr dein Fahrzeug aus dem Verkehr und ruf dann 911 an; ist jemand verletzt, ruf sofort 911 an.",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "What to Do if You Are in a Collision" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "What to Do if You Are in a Collision"
+    }
   },
   {
     "id": "col-06",
     "topic": "collisions",
-    "q": { "en": "After a collision, what must you show to the other driver involved?", "de": "Was musst du nach einem Unfall dem anderen beteiligten Fahrer zeigen?" },
+    "q": {
+      "en": "After a collision, what must you show to the other driver involved?",
+      "de": "Was musst du nach einem Unfall dem anderen beteiligten Fahrer zeigen?"
+    },
     "options": [
-      { "en": "Your driver's license, registration card, insurance information, and current address", "de": "Deinen Führerschein, Fahrzeugschein (registration card), Versicherungsdaten und deine aktuelle Adresse" },
-      { "en": "Only your name and phone number", "de": "Nur deinen Namen und deine Telefonnummer" },
-      { "en": "Nothing, unless law enforcement asks you to", "de": "Nichts, außer die Polizei verlangt es" }
+      {
+        "en": "Your driver's license, registration card, insurance information, and current address",
+        "de": "Deinen Führerschein, Fahrzeugschein, Versicherungsdaten und deine aktuelle Adresse"
+      },
+      {
+        "en": "Only your name and phone number, because your address and insurance details are private",
+        "de": "Nur deinen Namen und deine Telefonnummer, weil Adresse und Versicherungsdaten privat sind"
+      },
+      {
+        "en": "Nothing, because you only have to show your documents if a law enforcement officer asks",
+        "de": "Nichts, denn deine Dokumente musst du nur zeigen, wenn ein Polizeibeamter danach fragt"
+      }
     ],
     "answer": 0,
     "explain": "Zeig deinen Führerschein, den Fahrzeugschein (vehicle registration card), deine Versicherungsdaten und deine aktuelle Adresse dem anderen Fahrer, der Polizei und allen anderen Beteiligten. Den Versicherungsnachweis (proof of insurance) musst du beim Fahren immer dabeihaben.",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "What to Do if You Are in a Collision" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "What to Do if You Are in a Collision"
+    }
   },
   {
     "id": "col-07",
     "topic": "collisions",
-    "q": { "en": "Someone is injured in a collision you are involved in. When must you report it to law enforcement?", "de": "Bei einem Unfall, an dem du beteiligt bist, wird jemand verletzt. Bis wann musst du den Unfall der Polizei melden?" },
+    "q": {
+      "en": "Someone is injured in a collision you are involved in. When must you report it to law enforcement?",
+      "de": "Bei einem Unfall, an dem du beteiligt bist, wird jemand verletzt. Bis wann musst du den Unfall der Polizei melden?"
+    },
     "options": [
-      { "en": "Within 24 hours", "de": "Innerhalb von 24 Stunden" },
-      { "en": "Within 10 days", "de": "Innerhalb von 10 Tagen" },
-      { "en": "Only if the injured person asks you to", "de": "Nur wenn die verletzte Person dich darum bittet" }
+      {
+        "en": "Within 24 hours",
+        "de": "Innerhalb von 24 Stunden"
+      },
+      {
+        "en": "Within 10 days",
+        "de": "Innerhalb von 10 Tagen"
+      },
+      {
+        "en": "Only if the injured person asks you to",
+        "de": "Nur wenn die verletzte Person dich darum bittet"
+      }
     ],
     "answer": 0,
     "explain": "Wird jemand verletzt oder getötet, musst du den Unfall innerhalb von 24 Stunden der Polizei (law enforcement) melden; das kann auch dein Versicherungsagent, Makler oder Rechtsvertreter übernehmen. Die 10 Tage gelten für die separate Meldung an das DMV (SR 1).",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "What to Do if You Are in a Collision" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "What to Do if You Are in a Collision"
+    }
   },
   {
     "id": "col-08",
     "topic": "collisions",
-    "q": { "en": "You back into a parked car and cannot find the owner. What must you do?", "de": "Du fährst beim Rückwärtsfahren gegen ein geparktes Auto und findest den Besitzer nicht. Was musst du tun?" },
+    "q": {
+      "en": "You back into a parked car and cannot find the owner. What must you do?",
+      "de": "Du fährst beim Rückwärtsfahren gegen ein geparktes Auto und findest den Besitzer nicht. Was musst du tun?"
+    },
     "options": [
-      { "en": "Wait 10 minutes, then leave if the owner does not return", "de": "10 Minuten warten und wegfahren, wenn der Besitzer nicht zurückkommt" },
-      { "en": "Leave a note with only your phone number", "de": "Einen Zettel nur mit deiner Telefonnummer hinterlassen" },
-      { "en": "Leave a note with your name, phone number, and address, and report it to law enforcement", "de": "Einen Zettel mit Namen, Telefonnummer und Adresse hinterlassen und den Unfall der Polizei melden" }
+      {
+        "en": "Wait 10 minutes, then leave if the owner does not return",
+        "de": "10 Minuten warten und wegfahren, wenn der Besitzer nicht zurückkommt"
+      },
+      {
+        "en": "Leave a note with only your phone number",
+        "de": "Einen Zettel nur mit deiner Telefonnummer hinterlassen"
+      },
+      {
+        "en": "Leave a note with your name, phone number, and address, and report it to law enforcement",
+        "de": "Einen Zettel mit Namen, Telefonnummer und Adresse hinterlassen und den Unfall der Polizei melden"
+      }
     ],
     "answer": 2,
     "explain": "Versuch zuerst, den Besitzer zu finden. Gelingt das nicht, befestige einen Zettel (note) mit deinem Namen, deiner Telefonnummer und deiner Adresse sicher am Fahrzeug und melde den Unfall der Polizei (law enforcement).",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "What to Do if You Are in a Collision" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "What to Do if You Are in a Collision"
+    }
   },
   {
     "id": "col-09",
     "topic": "collisions",
-    "q": { "en": "You hit a dog with your car, and it is injured. What should you do?", "de": "Du hast mit deinem Auto einen Hund angefahren, und er ist verletzt. Was solltest du tun?" },
+    "q": {
+      "en": "You hit a dog with your car, and it is injured. What should you do?",
+      "de": "Du hast mit deinem Auto einen Hund angefahren, und er ist verletzt. Was solltest du tun?"
+    },
     "options": [
-      { "en": "Move the dog off the road right away", "de": "Den Hund sofort von der Straße tragen" },
-      { "en": "Drive on, because animals are not covered by collision rules", "de": "Weiterfahren, weil für Tiere keine Unfallregeln gelten" },
-      { "en": "Call the nearest humane society or law enforcement, and do not try to move the dog", "de": "Den nächsten Tierschutzverein (humane society) oder die Polizei rufen und nicht versuchen, den Hund zu bewegen" }
+      {
+        "en": "Move the dog off the road right away",
+        "de": "Den Hund sofort von der Straße tragen"
+      },
+      {
+        "en": "Drive on, because animals are not covered by collision rules",
+        "de": "Weiterfahren, weil für Tiere keine Unfallregeln gelten"
+      },
+      {
+        "en": "Call the nearest humane society or law enforcement, and do not try to move the dog",
+        "de": "Den nächsten Tierschutzverein oder die Polizei rufen und nicht versuchen, den Hund zu bewegen"
+      }
     ],
     "answer": 2,
     "explain": "Wenn du ein Tier tötest oder verletzt, ruf den nächsten Tierschutzverein (humane society) oder die Polizei (law enforcement). Versuch nicht, ein verletztes Tier zu bewegen.",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "What to Do if You Are in a Collision" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "What to Do if You Are in a Collision"
+    }
   },
   {
     "id": "col-10",
     "topic": "collisions",
-    "q": { "en": "You are in a collision that causes $1,500 in property damage. No one is hurt, and the other driver was at fault. What must you do?", "de": "Du hast einen Unfall mit 1.500 $ Sachschaden. Niemand ist verletzt, und der andere Fahrer war schuld. Was musst du tun?" },
+    "q": {
+      "en": "You are in a collision that causes $1,500 in property damage. No one is hurt, and the other driver was at fault. What must you do?",
+      "de": "Du hast einen Unfall mit 1.500 $ Sachschaden. Niemand ist verletzt, und der andere Fahrer war schuld. Was musst du tun?"
+    },
     "options": [
-      { "en": "Nothing, because the other driver was at fault", "de": "Nichts, weil der andere Fahrer schuld war" },
-      { "en": "Nothing, because law enforcement will report it to DMV for you", "de": "Nichts, weil die Polizei den Unfall für dich an das DMV meldet" },
-      { "en": "Report it to DMV within 10 days on an SR 1 form", "de": "Den Unfall innerhalb von 10 Tagen mit dem Formular SR 1 an das DMV melden" }
+      {
+        "en": "Nothing, because the other driver was at fault",
+        "de": "Nichts, weil der andere Fahrer schuld war"
+      },
+      {
+        "en": "Nothing, because law enforcement will report it to DMV for you",
+        "de": "Nichts, weil die Polizei den Unfall für dich an das DMV meldet"
+      },
+      {
+        "en": "Report it to DMV within 10 days on an SR 1 form",
+        "de": "Den Unfall innerhalb von 10 Tagen mit dem Formular SR 1 an das DMV melden"
+      }
     ],
     "answer": 2,
     "explain": "Bei mehr als 1.000 $ Sachschaden oder wenn jemand verletzt oder getötet wurde (auch leicht verletzt), muss jeder beteiligte Fahrer innerhalb von 10 Tagen ein SR 1 beim DMV einreichen, egal wer schuld war und auch auf Privatgelände. Die Polizei macht diese Meldung nicht für dich, und ohne Meldung wird deine Fahrerlaubnis ausgesetzt. Das DMV trägt den Unfall in dein Fahrerregister (driver's record) ein, unabhängig von der Schuld.",
-    "ref": { "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions", "heading": "Reporting a Collision" }
+    "ref": {
+      "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+      "heading": "Reporting a Collision"
+    }
   }
 ]

@@ -59,8 +59,8 @@
     "id": "cnd-03",
     "topic": "conditions",
     "q": {
-      "en": "After you drive through deep water, your brakes are wet. How can you dry them?",
-      "de": "Nachdem du durch tiefes Wasser gefahren bist, sind deine Bremsen nass. Wie kannst du sie trocknen?"
+      "en": "After you drive slowly through a flooded stretch of road, your brakes are wet. How can you dry them?",
+      "de": "Nachdem du langsam durch einen überfluteten Straßenabschnitt gefahren bist, sind deine Bremsen nass. Wie kannst du sie trocknen?"
     },
     "options": [
       {
@@ -177,15 +177,15 @@
     "options": [
       {
         "en": "Low-beam headlights",
-        "de": "Abblendlicht (low beams)"
+        "de": "Abblendlicht"
       },
       {
         "en": "High-beam headlights, so you can see farther",
-        "de": "Fernlicht (high beams), damit du weiter siehst"
+        "de": "Fernlicht, damit du weiter siehst"
       },
       {
         "en": "Only your fog lights or parking lights",
-        "de": "Nur Nebelscheinwerfer oder Standlicht (parking lights)"
+        "de": "Nur Nebelscheinwerfer oder Standlicht"
       }
     ],
     "answer": 0,
@@ -217,7 +217,7 @@
       }
     ],
     "answer": 0,
-    "explain": "Wenn du einen hell beleuchteten Ort verlässt, fährst du langsam, bis sich deine Augen an die Dunkelheit gewöhnt haben (until your eyes adjust to the darkness). Fernlicht ist nur auf offenen, dunklen Straßen sinnvoll und muss bei Gegenverkehr abgeblendet werden.",
+    "explain": "Wenn du einen hell beleuchteten Ort verlässt, fährst du langsam, bis sich deine Augen an die Dunkelheit gewöhnt haben (until your eyes adjust to the darkness). Auch danach fährst du nur so schnell, dass du innerhalb der von deinen Scheinwerfern ausgeleuchteten Strecke anhalten kannst. Fernlicht nutzt du auf offenen Landstraßen oder dunklen Stadtstraßen, wo es erlaubt ist, und blendest innerhalb von 500 Fuß (ca. 150 m) vor Gegenverkehr und 300 Fuß (ca. 90 m) hinter einem vorausfahrenden Fahrzeug ab.",
     "ref": {
       "section": "Section 8: Safe Driving",
       "heading": "Darkness"
@@ -233,7 +233,7 @@
     "options": [
       {
         "en": "Turn on cruise control to keep a steady speed",
-        "de": "Den Tempomat (cruise control) einschalten, um gleichmäßig zu fahren"
+        "de": "Den Tempomat einschalten, um gleichmäßig zu fahren"
       },
       {
         "en": "Speed up to get through the windy area quickly",
@@ -284,7 +284,7 @@
     "topic": "conditions",
     "q": {
       "en": "Your wheels drift off the edge of the pavement. What should you do?",
-      "de": "Deine Räder kommen vom Rand der Fahrbahn ab. Was tust du?"
+      "de": "Deine Räder geraten über den Fahrbahnrand hinaus (drift off the pavement). Was tust du?"
     },
     "options": [
       {
@@ -325,7 +325,7 @@
       },
       {
         "en": "Your exhaust system, because these can be signs of carbon monoxide poisoning",
-        "de": "Deine Auspuffanlage (exhaust system), denn das können Anzeichen einer Kohlenmonoxidvergiftung sein"
+        "de": "Deine Auspuffanlage, denn das können Anzeichen einer Kohlenmonoxidvergiftung sein"
       }
     ],
     "answer": 2,

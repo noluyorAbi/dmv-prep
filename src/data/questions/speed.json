@@ -7,13 +7,25 @@
       "de": "Das Tempolimit ist mit 65 mph ausgeschildert, aber es herrscht dichter Verkehr und es regnet stark. Wie schnell darfst du nach der Basic Speed Law fahren?"
     },
     "options": [
-      { "en": "65 mph, because driving at the posted limit is always legal", "de": "65 mph, weil das ausgeschilderte Limit immer erlaubt ist" },
-      { "en": "No faster than is safe for the traffic and weather, even if that is well below 65 mph", "de": "Nicht schneller, als es bei diesem Verkehr und Wetter sicher ist, auch wenn das deutlich unter 65 mph liegt" },
-      { "en": "Up to 70 mph, if that keeps you with the flow of traffic", "de": "Bis zu 70 mph, wenn du so im Verkehrsfluss mitfährst" }
+      {
+        "en": "65 mph, because driving at the posted limit is always legal",
+        "de": "65 mph, weil das ausgeschilderte Limit immer erlaubt ist"
+      },
+      {
+        "en": "No faster than is safe for the traffic and weather, even if that is well below 65 mph",
+        "de": "Nicht schneller, als es bei diesem Verkehr und Wetter sicher ist, auch wenn das deutlich unter 65 mph liegt"
+      },
+      {
+        "en": "Up to 70 mph, if that keeps you with the flow of traffic",
+        "de": "Bis zu 70 mph, wenn du so im Verkehrsfluss mitfährst"
+      }
     ],
     "answer": 1,
     "explain": "Die Basic Speed Law (Grundregel zur Geschwindigkeit) sagt: Du darfst nie schneller fahren, als es für die aktuellen Bedingungen sicher ist, egal was ausgeschildert ist. Entscheidend sind unter anderem Verkehrsmenge, Tempo der anderen, Fahrbahnzustand, Radfahrer und Fußgänger sowie Wetter wie Regen, Nebel, Schnee, Wind oder Staub.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Manage Your Speed" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Manage Your Speed"
+    }
   },
   {
     "id": "spd-02",
@@ -23,29 +35,53 @@
       "de": "Wie hoch ist die Höchstgeschwindigkeit auf den meisten Highways in Kalifornien, wenn kein anderes Limit ausgeschildert ist?"
     },
     "options": [
-      { "en": "55 mph", "de": "55 mph" },
-      { "en": "65 mph", "de": "65 mph" },
-      { "en": "70 mph", "de": "70 mph" }
+      {
+        "en": "55 mph",
+        "de": "55 mph"
+      },
+      {
+        "en": "65 mph",
+        "de": "65 mph"
+      },
+      {
+        "en": "70 mph",
+        "de": "70 mph"
+      }
     ],
     "answer": 1,
-    "explain": "Ohne andere Beschilderung gilt auf den meisten kalifornischen Highways höchstens 65 mph (ca. 105 km/h). 55 mph (ca. 89 km/h) gilt auf zweispurigen Highways ohne Mitteltrennung (two-lane undivided highway) und für Fahrzeuge mit Anhänger.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Manage Your Speed" }
+    "explain": "Ohne andere Beschilderung gilt auf den meisten kalifornischen Highways höchstens 65 mph (ca. 105 km/h). 55 mph (ca. 89 km/h) gilt auf Highways mit je einer Spur pro Richtung und ohne Mitteltrennung (two-lane undivided highway) und für Fahrzeuge mit Anhänger.",
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Manage Your Speed"
+    }
   },
   {
     "id": "spd-03",
     "topic": "speed",
     "q": {
       "en": "Unless otherwise posted, what is the maximum speed limit on a two-lane undivided highway?",
-      "de": "Wie hoch ist die Höchstgeschwindigkeit auf einem zweispurigen Highway ohne Mitteltrennung (two-lane undivided highway), wenn nichts anderes ausgeschildert ist?"
+      "de": "Wie hoch ist die Höchstgeschwindigkeit auf einem Highway mit je einer Spur pro Richtung und ohne Mitteltrennung (two-lane undivided highway), wenn nichts anderes ausgeschildert ist?"
     },
     "options": [
-      { "en": "55 mph", "de": "55 mph" },
-      { "en": "45 mph", "de": "45 mph" },
-      { "en": "65 mph", "de": "65 mph" }
+      {
+        "en": "55 mph",
+        "de": "55 mph"
+      },
+      {
+        "en": "45 mph",
+        "de": "45 mph"
+      },
+      {
+        "en": "65 mph",
+        "de": "65 mph"
+      }
     ],
     "answer": 0,
-    "explain": "Auf einem zweispurigen Highway ohne Mitteltrennung (two-lane undivided highway) gilt höchstens 55 mph (ca. 89 km/h). Die 65 mph (ca. 105 km/h) sind das Limit der meisten anderen Highways.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Manage Your Speed" }
+    "explain": "Auf einem Highway mit je einer Spur pro Richtung und ohne Mitteltrennung (two-lane undivided highway) gilt höchstens 55 mph (ca. 89 km/h). Die 65 mph (ca. 105 km/h) sind das Limit der meisten anderen Highways.",
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Manage Your Speed"
+    }
   },
   {
     "id": "spd-04",
@@ -55,13 +91,25 @@
       "de": "Wie hoch ist die Höchstgeschwindigkeit für ein Fahrzeug mit Anhänger (towing a trailer)?"
     },
     "options": [
-      { "en": "65 mph", "de": "65 mph" },
-      { "en": "50 mph", "de": "50 mph" },
-      { "en": "55 mph", "de": "55 mph" }
+      {
+        "en": "65 mph",
+        "de": "65 mph"
+      },
+      {
+        "en": "50 mph",
+        "de": "50 mph"
+      },
+      {
+        "en": "55 mph",
+        "de": "55 mph"
+      }
     ],
     "answer": 2,
-    "explain": "Mit Anhänger (vehicles towing trailers) gilt höchstens 55 mph (ca. 89 km/h), dieselbe Zahl wie auf zweispurigen Highways ohne Mitteltrennung. Merke: 65 mph auf den meisten Highways, 55 mph mit Anhänger.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Manage Your Speed" }
+    "explain": "Mit Anhänger (vehicles towing trailers) gilt höchstens 55 mph (ca. 89 km/h), dieselbe Zahl wie auf Highways mit je einer Spur pro Richtung und ohne Mitteltrennung (two-lane undivided highway). Merke: 65 mph auf den meisten Highways, 55 mph mit Anhänger.",
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Manage Your Speed"
+    }
   },
   {
     "id": "spd-05",
@@ -71,13 +119,25 @@
       "de": "Wie hoch ist die Höchstgeschwindigkeit in einem Geschäfts- oder Wohnviertel (business or residential district), wenn nichts anderes ausgeschildert ist?"
     },
     "options": [
-      { "en": "25 mph", "de": "25 mph" },
-      { "en": "15 mph", "de": "15 mph" },
-      { "en": "35 mph", "de": "35 mph" }
+      {
+        "en": "25 mph",
+        "de": "25 mph"
+      },
+      {
+        "en": "15 mph",
+        "de": "15 mph"
+      },
+      {
+        "en": "35 mph",
+        "de": "35 mph"
+      }
     ],
     "answer": 0,
     "explain": "In Geschäfts- und Wohnvierteln (business or residential districts) gilt 25 mph (ca. 40 km/h), sofern kein anderes Limit ausgeschildert ist. 15 mph gilt zum Beispiel in Gassen (alleys) und an unübersichtlichen Kreuzungen (blind intersections).",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Business or Residential Districts" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Business or Residential Districts"
+    }
   },
   {
     "id": "spd-06",
@@ -87,13 +147,25 @@
       "de": "Du kommst an eine Kreuzung, an der an keiner Ecke ein Stoppschild steht, und Gebäude versperren dir die Sicht auf den Querverkehr. Wie hoch ist die Höchstgeschwindigkeit?"
     },
     "options": [
-      { "en": "10 mph", "de": "10 mph" },
-      { "en": "25 mph", "de": "25 mph" },
-      { "en": "15 mph", "de": "15 mph" }
+      {
+        "en": "10 mph",
+        "de": "10 mph"
+      },
+      {
+        "en": "25 mph",
+        "de": "25 mph"
+      },
+      {
+        "en": "15 mph",
+        "de": "15 mph"
+      }
     ],
     "answer": 2,
     "explain": "Eine Kreuzung gilt als unübersichtlich (blind intersection), wenn an keiner Ecke ein Stoppschild steht. Dort gilt höchstens 15 mph (ca. 24 km/h); ist die Sicht versperrt, fährst du langsam vor, bis du sehen kannst.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Blind Intersections" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Blind Intersections"
+    }
   },
   {
     "id": "spd-07",
@@ -103,29 +175,53 @@
       "de": "Eine Gasse (alley) ist eine höchstens 25 Fuß breite Straße, über die man die Hinter- oder Seiteneingänge von Gebäuden erreicht. Wie hoch ist dort die Höchstgeschwindigkeit?"
     },
     "options": [
-      { "en": "15 mph", "de": "15 mph" },
-      { "en": "20 mph", "de": "20 mph" },
-      { "en": "25 mph", "de": "25 mph" }
+      {
+        "en": "15 mph",
+        "de": "15 mph"
+      },
+      {
+        "en": "20 mph",
+        "de": "20 mph"
+      },
+      {
+        "en": "25 mph",
+        "de": "25 mph"
+      }
     ],
     "answer": 0,
     "explain": "In einer Gasse (alley), also einer Straße von höchstens 25 Fuß (ca. 7,6 m) Breite zu Hinter- oder Seiteneingängen, gilt 15 mph (ca. 24 km/h). Die 25 bezieht sich auf die Breite, nicht auf das Tempo.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Alleys" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Alleys"
+    }
   },
   {
     "id": "spd-08",
     "topic": "speed",
     "q": {
-      "en": "A streetcar is stopped at a safety zone to let passengers on and off. If you pass it, what is the fastest you may drive?",
-      "de": "Eine Straßenbahn (streetcar) hält an einer Sicherheitszone (safety zone), damit Fahrgäste ein- und aussteigen. Wie schnell darfst du höchstens an ihr vorbeifahren?"
+      "en": "You must drive in heavy fog. How fast should you go?",
+      "de": "Du musst bei dichtem Nebel fahren. Wie schnell fährst du?"
     },
     "options": [
-      { "en": "5 mph", "de": "5 mph" },
-      { "en": "15 mph", "de": "15 mph" },
-      { "en": "10 mph", "de": "10 mph" }
+      {
+        "en": "At the posted speed limit, as long as your low beams are on",
+        "de": "Mit dem ausgeschilderten Tempolimit, solange dein Abblendlicht an ist"
+      },
+      {
+        "en": "Fast enough to keep the taillights of the car ahead in sight",
+        "de": "So schnell, dass du die Rücklichter des Autos vor dir im Blick behältst"
+      },
+      {
+        "en": "Slowly enough that you can stop within the space you can see ahead",
+        "de": "So langsam, dass du innerhalb der Strecke anhalten kannst, die du vor dir siehst"
+      }
     ],
     "answer": 2,
-    "explain": "Hält ein Bus, eine Straßenbahn oder ein Trolley an einer Sicherheitszone (safety zone) oder an einer Ampel, darfst du höchstens mit 10 mph (ca. 16 km/h) vorbeifahren. Durch die Sicherheitszone selbst, die mit erhabenen Markierungen (raised buttons) auf der Fahrbahn gekennzeichnet ist, fährst du nie.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Buses, Streetcars, Trolleys" }
+    "explain": "Bei dichtem Nebel oder Rauch (fog or heavy smoke) fährst du langsam, sodass du innerhalb der Strecke anhalten kannst, die du vor dir siehst (stop within the space you can see ahead). Vergrößere den Abstand zum Vordermann (increase your following distance) und nutze das Abblendlicht. Das ausgeschilderte Limit erlaubt nach der Basic Speed Law nie, schneller zu fahren, als es sicher ist.",
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Fog or Heavy Smoke"
+    }
   },
   {
     "id": "spd-09",
@@ -135,13 +231,25 @@
       "de": "Die Fahrbahn ist nass vom Regen. Wie passt du deine Geschwindigkeit an?"
     },
     "options": [
-      { "en": "Reduce it by 5 to 10 mph", "de": "Um 5 bis 10 mph verringern" },
-      { "en": "Reduce it by half", "de": "Auf die Hälfte verringern" },
-      { "en": "Keep it the same if you are under the posted limit", "de": "Beibehalten, wenn du unter dem ausgeschilderten Limit bist" }
+      {
+        "en": "Reduce it by 5 to 10 mph",
+        "de": "Um 5 bis 10 mph verringern"
+      },
+      {
+        "en": "Reduce it by half",
+        "de": "Auf die Hälfte verringern"
+      },
+      {
+        "en": "Keep it the same if you are under the posted limit",
+        "de": "Beibehalten, wenn du unter dem ausgeschilderten Limit bist"
+      }
     ],
     "answer": 0,
     "explain": "Auf nasser Fahrbahn (wet road) verringerst du dein Tempo um 5 bis 10 mph (ca. 8 bis 16 km/h). Halbieren ist die Regel für festgefahrenen Schnee (packed snow), höchstens 5 mph die Regel für Eis (ice).",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Slippery Roads" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Slippery Roads"
+    }
   },
   {
     "id": "spd-10",
@@ -151,13 +259,25 @@
       "de": "Wie passt du deine Geschwindigkeit auf festgefahrenem Schnee (packed snow) und auf Eis (ice) an?"
     },
     "options": [
-      { "en": "Packed snow: reduce it by 5 to 10 mph. Ice: reduce it by half", "de": "Schnee: um 5 bis 10 mph verringern. Eis: auf die Hälfte verringern" },
-      { "en": "Packed snow: drive no more than 5 mph. Ice: reduce it by 5 to 10 mph", "de": "Schnee: höchstens 5 mph fahren. Eis: um 5 bis 10 mph verringern" },
-      { "en": "Packed snow: reduce it by half. Ice: drive no more than 5 mph", "de": "Schnee: auf die Hälfte verringern. Eis: höchstens 5 mph fahren" }
+      {
+        "en": "Packed snow: reduce it by 5 to 10 mph. Ice: reduce it by half",
+        "de": "Schnee: um 5 bis 10 mph verringern. Eis: auf die Hälfte verringern"
+      },
+      {
+        "en": "Packed snow: drive no more than 5 mph. Ice: reduce it by 5 to 10 mph",
+        "de": "Schnee: höchstens 5 mph fahren. Eis: um 5 bis 10 mph verringern"
+      },
+      {
+        "en": "Packed snow: reduce it by half. Ice: drive no more than 5 mph",
+        "de": "Schnee: auf die Hälfte verringern. Eis: höchstens 5 mph fahren"
+      }
     ],
     "answer": 2,
     "explain": "Auf festgefahrenem Schnee (packed snow) halbierst du dein Tempo, auf Eis (ice) fährst du höchstens 5 mph (ca. 8 km/h). 5 bis 10 mph weniger ist die Regel für nasse Fahrbahn (wet road).",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Slippery Roads" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Slippery Roads"
+    }
   },
   {
     "id": "spd-11",
@@ -167,13 +287,25 @@
       "de": "In einem heftigen Regenguss kannst du nicht weiter als 100 Fuß nach vorn sehen. Wie schnell solltest du höchstens fahren?"
     },
     "options": [
-      { "en": "45 mph", "de": "45 mph" },
-      { "en": "30 mph", "de": "30 mph" },
-      { "en": "55 mph", "de": "55 mph" }
+      {
+        "en": "45 mph",
+        "de": "45 mph"
+      },
+      {
+        "en": "30 mph",
+        "de": "30 mph"
+      },
+      {
+        "en": "55 mph",
+        "de": "55 mph"
+      }
     ],
     "answer": 1,
     "explain": "Kannst du nicht weiter als 100 Fuß (ca. 30 m) sehen, ist es nicht sicher, schneller als 30 mph (ca. 48 km/h) zu fahren. Schalte dazu Scheibenwischer, Abblendlicht (low-beam headlights) und Defroster ein.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Slippery Roads" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Slippery Roads"
+    }
   },
   {
     "id": "spd-12",
@@ -183,12 +315,24 @@
       "de": "Du möchtest langsamer fahren als der übrige Verkehr, auf einer Straße mit mehreren Spuren in deiner Richtung. Was tust du?"
     },
     "options": [
-      { "en": "Drive in the left lane so faster vehicles can pass you on the right", "de": "Auf der linken Spur fahren, damit Schnellere dich rechts überholen können" },
-      { "en": "Drive in the right lane and avoid blocking the normal flow of traffic", "de": "Auf der rechten Spur fahren und den normalen Verkehrsfluss nicht behindern" },
-      { "en": "Stay in any lane, because slower drivers never have to move over", "de": "In einer beliebigen Spur bleiben, weil Langsamere nie Platz machen müssen" }
+      {
+        "en": "Drive in the left lane so faster vehicles can pass you on the right",
+        "de": "Auf der linken Spur fahren, damit Schnellere dich rechts überholen können"
+      },
+      {
+        "en": "Drive in the right lane and avoid blocking the normal flow of traffic",
+        "de": "Auf der rechten Spur fahren und den normalen Verkehrsfluss nicht behindern"
+      },
+      {
+        "en": "Stay in any lane, because slower drivers never have to move over",
+        "de": "In einer beliebigen Spur bleiben, weil Langsamere nie Platz machen müssen"
+      }
     ],
     "answer": 1,
     "explain": "Wer langsamer als der übrige Verkehr fährt, nutzt die rechte Spur (right lane), und wer dicht hinter dir schneller fahren will, dem machst du nach rechts Platz. Behinderst du den normalen Verkehrsfluss durch zu langsames Fahren (driving too slowly), kannst du ebenfalls einen Strafzettel (citation) bekommen.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Heavy Traffic or Bad Weather" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Heavy Traffic or Bad Weather"
+    }
   }
 ]

@@ -2,79 +2,169 @@
   {
     "id": "dis-01",
     "topic": "distraction",
-    "q": { "en": "As an adult driver, how may you use a cell phone while driving?", "de": "Wie darfst du als erwachsener Fahrer beim Fahren ein Handy benutzen?" },
+    "q": {
+      "en": "As an adult driver, how may you use a cell phone while driving?",
+      "de": "Wie darfst du als erwachsener Fahrer beim Fahren ein Handy benutzen?"
+    },
     "options": [
-      { "en": "Only in hands-free mode, and only when necessary", "de": "Nur im Freisprechmodus (hands-free) und nur, wenn es nötig ist" },
-      { "en": "In your hand, as long as your other hand stays on the wheel", "de": "In der Hand, solange die andere Hand am Lenkrad bleibt" },
-      { "en": "To read text messages, as long as you do not send any", "de": "Zum Lesen von Textnachrichten, solange du keine sendest" }
+      {
+        "en": "Only in hands-free mode, and only when necessary",
+        "de": "Nur im Freisprechmodus und nur, wenn es nötig ist"
+      },
+      {
+        "en": "In your hand, as long as your other hand stays on the wheel",
+        "de": "In der Hand, solange die andere Hand am Lenkrad bleibt"
+      },
+      {
+        "en": "To read text messages, as long as you do not send any",
+        "de": "Zum Lesen von Textnachrichten, solange du keine sendest"
+      }
     ],
     "answer": 0,
     "explain": "Ein Handy in der Hand (handheld) ist beim Fahren unsicher und verboten; Erwachsene sollen es nur im Freisprechmodus (hands-free mode) nutzen, und nur wenn es nötig ist. Sende oder lies beim Fahren keine Textnachrichten oder E-Mails. Handys sind die Hauptquelle für Ablenkung (distracted driving); weitere typische Ablenkungen sind Musik oder Lautstärke verstellen, Schminken oder Rasieren.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Cell Phones and Texting" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Cell Phones and Texting"
+    }
   },
   {
     "id": "dis-02",
     "topic": "distraction",
-    "q": { "en": "Your cell phone rings while you are driving. What should you do?", "de": "Dein Handy klingelt, während du fährst. Was solltest du tun?" },
+    "q": {
+      "en": "Your cell phone rings while you are driving. What should you do?",
+      "de": "Dein Handy klingelt, während du fährst. Was solltest du tun?"
+    },
     "options": [
-      { "en": "Answer it, but keep the call short", "de": "Rangehen, aber nur kurz telefonieren" },
-      { "en": "Let the call go to voicemail", "de": "Den Anruf auf die Mailbox (voicemail) gehen lassen" },
-      { "en": "Answer it on speaker while holding the phone", "de": "Mit Lautsprecher rangehen und das Handy dabei in der Hand halten" }
+      {
+        "en": "Answer it, but keep the call short",
+        "de": "Rangehen, aber nur kurz telefonieren"
+      },
+      {
+        "en": "Let the call go to voicemail",
+        "de": "Den Anruf auf die Mailbox gehen lassen"
+      },
+      {
+        "en": "Answer it on speaker while holding the phone",
+        "de": "Mit Lautsprecher rangehen und das Handy dabei in der Hand halten"
+      }
     ],
     "answer": 1,
     "explain": "Geh beim Fahren nicht ans Handy, wenn es klingelt, sondern lass den Anruf auf die Mailbox (voicemail) gehen. Musst du zurückrufen oder selbst anrufen, fahr vorher sicher von der Straße ab (pull safely off the road).",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Cell Phones and Texting" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Cell Phones and Texting"
+    }
   },
   {
     "id": "dis-03",
     "topic": "distraction",
-    "q": { "en": "You want to use a navigation app on your cell phone while driving. How may you use it?", "de": "Du willst beim Fahren eine Navi-App auf deinem Handy nutzen. Wie darfst du das?" },
+    "q": {
+      "en": "You want to use a navigation app on your cell phone while driving. How may you use it?",
+      "de": "Du willst beim Fahren eine Navi-App auf deinem Handy nutzen. Wie darfst du das?"
+    },
     "options": [
-      { "en": "Hold the phone in your hand and type in the address", "de": "Das Handy in der Hand halten und die Adresse eintippen" },
-      { "en": "Lay the phone on the passenger seat and glance at it", "de": "Das Handy auf den Beifahrersitz legen und ab und zu hinschauen" },
-      { "en": "Mount it on the windshield, dashboard, or center console and use a single swipe or touch", "de": "Es an Windschutzscheibe, Armaturenbrett oder Mittelkonsole befestigen und mit einem einzelnen Wischen oder Tippen bedienen" }
+      {
+        "en": "Hold the phone in your hand and type in the address",
+        "de": "Das Handy in der Hand halten und die Adresse eintippen"
+      },
+      {
+        "en": "Lay the phone on the passenger seat and glance at it",
+        "de": "Das Handy auf den Beifahrersitz legen und ab und zu hinschauen"
+      },
+      {
+        "en": "Mount it on the windshield, dashboard, or center console and use a single swipe or touch",
+        "de": "Es an Windschutzscheibe, Armaturenbrett oder Mittelkonsole befestigen und mit einem einzelnen Wischen oder Tippen bedienen"
+      }
     ],
     "answer": 2,
     "explain": "Befestige das Handy an der Windschutzscheibe, auf dem Armaturenbrett oder an der Mittelkonsole (windshield, dashboard, or center console), ohne dass es deine Sicht auf die Straße versperrt. Bediene es nur mit einem einzelnen Wischen oder Tippen (single swipe or touch); das Handy in der Hand zu halten ist verboten.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Cell Phones and Texting" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Cell Phones and Texting"
+    }
   },
   {
     "id": "dis-04",
     "topic": "distraction",
-    "q": { "en": "You are 17 years old. While driving, you may use a cell phone only to:", "de": "Du bist 17 Jahre alt. Beim Fahren darfst du ein Handy nur benutzen, um:" },
+    "q": {
+      "en": "You are 17 years old. While driving, you may use a cell phone only to:",
+      "de": "Du bist 17 Jahre alt. Beim Fahren darfst du ein Handy nur benutzen, um:"
+    },
     "options": [
-      { "en": "Make a call for emergency assistance", "de": "Einen Notruf zu machen (call for emergency assistance)" },
-      { "en": "Answer calls in hands-free mode", "de": "Anrufe im Freisprechmodus anzunehmen" },
-      { "en": "Send a short text message", "de": "Eine kurze Textnachricht zu senden" }
+      {
+        "en": "Make a call for emergency assistance",
+        "de": "Einen Notruf zu machen"
+      },
+      {
+        "en": "Answer calls in hands-free mode",
+        "de": "Anrufe im Freisprechmodus anzunehmen"
+      },
+      {
+        "en": "Send a short text message",
+        "de": "Eine kurze Textnachricht zu senden"
+      }
     ],
     "answer": 0,
-    "explain": "Minderjährige (minors) dürfen beim Fahren mit Handy oder anderen drahtlosen Geräten keine Anrufe annehmen und keine Textnachrichten senden oder beantworten, auch nicht über die Freisprechfunktion. Die einzige Ausnahme ist ein Anruf, um in einem Notfall Hilfe zu holen (emergency assistance).",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Minors And Cell Phones" }
+    "explain": "Minderjährige (minors) dürfen beim Fahren mit Handy oder anderen drahtlosen Geräten keine Anrufe annehmen und keine Textnachrichten senden oder beantworten. Die einzige Ausnahme ist ein Anruf, um in einem Notfall Hilfe zu holen (emergency assistance). Freisprechen (hands-free mode) erlaubt das Handbuch nur erwachsenen Fahrern (adult drivers), und auch ihnen nur, wenn es nötig ist.",
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Minors And Cell Phones"
+    }
   },
   {
     "id": "dis-05",
     "topic": "distraction",
-    "q": { "en": "You want to listen to music through headphones while driving. What does the law say?", "de": "Du willst beim Fahren Musik über Kopfhörer hören. Was sagt das Gesetz?" },
+    "q": {
+      "en": "You want to listen to music through headphones while driving. What does the law say?",
+      "de": "Du willst beim Fahren Musik über Kopfhörer hören. Was sagt das Gesetz?"
+    },
     "options": [
-      { "en": "You may wear them in both ears if the volume is low", "de": "Du darfst sie in beiden Ohren tragen, wenn es leise ist" },
-      { "en": "It is illegal to wear a headset or earplugs in both ears", "de": "Es ist verboten, ein Headset oder Ohrstöpsel in beiden Ohren zu tragen" },
-      { "en": "There is no rule about headphones while driving", "de": "Für Kopfhörer beim Fahren gibt es keine Regel" }
+      {
+        "en": "You may wear them in both ears if the volume is low",
+        "de": "Du darfst sie in beiden Ohren tragen, wenn es leise ist"
+      },
+      {
+        "en": "It is illegal to wear a headset or earplugs in both ears",
+        "de": "Es ist verboten, ein Headset oder Ohrstöpsel in beiden Ohren zu tragen"
+      },
+      {
+        "en": "There is no rule about headphones while driving",
+        "de": "Für Kopfhörer beim Fahren gibt es keine Regel"
+      }
     ],
     "answer": 1,
     "explain": "Du musst Hupen, Sirenen, Motorräder oder quietschende Reifen hören können. Deshalb ist es beim Fahren verboten, ein Headset oder Ohrstöpsel in beiden Ohren zu tragen (headset or earplugs in both ears), auch bei leiser Musik.",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Section 5: An Introduction to Driving" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Section 5: An Introduction to Driving"
+    }
   },
   {
     "id": "dis-06",
     "topic": "distraction",
-    "q": { "en": "Your car has a video screen that the driver can see. What may it display while you drive?", "de": "Dein Auto hat einen Bildschirm, den der Fahrer sehen kann. Was darf er während der Fahrt anzeigen?" },
+    "q": {
+      "en": "Your car has a video screen that the driver can see. What may it display while you drive?",
+      "de": "Dein Auto hat einen Bildschirm, den der Fahrer sehen kann. Was darf er während der Fahrt anzeigen?"
+    },
     "options": [
-      { "en": "Text messages and emails, if you only glance at them", "de": "Textnachrichten und E-Mails, wenn du nur kurz hinschaust" },
-      { "en": "Anything, as long as the screen does not block your view of the road", "de": "Alles, solange der Bildschirm dir nicht die Sicht auf die Straße versperrt" },
-      { "en": "Only vehicle information, navigation, a media player, or the radio", "de": "Nur Fahrzeuginformationen, Navigation, einen Mediaplayer oder das Radio" }
+      {
+        "en": "Text messages and emails, if you only glance at them",
+        "de": "Textnachrichten und E-Mails, wenn du nur kurz hinschaust"
+      },
+      {
+        "en": "Anything, as long as the screen does not block your view of the road",
+        "de": "Alles, solange der Bildschirm dir nicht die Sicht auf die Straße versperrt"
+      },
+      {
+        "en": "Only vehicle information, navigation, a media player, or the radio",
+        "de": "Nur Fahrzeuginformationen, Navigation, einen Mediaplayer oder das Radio"
+      }
     ],
     "answer": 2,
     "explain": "Ein Bildschirm, den der Fahrer sehen kann (video monitor), darf beim Fahren nur Fahrzeuginformationen, das Navigationssystem, den Mediaplayer oder das Radio anzeigen. Textnachrichten und E-Mails darfst du beim Fahren ohnehin weder senden noch lesen.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Other Important Roadway Information" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Other Important Roadway Information"
+    }
   }
 ]

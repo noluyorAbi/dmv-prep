@@ -73,11 +73,11 @@
       },
       {
         "en": "DMV may suspend your driving privilege until you appear",
-        "de": "Die DMV kann dir die Fahrerlaubnis entziehen, bis du vor Gericht erscheinst"
+        "de": "Das DMV kann dir die Fahrerlaubnis vorübergehend entziehen, bis du vor Gericht erscheinst"
       }
     ],
     "answer": 2,
-    "explain": "Mit deiner Unterschrift auf dem Strafzettel versprichst du, vor Gericht zu erscheinen. Erscheinst du nicht (failure to appear, FTA), kommt das in deine Fahrerakte, und die DMV kann Erwachsenen wie Minderjährigen die Fahrerlaubnis entziehen (suspend), bis sie erscheinen.",
+    "explain": "Mit deiner Unterschrift auf dem Strafzettel versprichst du, vor Gericht zu erscheinen. Erscheinst du nicht (failure to appear, FTA), kommt das in deine Fahrerakte, und das DMV kann Erwachsenen wie Minderjährigen die Fahrerlaubnis vorübergehend entziehen (suspend), bis sie erscheinen.",
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Points on Your Driver's Record"
@@ -88,7 +88,7 @@
     "topic": "license",
     "q": {
       "en": "You move to a new address. How soon must you notify DMV?",
-      "de": "Du ziehst an eine neue Adresse. Bis wann musst du das der DMV melden?"
+      "de": "Du ziehst an eine neue Adresse. Bis wann musst du sie dem DMV melden?"
     },
     "options": [
       {
@@ -105,7 +105,7 @@
       }
     ],
     "answer": 0,
-    "explain": "Nach einem Umzug musst du der DMV deine neue Adresse innerhalb von 10 Tagen melden (change of address), online unter dmv.ca.gov/addresschange oder per Post; einen neuen Führerschein bekommst du dadurch nicht automatisch. Die 20 Tage gelten für etwas anderes: So lange hast du Zeit, ein Fahrzeug aus einem anderen Bundesstaat anzumelden, nachdem du in Kalifornien ansässig geworden bist oder hier eine Arbeit angenommen hast.",
+    "explain": "Nach einem Umzug musst du dem DMV deine neue Adresse innerhalb von 10 Tagen melden (change of address), online unter dmv.ca.gov/addresschange oder per Post; einen neuen Führerschein bekommst du dadurch nicht automatisch. Die 20 Tage gelten für etwas anderes: So lange hast du Zeit, ein Fahrzeug aus einem anderen Bundesstaat anzumelden, nachdem du in Kalifornien ansässig geworden bist oder hier eine Arbeit angenommen hast.",
     "ref": {
       "section": "Section 4: Changing, Replacing, and Renewing Your Driver's License",
       "heading": "Change Your Address"
@@ -121,11 +121,11 @@
     "options": [
       {
         "en": "Buyer: 5 days to transfer ownership; seller: 10 days to notify DMV",
-        "de": "Käufer: 5 Tage für die Umschreibung; Verkäufer: 10 Tage für die Meldung an die DMV"
+        "de": "Käufer: 5 Tage für die Umschreibung; Verkäufer: 10 Tage für die Meldung an das DMV"
       },
       {
         "en": "Buyer: 10 days to transfer ownership; seller: 5 days to notify DMV",
-        "de": "Käufer: 10 Tage für die Umschreibung; Verkäufer: 5 Tage für die Meldung an die DMV"
+        "de": "Käufer: 10 Tage für die Umschreibung; Verkäufer: 5 Tage für die Meldung an das DMV"
       },
       {
         "en": "Buyer and seller each have 30 days",
@@ -161,7 +161,7 @@
       }
     ],
     "answer": 2,
-    "explain": "Sobald du in Kalifornien ansässig wirst oder hier eine Arbeit annimmst, hast du 20 Tage Zeit, um dein Fahrzeug anzumelden. Es muss die kalifornischen Anforderungen erfüllen, auch die Abgasvorschriften (emission controls), sonst kann die DMV es nicht zulassen.",
+    "explain": "Sobald du in Kalifornien ansässig wirst oder hier eine Arbeit annimmst, hast du 20 Tage Zeit, um dein Fahrzeug anzumelden. Es muss die kalifornischen Anforderungen erfüllen, auch die Abgasvorschriften (emission controls), sonst kann das DMV es nicht zulassen.",
     "ref": {
       "section": "Section 11: Vehicle Registration Requirements",
       "heading": "Out-of-State Vehicles"
@@ -177,7 +177,7 @@
     "options": [
       {
         "en": "It may be impounded for 30 days",
-        "de": "Es kann für 30 Tage beschlagnahmt werden (impounded)"
+        "de": "Es kann für 30 Tage beschlagnahmt werden"
       },
       {
         "en": "Nothing, because you were not the one driving",
@@ -237,11 +237,11 @@
       },
       {
         "en": "Placing a 5-inch square toll device at the top center of the windshield",
-        "de": "Ein 5 Zoll großes, quadratisches Mautgerät (toll device) oben in der Mitte der Windschutzscheibe anbringen"
+        "de": "Ein 5 Zoll großes, quadratisches Mautgerät oben in der Mitte der Windschutzscheibe anbringen"
       },
       {
         "en": "Smoking while a minor is in the vehicle",
-        "de": "Rauchen, während eine minderjährige Person (minor) im Fahrzeug ist"
+        "de": "Rauchen, während eine minderjährige Person im Fahrzeug ist"
       }
     ],
     "answer": 2,
@@ -256,7 +256,7 @@
     "topic": "license",
     "q": {
       "en": "DMV personally served you a notice that it plans to take action against your driving privilege. How soon must you request a hearing?",
-      "de": "Das DMV hat dir persönlich mitgeteilt, dass es Maßnahmen gegen deine Fahrerlaubnis plant. Bis wann musst du eine Anhörung beantragen?"
+      "de": "Das DMV hat dir persönlich eine Mitteilung zugestellt (personally served), dass es Maßnahmen gegen deine Fahrerlaubnis plant. Bis wann musst du eine Anhörung beantragen?"
     },
     "options": [
       {
@@ -339,21 +339,21 @@
     "id": "lic-13",
     "topic": "license",
     "q": {
-      "en": "Which of these may you use while taking the knowledge test?",
-      "de": "Was davon darfst du während des Wissenstests benutzen?"
+      "en": "May you use the California Driver's Handbook or a translation app on your cell phone during the knowledge test?",
+      "de": "Darfst du während des Wissenstests das California Driver's Handbook oder eine Übersetzungs-App auf dem Handy benutzen?"
     },
     "options": [
       {
-        "en": "The California Driver's Handbook",
-        "de": "Das California Driver's Handbook"
+        "en": "Yes, but only the handbook",
+        "de": "Ja, aber nur das Handbuch"
       },
       {
-        "en": "A translation app on your cell phone",
-        "de": "Eine Übersetzungs-App auf dem Handy"
+        "en": "Yes, but only the translation app",
+        "de": "Ja, aber nur die Übersetzungs-App"
       },
       {
-        "en": "Neither, testing aids are not allowed",
-        "de": "Keins davon, Hilfsmittel sind nicht erlaubt"
+        "en": "No, testing aids are not allowed",
+        "de": "Nein, Hilfsmittel sind nicht erlaubt"
       }
     ],
     "answer": 2,

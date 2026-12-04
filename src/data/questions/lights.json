@@ -7,13 +7,25 @@
       "de": "In welchem Zeitraum musst du das Licht (headlights) eingeschaltet haben?"
     },
     "options": [
-      { "en": "From 30 minutes before sunset until 30 minutes after sunrise", "de": "Von 30 Minuten vor Sonnenuntergang bis 30 Minuten nach Sonnenaufgang" },
-      { "en": "From 30 minutes after sunset until 30 minutes before sunrise", "de": "Von 30 Minuten nach Sonnenuntergang bis 30 Minuten vor Sonnenaufgang" },
-      { "en": "From 1 hour after sunset until 1 hour before sunrise", "de": "Von 1 Stunde nach Sonnenuntergang bis 1 Stunde vor Sonnenaufgang" }
+      {
+        "en": "From 30 minutes before sunset until 30 minutes after sunrise",
+        "de": "Von 30 Minuten vor Sonnenuntergang bis 30 Minuten nach Sonnenaufgang"
+      },
+      {
+        "en": "From 30 minutes after sunset until 30 minutes before sunrise",
+        "de": "Von 30 Minuten nach Sonnenuntergang bis 30 Minuten vor Sonnenaufgang"
+      },
+      {
+        "en": "From 1 hour after sunset until 1 hour before sunrise",
+        "de": "Von 1 Stunde nach Sonnenuntergang bis 1 Stunde vor Sonnenaufgang"
+      }
     ],
     "answer": 1,
     "explain": "Das Licht (headlights) muss ab 30 Minuten nach Sonnenuntergang bis 30 Minuten vor Sonnenaufgang an sein. Unabhängig von der Uhrzeit gilt außerdem: Licht an, wenn es zu dunkel ist, um 1.000 Fuß (ca. 300 m) weit zu sehen. Bei tief stehender Sonne hilft dein Licht anderen, dich zu sehen.",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Using Your Headlights" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Using Your Headlights"
+    }
   },
   {
     "id": "lit-02",
@@ -23,13 +35,25 @@
       "de": "Es ist Nachmittag, aber dichte Wolken machen es so dunkel, dass du keine 1.000 Fuß weit sehen kannst. Was tust du?"
     },
     "options": [
-      { "en": "Wait until 30 minutes after sunset to turn on your headlights", "de": "Mit dem Licht bis 30 Minuten nach Sonnenuntergang warten" },
-      { "en": "Turn on only your parking lights", "de": "Nur das Standlicht (parking lights) einschalten" },
-      { "en": "Turn on your headlights now", "de": "Jetzt das Licht (headlights) einschalten" }
+      {
+        "en": "Wait until 30 minutes after sunset to turn on your headlights",
+        "de": "Mit dem Licht bis 30 Minuten nach Sonnenuntergang warten"
+      },
+      {
+        "en": "Turn on only your parking lights",
+        "de": "Nur das Standlicht einschalten"
+      },
+      {
+        "en": "Turn on your headlights now",
+        "de": "Jetzt das Licht einschalten"
+      }
     ],
     "answer": 2,
     "explain": "Licht an, sobald es zu dunkel ist, um 1.000 Fuß (ca. 300 m) weit zu sehen, oder wenn Wolken, Staub oder Rauch die Sicht auf andere Fahrzeuge nehmen, auch mitten am Tag. Nur mit Standlicht (parking lights) zu fahren ist verboten.",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Using Your Headlights" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Using Your Headlights"
+    }
   },
   {
     "id": "lit-03",
@@ -39,13 +63,25 @@
       "de": "Es ist Tag, und leichter Regen zwingt dich, die Scheibenwischer einzuschalten. Was musst du mit deinem Licht tun?"
     },
     "options": [
-      { "en": "Turn on your low-beam headlights", "de": "Das Abblendlicht (low beams) einschalten" },
-      { "en": "Nothing, because headlights are only required at night", "de": "Nichts, Licht ist nur nachts Pflicht" },
-      { "en": "Turn on your high-beam headlights so others can see you", "de": "Das Fernlicht einschalten, damit andere dich sehen" }
+      {
+        "en": "Turn on your low-beam headlights",
+        "de": "Das Abblendlicht einschalten"
+      },
+      {
+        "en": "Nothing, because headlights are only required at night",
+        "de": "Nichts, Licht ist nur nachts Pflicht"
+      },
+      {
+        "en": "Turn on your high-beam headlights so others can see you",
+        "de": "Das Fernlicht einschalten, damit andere dich sehen"
+      }
     ],
     "answer": 0,
     "explain": "Brauchst du wegen Regen oder Schnee die Scheibenwischer (windshield wipers), musst du das Abblendlicht einschalten, auch am Tag. Bei Regen ist Abblendlicht richtig, nicht Fernlicht. Licht gehört außerdem auf Bergstraßen und in Tunnel (auch bei Sonne) und überall, wo ein Schild es verlangt.",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Using Your Headlights" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Using Your Headlights"
+    }
   },
   {
     "id": "lit-04",
@@ -55,13 +91,25 @@
       "de": "Wann musst du vom Fernlicht auf das Abblendlicht umschalten?"
     },
     "options": [
-      { "en": "Within 300 feet of an oncoming vehicle or 500 feet of a vehicle you are following", "de": "Wenn ein entgegenkommendes Fahrzeug näher als 300 Fuß ist oder du einem Fahrzeug mit weniger als 500 Fuß Abstand folgst" },
-      { "en": "Within 500 feet of an oncoming vehicle or 300 feet of a vehicle you are following", "de": "Wenn ein entgegenkommendes Fahrzeug näher als 500 Fuß ist oder du einem Fahrzeug mit weniger als 300 Fuß Abstand folgst" },
-      { "en": "Only when an oncoming vehicle is within 1,000 feet", "de": "Nur wenn ein entgegenkommendes Fahrzeug näher als 1.000 Fuß ist" }
+      {
+        "en": "Within 300 feet of an oncoming vehicle or 500 feet of a vehicle you are following",
+        "de": "Wenn ein entgegenkommendes Fahrzeug näher als 300 Fuß ist oder du einem Fahrzeug mit weniger als 500 Fuß Abstand folgst"
+      },
+      {
+        "en": "Within 500 feet of an oncoming vehicle or 300 feet of a vehicle you are following",
+        "de": "Wenn ein entgegenkommendes Fahrzeug näher als 500 Fuß ist oder du einem Fahrzeug mit weniger als 300 Fuß Abstand folgst"
+      },
+      {
+        "en": "Only when an oncoming vehicle is within 1,000 feet",
+        "de": "Nur wenn ein entgegenkommendes Fahrzeug näher als 1.000 Fuß ist"
+      }
     ],
     "answer": 1,
     "explain": "Kommt dir ein Fahrzeug entgegen, blendest du spätestens bei 500 Fuß (ca. 150 m) Entfernung ab; folgst du einem Fahrzeug, spätestens bei 300 Fuß (ca. 90 m) Abstand (dim your high beams). Die 1.000 Fuß gehören zu einer anderen Regel: Licht an, wenn du nicht so weit sehen kannst. Fernlicht nutzt du auf offenen Landstraßen oder dunklen Stadtstraßen, wo es erlaubt ist.",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Using Your Headlights" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Using Your Headlights"
+    }
   },
   {
     "id": "lit-05",
@@ -71,13 +119,25 @@
       "de": "Nachts blenden dich die Scheinwerfer eines entgegenkommenden Fahrzeugs. Was tust du?"
     },
     "options": [
-      { "en": "Turn on your high beams so the other driver dims theirs", "de": "Dein Fernlicht einschalten, damit der andere abblendet" },
-      { "en": "Look directly at the headlights to judge the distance", "de": "Direkt in die Scheinwerfer schauen, um den Abstand einzuschätzen" },
-      { "en": "Look toward the right edge of your lane", "de": "Zum rechten Rand deiner Spur schauen" }
+      {
+        "en": "Turn on your high beams so the other driver dims theirs",
+        "de": "Dein Fernlicht einschalten, damit der andere abblendet"
+      },
+      {
+        "en": "Look directly at the headlights to judge the distance",
+        "de": "Direkt in die Scheinwerfer schauen, um den Abstand einzuschätzen"
+      },
+      {
+        "en": "Look toward the right edge of your lane",
+        "de": "Zum rechten Rand deiner Spur schauen"
+      }
     ],
     "answer": 2,
     "explain": "Ist das Licht des Gegenverkehrs zu hell, schaust du nicht hinein, sondern zum rechten Rand deiner Spur (right edge of your lane) und behältst das andere Fahrzeug aus dem Augenwinkel im Blick. Reagiere nicht mit deinem eigenen Fernlicht, das macht die Sicht für euch beide schlechter. Kommt dir ein Fahrzeug mit nur einem Licht entgegen, fahr so weit rechts wie möglich; es kann ein Radfahrer, ein Motorradfahrer oder ein Auto mit ausgefallenem Scheinwerfer sein.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Darkness" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Darkness"
+    }
   },
   {
     "id": "lit-06",
@@ -87,13 +147,25 @@
       "de": "Du willst auf einer Stadtstraße an der nächsten Ecke rechts abbiegen. Wann beginnst du zu blinken?"
     },
     "options": [
-      { "en": "At least 100 feet before the turn", "de": "Mindestens 100 Fuß vor dem Abbiegen" },
-      { "en": "Only as you begin to turn the steering wheel", "de": "Erst wenn du beginnst, das Lenkrad einzuschlagen" },
-      { "en": "Not at all, if you are already in a right-turn-only lane", "de": "Gar nicht, wenn du schon auf einer reinen Rechtsabbiegespur bist" }
+      {
+        "en": "At least 100 feet before the turn",
+        "de": "Mindestens 100 Fuß vor dem Abbiegen"
+      },
+      {
+        "en": "Only as you begin to turn the steering wheel",
+        "de": "Erst wenn du beginnst, das Lenkrad einzuschlagen"
+      },
+      {
+        "en": "Not at all, if you are already in a right-turn-only lane",
+        "de": "Gar nicht, wenn du schon auf einer reinen Rechtsabbiegespur bist"
+      }
     ],
     "answer": 0,
     "explain": "Blinke immer, wenn du abbiegst, und zwar mindestens 100 Fuß (ca. 30 m) vorher (at least 100 feet before you turn), auch auf einer reinen Abbiegespur. Willst du kurz nach einer Kreuzung abbiegen, blinkst du erst, wenn du fast durch die Kreuzung bist. Schalte den Blinker aus, wenn du ihn nicht mehr brauchst.",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Signaling" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Signaling"
+    }
   },
   {
     "id": "lit-07",
@@ -103,13 +175,25 @@
       "de": "Du willst auf dem Freeway die Spur wechseln. Wann blinkst du?"
     },
     "options": [
-      { "en": "Only if you see a vehicle in the lane you want to enter", "de": "Nur wenn du ein Fahrzeug auf der Zielspur siehst" },
-      { "en": "At least five seconds before you change lanes", "de": "Mindestens fünf Sekunden vor dem Spurwechsel" },
-      { "en": "As you start to move into the new lane", "de": "Erst wenn du beginnst, in die neue Spur zu ziehen" }
+      {
+        "en": "Only if you see a vehicle in the lane you want to enter",
+        "de": "Nur wenn du ein Fahrzeug auf der Zielspur siehst"
+      },
+      {
+        "en": "At least five seconds before you change lanes",
+        "de": "Mindestens fünf Sekunden vor dem Spurwechsel"
+      },
+      {
+        "en": "As you start to move into the new lane",
+        "de": "Erst wenn du beginnst, in die neue Spur zu ziehen"
+      }
     ],
     "answer": 1,
     "explain": "Vor einem Spurwechsel auf dem Freeway blinkst du mindestens fünf Sekunden vorher (signal), auch wenn du keine anderen Fahrzeuge siehst. Blinken musst du auch vor jedem anderen Spurwechsel und bevor du an den Bordstein heranfährst oder von dort losfährst. Funktionieren die Blinker nicht oder macht helles Sonnenlicht sie schwer sichtbar, nutzt du Handzeichen (hand-and-arm signals).",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Signaling" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Signaling"
+    }
   },
   {
     "id": "lit-08",
@@ -119,13 +203,25 @@
       "de": "Du fährst auf einer schmalen Bergstraße. Wann solltest du hupen?"
     },
     "options": [
-      { "en": "Never, because honking on mountain roads is not allowed", "de": "Nie, weil Hupen auf Bergstraßen verboten ist" },
-      { "en": "Before every curve, even when you can see far ahead", "de": "Vor jeder Kurve, auch wenn du weit voraus sehen kannst" },
-      { "en": "When you cannot see at least 200 feet ahead, to alert oncoming traffic", "de": "Wenn du nicht mindestens 200 Fuß weit sehen kannst, um den Gegenverkehr zu warnen" }
+      {
+        "en": "Never, because honking on mountain roads is not allowed",
+        "de": "Nie, weil Hupen auf Bergstraßen verboten ist"
+      },
+      {
+        "en": "Before every curve, even when you can see far ahead",
+        "de": "Vor jeder Kurve, auch wenn du weit voraus sehen kannst"
+      },
+      {
+        "en": "When you cannot see at least 200 feet ahead, to alert oncoming traffic",
+        "de": "Wenn du nicht mindestens 200 Fuß weit sehen kannst, um den Gegenverkehr zu warnen"
+      }
     ],
     "answer": 2,
     "explain": "Auf schmalen Bergstraßen (narrow mountain roads) hupst du, um den Gegenverkehr zu warnen, wenn du nicht mindestens 200 Fuß (ca. 60 m) weit sehen kannst. Ansonsten nutzt du die Hupe, um andere auf dich aufmerksam zu machen, vor Gefahren zu warnen und Zusammenstöße zu vermeiden.",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Using Your Horn" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Using Your Horn"
+    }
   },
   {
     "id": "lit-09",
@@ -135,13 +231,25 @@
       "de": "Du siehst vor dir einen Unfall und musst schnell langsamer werden. Wie warnst du die Fahrer hinter dir?"
     },
     "options": [
-      { "en": "Turn on your emergency flashers or lightly tap your brake pedal three or four times", "de": "Warnblinkanlage einschalten oder drei- bis viermal leicht auf die Bremse tippen" },
-      { "en": "Flash your high beams several times", "de": "Mehrmals die Lichthupe betätigen" },
-      { "en": "Brake hard once so your brake lights come on suddenly", "de": "Einmal kräftig bremsen, damit die Bremslichter plötzlich aufleuchten" }
+      {
+        "en": "Turn on your emergency flashers or lightly tap your brake pedal three or four times",
+        "de": "Warnblinkanlage einschalten oder drei- bis viermal leicht auf die Bremse tippen"
+      },
+      {
+        "en": "Flash your high beams several times",
+        "de": "Mehrmals die Lichthupe betätigen"
+      },
+      {
+        "en": "Brake hard once so your brake lights come on suddenly",
+        "de": "Einmal kräftig bremsen, damit die Bremslichter plötzlich aufleuchten"
+      }
     ],
     "answer": 0,
     "explain": "Siehst du vorne einen Unfall oder eine Gefahr, warnst du den Verkehr hinter dir mit der Warnblinkanlage (emergency flashers), mit drei oder vier leichten Tritten auf die Bremse oder mit einem Handzeichen beim Abbremsen. Lichthupe und starkes Bremsen gehören nicht zu diesen Warnmethoden.",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Using Your Emergency Flashers" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Using Your Emergency Flashers"
+    }
   },
   {
     "id": "lit-10",
@@ -151,12 +259,24 @@
       "de": "Dein Auto hat eine Panne, und du kannst nicht ganz von der Straße fahren. Was tust du?"
     },
     "options": [
-      { "en": "Stop just past a curve, where drivers are already going slower", "de": "Direkt hinter einer Kurve anhalten, wo die Fahrer ohnehin langsamer sind" },
-      { "en": "Turn on your emergency flashers and stop where drivers behind you can see your car", "de": "Warnblinkanlage einschalten und dort anhalten, wo dich die Fahrer hinter dir sehen können" },
-      { "en": "Stop just over the top of a hill and get out to wait for help", "de": "Direkt hinter einer Kuppe anhalten und zum Warten aussteigen" }
+      {
+        "en": "Stop just past a curve, where drivers are already going slower",
+        "de": "Direkt hinter einer Kurve anhalten, wo die Fahrer ohnehin langsamer sind"
+      },
+      {
+        "en": "Turn on your emergency flashers and stop where drivers behind you can see your car",
+        "de": "Warnblinkanlage einschalten und dort anhalten, wo dich die Fahrer hinter dir sehen können"
+      },
+      {
+        "en": "Stop just over the top of a hill and get out to wait for help",
+        "de": "Direkt hinter einer Kuppe anhalten und zum Warten aussteigen"
+      }
     ],
     "answer": 1,
     "explain": "Musst du wegen einer Panne (vehicle trouble) anhalten, schalte die Warnblinkanlage ein (hat dein Auto keine, nimm die Blinker) und fahr möglichst ganz von der Straße. Geht das nicht, halte dort, wo man dich von hinten sieht, nie direkt hinter einer Kuppe oder Kurve. Ruf Pannenhilfe und bleib im Auto, bis Hilfe kommt.",
-    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Using Your Emergency Flashers" }
+    "ref": {
+      "section": "Section 5: An Introduction to Driving",
+      "heading": "Using Your Emergency Flashers"
+    }
   }
 ]

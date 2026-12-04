@@ -7,13 +7,25 @@
       "de": "Du bist auf der Auffahrt und willst gleich auf den Freeway einfädeln. Wie schnell solltest du fahren?"
     },
     "options": [
-      { "en": "At or near the speed of freeway traffic", "de": "Etwa so schnell wie der Verkehr auf dem Freeway" },
-      { "en": "Well below the speed of traffic, so you can stop if needed", "de": "Deutlich langsamer als der Verkehr, damit du notfalls anhalten kannst" },
-      { "en": "Stopped at the end of the ramp until a large gap opens", "de": "Stehend am Ende der Auffahrt, bis sich eine große Lücke auftut" }
+      {
+        "en": "At or near the speed of freeway traffic",
+        "de": "Etwa so schnell wie der Verkehr auf dem Freeway"
+      },
+      {
+        "en": "Well below the speed of traffic, so you can stop if needed",
+        "de": "Deutlich langsamer als der Verkehr, damit du notfalls anhalten kannst"
+      },
+      {
+        "en": "Stopped at the end of the ramp until a large gap opens",
+        "de": "Stehend am Ende der Auffahrt, bis sich eine große Lücke auftut"
+      }
     ],
     "answer": 0,
     "explain": "Beim Auffahren fährst du etwa mit dem Tempo des Verkehrs (at or near the speed of traffic) und fädelst ein, sobald es sicher ist; anhalten nur, wenn es absolut nötig ist. Danach lässt du drei Sekunden Abstand (three seconds of space) zum Fahrzeug vor dir.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Merging" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Merging"
+    }
   },
   {
     "id": "fwy-02",
@@ -23,13 +35,25 @@
       "de": "Du fährst auf dem Freeway, und ein Auto auf der Auffahrt neben dir will einfädeln. Was ist richtig?"
     },
     "options": [
-      { "en": "The merging car has the right-of-way, so you must stop for it", "de": "Das einfädelnde Auto hat Vorfahrt, also musst du dafür anhalten" },
-      { "en": "You have the right-of-way, but you should still make space for it", "de": "Du hast Vorfahrt, solltest ihm aber trotzdem Platz machen" },
-      { "en": "You have the right-of-way, so close the gap and keep it out", "de": "Du hast Vorfahrt, also schließt du die Lücke und lässt es nicht rein" }
+      {
+        "en": "The merging car has the right-of-way, so you must stop for it",
+        "de": "Das einfädelnde Auto hat Vorfahrt, also musst du dafür anhalten"
+      },
+      {
+        "en": "You have the right-of-way, but you should still make space for it",
+        "de": "Du hast Vorfahrt, solltest ihm aber trotzdem Platz machen"
+      },
+      {
+        "en": "You have the right-of-way, so close the gap and keep it out",
+        "de": "Du hast Vorfahrt, also schließt du die Lücke und lässt es nicht rein"
+      }
     ],
     "answer": 1,
     "explain": "Der Verkehr auf dem Highway hat Vorfahrt (highway traffic has the right-of-way). Trotzdem machst du Fahrzeugen, die auf den Freeway auffahren, Platz (make space for vehicles entering freeways), auch wenn du Vorfahrt hast, und rechnest mit schnellen Änderungen.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Know What is At Your Side" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Know What is At Your Side"
+    }
   },
   {
     "id": "fwy-03",
@@ -39,13 +63,25 @@
       "de": "Nach dem Einfädeln auf den Freeway musst du mehrere Spuren nach links wechseln. Wie machst du das?"
     },
     "options": [
-      { "en": "Cross all the lanes in one smooth move to spend less time changing lanes", "de": "Alle Spuren in einem Zug wechseln, damit der Spurwechsel kürzer dauert" },
-      { "en": "Cross the solid lines at the end of the ramp to get over sooner", "de": "Die durchgezogenen Linien am Ende der Auffahrt überfahren, um schneller hinüberzukommen" },
-      { "en": "Signal and cross the lanes one at a time, checking your blind spots each time", "de": "Blinken und die Spuren einzeln wechseln, jedes Mal mit Blick in den toten Winkel" }
+      {
+        "en": "Cross all the lanes in one smooth move to spend less time changing lanes",
+        "de": "Alle Spuren in einem Zug wechseln, damit der Spurwechsel kürzer dauert"
+      },
+      {
+        "en": "Cross the solid lines at the end of the ramp to get over sooner",
+        "de": "Die durchgezogenen Linien am Ende der Auffahrt überfahren, um schneller hinüberzukommen"
+      },
+      {
+        "en": "Signal and cross the lanes one at a time, checking your blind spots each time",
+        "de": "Blinken und die Spuren einzeln wechseln, jedes Mal mit Blick in den toten Winkel"
+      }
     ],
     "answer": 2,
     "explain": "Musst du mehrere Spuren wechseln, blinkst du und wechselst sie einzeln (one at a time), mit Blick in den toten Winkel bei jedem Wechsel. Beim Einfädeln und beim Abfahren überfährst du keine durchgezogenen Linien (solid lines).",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Merging" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Merging"
+    }
   },
   {
     "id": "fwy-04",
@@ -55,13 +91,25 @@
       "de": "Du bist in der richtigen Spur, um den Freeway zu verlassen. Wann blinkst du für die Ausfahrt?"
     },
     "options": [
-      { "en": "About 100 feet before the exit, the same as for a turn", "de": "Etwa 100 Fuß vor der Ausfahrt, wie beim Abbiegen" },
-      { "en": "About 5 seconds (approximately 400 feet) before the exit", "de": "Etwa 5 Sekunden (ungefähr 400 Fuß) vor der Ausfahrt" },
-      { "en": "Only after you have moved onto the exit ramp", "de": "Erst wenn du schon auf der Ausfahrtsrampe bist" }
+      {
+        "en": "About 100 feet before the exit, the same as for a turn",
+        "de": "Etwa 100 Fuß vor der Ausfahrt, wie beim Abbiegen"
+      },
+      {
+        "en": "About 5 seconds (approximately 400 feet) before the exit",
+        "de": "Etwa 5 Sekunden (ungefähr 400 Fuß) vor der Ausfahrt"
+      },
+      {
+        "en": "Only after you have moved onto the exit ramp",
+        "de": "Erst wenn du schon auf der Ausfahrtsrampe bist"
+      }
     ],
     "answer": 1,
     "explain": "In der richtigen Spur blinkst du fünf Sekunden (five seconds, approximately 400 feet, ca. 120 m) vor der Ausfahrt. Wechsle die Spuren vorher einzeln mit Schulterblick und überfahre beim Abfahren keine durchgezogenen Linien; 100 Fuß ist der Abstand fürs Blinken vor dem Abbiegen an Kreuzungen.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Exiting" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Exiting"
+    }
   },
   {
     "id": "fwy-05",
@@ -71,13 +119,25 @@
       "de": "Wie viel Platz brauchst du, um auf einem Highway in den Verkehr einzufädeln?"
     },
     "options": [
-      { "en": "Half a block, about 150 feet", "de": "Einen halben Block, etwa 150 Fuß" },
-      { "en": "Two car lengths, about 30 feet", "de": "Zwei Autolängen, etwa 30 Fuß" },
-      { "en": "A full block, about 300 feet", "de": "Einen ganzen Block, etwa 300 Fuß" }
+      {
+        "en": "Half a block, about 150 feet",
+        "de": "Einen halben Block, etwa 150 Fuß"
+      },
+      {
+        "en": "Two car lengths, about 30 feet",
+        "de": "Zwei Autolängen, etwa 30 Fuß"
+      },
+      {
+        "en": "A full block, about 300 feet",
+        "de": "Einen ganzen Block, etwa 300 Fuß"
+      }
     ],
     "answer": 2,
     "explain": "Zum Einfädeln, Einfahren oder Ausfahren brauchst du auf dem Highway eine Lücke von einem ganzen Block (a full block), etwa 300 Fuß (ca. 90 m). Ein halber Block, etwa 150 Fuß (ca. 45 m), reicht nur auf Stadtstraßen.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Crossing or Entering Traffic" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Crossing or Entering Traffic"
+    }
   },
   {
     "id": "fwy-06",
@@ -87,13 +147,25 @@
       "de": "Du ziehst einen Anhänger auf einem Highway mit vier Spuren in deine Richtung, und keine Spur ist für langsamere Fahrzeuge markiert. Auf welchen Spuren darfst du fahren?"
     },
     "options": [
-      { "en": "Only the two lanes closest to the right edge", "de": "Nur auf den zwei Spuren am rechten Fahrbahnrand" },
-      { "en": "Any lane except the far-left lane", "de": "Auf jeder Spur außer der ganz linken" },
-      { "en": "Only the far-left lane, away from merging traffic", "de": "Nur auf der Spur ganz links, weg vom einfädelnden Verkehr" }
+      {
+        "en": "Only the two lanes closest to the right edge",
+        "de": "Nur auf den zwei Spuren am rechten Fahrbahnrand"
+      },
+      {
+        "en": "Any lane except the far-left lane",
+        "de": "Auf jeder Spur außer der ganz linken"
+      },
+      {
+        "en": "Only the far-left lane, away from merging traffic",
+        "de": "Nur auf der Spur ganz links, weg vom einfädelnden Verkehr"
+      }
     ],
     "answer": 0,
     "explain": "Wer ein Fahrzeug oder einen Anhänger zieht oder einen Lkw mit drei oder mehr Achsen fährt, muss die Spur ganz rechts (far-right lane) oder eine für langsamere Fahrzeuge markierte Spur benutzen. Sind keine Spuren markiert und gibt es vier oder mehr Spuren in deine Richtung, darfst du nur die zwei Spuren am rechten Fahrbahnrand nutzen.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Towing" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Towing"
+    }
   },
   {
     "id": "fwy-07",
@@ -103,13 +175,25 @@
       "de": "Dein Auto bleibt auf dem Freeway liegen. Du fährst auf einen breiten rechten Seitenstreifen ohne Leitplanke. Was tust du als Nächstes?"
     },
     "options": [
-      { "en": "Stand behind your car and wave traffic around it", "de": "Dich hinter dein Auto stellen und den Verkehr vorbeiwinken" },
-      { "en": "Walk along the freeway to the next exit to find help", "de": "Am Freeway entlang zur nächsten Ausfahrt laufen, um Hilfe zu holen" },
-      { "en": "Call 511 or use a call box, then stay inside with your seat belt on", "de": "511 anrufen oder eine Notrufsäule (call box) nutzen und dann angeschnallt im Auto bleiben" }
+      {
+        "en": "Stand behind your car and wave traffic around it",
+        "de": "Dich hinter dein Auto stellen und den Verkehr vorbeiwinken"
+      },
+      {
+        "en": "Walk along the freeway to the next exit to find help",
+        "de": "Am Freeway entlang zur nächsten Ausfahrt laufen, um Hilfe zu holen"
+      },
+      {
+        "en": "Call 511 or use a call box, then stay inside with your seat belt on",
+        "de": "511 anrufen oder eine Notrufsäule nutzen und dann angeschnallt im Auto bleiben"
+      }
     ],
     "answer": 2,
     "explain": "Fahr auf den rechten Seitenstreifen und steig, falls nötig, rechts aus, weg vom Verkehr. Wähle 511 oder nutze eine Notrufsäule (call box), geh so schnell wie möglich zurück ins Auto und bleib angeschnallt darin, bis Hilfe kommt (stay inside your vehicle with your seat belt on). Ist der Seitenstreifen zu schmal oder gibt es eine Leitplanke (guardrail) oder einen sicheren Bereich abseits der Spuren, kann es sicherer sein, auszusteigen und Abstand zu halten.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "If Your Vehicle Becomes Disabled on the Freeway" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "If Your Vehicle Becomes Disabled on the Freeway"
+    }
   },
   {
     "id": "fwy-08",
@@ -119,13 +203,25 @@
       "de": "Zur Pendlerzeit geht dir auf einem Freeway, auf dem die Freeway Service Patrol (FSP) der CHP unterwegs ist, das Benzin aus. Was macht die FSP?"
     },
     "options": [
-      { "en": "Tow your car to your home or a repair shop of your choice", "de": "Dein Auto zu dir nach Hause oder in eine Werkstatt deiner Wahl schleppen" },
-      { "en": "Give you a gallon of gas, free of charge", "de": "Dir kostenlos eine Gallone Benzin geben" },
-      { "en": "Recommend a repair shop and a towing company", "de": "Dir eine Werkstatt und ein Abschleppunternehmen empfehlen" }
+      {
+        "en": "Tow your car to your home or a repair shop of your choice",
+        "de": "Dein Auto zu dir nach Hause oder in eine Werkstatt deiner Wahl schleppen"
+      },
+      {
+        "en": "Give you a gallon of gas, free of charge",
+        "de": "Dir kostenlos eine Gallone Benzin geben"
+      },
+      {
+        "en": "Recommend a repair shop and a towing company",
+        "de": "Dir eine Werkstatt und ein Abschleppunternehmen empfehlen"
+      }
     ],
     "answer": 1,
     "explain": "Die FSP der CHP hilft zu Pendlerzeiten in bestimmten Gebieten kostenlos, zum Beispiel mit einer Gallone Benzin (a gallon of gas), Starthilfe oder einem Reifenwechsel. Springt das Auto nicht an, wird es kostenlos zu einem von der CHP zugelassenen Ort geschleppt, aber nie nach Hause oder in eine private Werkstatt, und Werkstätten empfiehlt die FSP nicht.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "California Highway Patrol (CHP) Freeway Service Patrol (FSP)" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "California Highway Patrol (CHP) Freeway Service Patrol (FSP)"
+    }
   },
   {
     "id": "fwy-09",
@@ -135,12 +231,24 @@
       "de": "Ein Fahrzeug, das auf einem Freeway hält, parkt oder abgestellt ist, darf entfernt werden, wenn es dort länger steht als:"
     },
     "options": [
-      { "en": "4 hours", "de": "4 Stunden" },
-      { "en": "24 hours", "de": "24 Stunden" },
-      { "en": "72 hours", "de": "72 Stunden" }
+      {
+        "en": "4 hours",
+        "de": "4 Stunden"
+      },
+      {
+        "en": "24 hours",
+        "de": "24 Stunden"
+      },
+      {
+        "en": "72 hours",
+        "de": "72 Stunden"
+      }
     ],
     "answer": 0,
     "explain": "Steht ein Fahrzeug länger als vier Stunden auf einem Freeway, darf es entfernt werden (may be removed). Musst du auf dem Freeway halten, stell dich ganz neben die Fahrbahn und bleib mit verriegelten Türen im Auto, bis Hilfe kommt.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Illegal Parking" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Illegal Parking"
+    }
   }
 ]

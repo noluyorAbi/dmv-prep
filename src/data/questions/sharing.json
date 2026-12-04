@@ -116,7 +116,7 @@
     "topic": "sharing",
     "q": {
       "en": "A trolley is stopped at a safety zone marked by raised buttons on the road. How may you pass it?",
-      "de": "Ein Trolley (Straßenbahn) hält an einer Sicherheitszone (safety zone), die mit erhöhten Knöpfen auf der Fahrbahn markiert ist. Wie darfst du vorbeifahren?"
+      "de": "Ein Trolley (Straßenbahn) hält an einer Sicherheitszone (safety zone), die durch erhabene Markierungsknöpfe (raised buttons) auf der Fahrbahn gekennzeichnet ist. Wie darfst du vorbeifahren?"
     },
     "options": [
       {
@@ -133,7 +133,7 @@
       }
     ],
     "answer": 1,
-    "explain": "Sicherheitszonen (safety zones) sind für Fahrgäste von Bussen, Straßenbahnen und Trolleys reserviert und mit erhöhten Knöpfen oder Markierungen gekennzeichnet: Durch sie fährst du unter keinen Umständen. Hält ein Bus, eine Straßenbahn oder ein Trolley an einer Sicherheitszone oder Ampel, darfst du mit höchstens 10 mph (ca. 16 km/h) vorbeifahren.",
+    "explain": "Sicherheitszonen (safety zones) sind für Fußgänger reserviert, die auf Busse, Straßenbahnen und Trolleys warten, und durch erhabene Markierungsknöpfe oder andere Markierungen (raised buttons or markers) gekennzeichnet: Durch sie fährst du unter keinen Umständen. Hält ein Bus, eine Straßenbahn oder ein Trolley an einer Sicherheitszone oder Ampel, darfst du mit höchstens 10 mph (ca. 16 km/h) vorbeifahren.",
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Buses, Streetcars, Trolleys"
@@ -208,8 +208,8 @@
         "de": "Du darfst ein Motorrad in deiner Spur überholen, wenn der Fahrer am Rand bleibt"
       },
       {
-        "en": "It is legal for motorcycles to share lanes with cars (lane splitting)",
-        "de": "Motorräder dürfen sich legal eine Spur mit Autos teilen (lane splitting)"
+        "en": "It is legal for motorcycles to share lanes with cars",
+        "de": "Motorräder dürfen sich legal eine Spur mit Autos teilen"
       },
       {
         "en": "Motorcyclists have fewer rights on the road than car drivers",

@@ -7,13 +7,25 @@
       "de": "Du fährst auf einer Straße mit je einer Spur pro Richtung. Die Mittellinie ist auf deiner Seite durchgezogen gelb und auf der anderen Seite unterbrochen gelb. Darfst du das Auto vor dir überholen?"
     },
     "options": [
-      { "en": "No, because the solid yellow line is on your side", "de": "Nein, weil die durchgezogene gelbe Linie auf deiner Seite liegt" },
-      { "en": "Yes, as long as no oncoming traffic is in sight", "de": "Ja, solange kein Gegenverkehr zu sehen ist" },
-      { "en": "Yes, because the center marking includes a broken line", "de": "Ja, weil die Mittelmarkierung eine unterbrochene Linie enthält" }
+      {
+        "en": "No, because the solid yellow line is on your side",
+        "de": "Nein, weil die durchgezogene gelbe Linie auf deiner Seite liegt"
+      },
+      {
+        "en": "Yes, as long as no oncoming traffic is in sight",
+        "de": "Ja, solange kein Gegenverkehr zu sehen ist"
+      },
+      {
+        "en": "Yes, because the center marking includes a broken line",
+        "de": "Ja, weil die Mittelmarkierung eine unterbrochene Linie enthält"
+      }
     ],
     "answer": 0,
     "explain": "Gibt es in deiner Richtung nur eine Spur und liegt die durchgezogene gelbe Linie (solid yellow line) auf deiner Seite, darfst du nicht überholen. Überholen darfst du nur, wenn die unterbrochene gelbe Linie (broken yellow line) direkt neben deiner Spur liegt, und auch dann nur, wenn es sicher ist.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Single Solid Yellow Line" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Single Solid Yellow Line"
+    }
   },
   {
     "id": "mrk-02",
@@ -23,13 +35,25 @@
       "de": "Ein einzelnes Paar doppelter durchgezogener gelber Linien markiert die Straßenmitte. Wann darfst du diese Linien überqueren?"
     },
     "options": [
-      { "en": "To pass a slow vehicle when the road ahead is clear", "de": "Um ein langsames Fahrzeug zu überholen, wenn die Straße vor dir frei ist" },
-      { "en": "To turn left into a driveway or private road", "de": "Um nach links in eine Einfahrt oder Privatstraße abzubiegen" },
-      { "en": "Never, not even to make a turn", "de": "Nie, auch nicht zum Abbiegen" }
+      {
+        "en": "To pass a slow vehicle when the road ahead is clear",
+        "de": "Um ein langsames Fahrzeug zu überholen, wenn die Straße vor dir frei ist"
+      },
+      {
+        "en": "To turn left into a driveway or private road",
+        "de": "Um nach links in eine Einfahrt oder Privatstraße abzubiegen"
+      },
+      {
+        "en": "Never, not even to make a turn",
+        "de": "Nie, auch nicht zum Abbiegen"
+      }
     ],
     "answer": 1,
     "explain": "Doppelte durchgezogene gelbe Linien (double solid yellow lines) darfst du nicht zum Überholen überfahren. Ein einzelnes Paar darfst du aber nach links überqueren, um in eine Einfahrt (driveway) oder Privatstraße ein- oder auszufahren oder um zu wenden (U-turn). Weitere Ausnahmen sind eine HOV-Spur mit Einfahrt auf der linken Seite und Baustellen- oder andere Schilder, die dich auf die andere Straßenseite leiten.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Double Solid Yellow Lines" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Double Solid Yellow Lines"
+    }
   },
   {
     "id": "mrk-03",
@@ -39,13 +63,25 @@
       "de": "Zwei Paare durchgezogener doppelter gelber Linien sind mit 2 Fuß oder mehr Abstand aufgemalt. Was bedeuten sie?"
     },
     "options": [
-      { "en": "They form a center left turn lane you may use for up to 200 feet", "de": "Sie bilden eine mittlere Linksabbiegespur, die du bis zu 200 Fuß nutzen darfst" },
-      { "en": "You may cross them to turn left into a driveway", "de": "Du darfst sie überqueren, um links in eine Einfahrt abzubiegen" },
-      { "en": "They are a barrier you may cross only at designated openings", "de": "Sie sind eine Barriere, die du nur an dafür vorgesehenen Öffnungen überqueren darfst" }
+      {
+        "en": "They form a center left turn lane you may use for up to 200 feet",
+        "de": "Sie bilden eine mittlere Linksabbiegespur, die du bis zu 200 Fuß nutzen darfst"
+      },
+      {
+        "en": "You may cross them to turn left into a driveway",
+        "de": "Du darfst sie überqueren, um links in eine Einfahrt abzubiegen"
+      },
+      {
+        "en": "They are a barrier you may cross only at designated openings",
+        "de": "Sie sind eine Barriere, die du nur an dafür vorgesehenen Öffnungen überqueren darfst"
+      }
     ],
     "answer": 2,
     "explain": "Zwei Paare doppelter gelber Linien mit 2 Fuß (ca. 60 cm) oder mehr Abstand gelten als Barriere (barrier). Du darfst nicht darauf oder darüber fahren, nicht nach links abbiegen und nicht wenden, außer an vorgesehenen Öffnungen (designated openings). Die Ausnahme für Einfahrten gilt nur für ein einzelnes Paar gelber Linien.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Double Solid Yellow Lines" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Double Solid Yellow Lines"
+    }
   },
   {
     "id": "mrk-04",
@@ -55,13 +91,25 @@
       "de": "Doppelte durchgezogene weiße Linien trennen deine Spur von einer Fahrgemeinschaftsspur (HOV lane). Du willst auf die HOV-Spur wechseln. Was tust du?"
     },
     "options": [
-      { "en": "Cross the lines as soon as you have signaled and checked your mirrors", "de": "Die Linien überqueren, sobald du geblinkt und in die Spiegel geschaut hast" },
-      { "en": "Wait for a single broken white line or a designated entrance", "de": "Auf eine einfache unterbrochene weiße Linie oder eine ausgewiesene Einfahrt warten" },
-      { "en": "Cross the lines only when traffic is light", "de": "Die Linien nur bei wenig Verkehr überqueren" }
+      {
+        "en": "Cross the lines as soon as you have signaled and checked your mirrors",
+        "de": "Die Linien überqueren, sobald du geblinkt und in die Spiegel geschaut hast"
+      },
+      {
+        "en": "Wait for a single broken white line or a designated entrance",
+        "de": "Auf eine einfache unterbrochene weiße Linie oder eine ausgewiesene Einfahrt warten"
+      },
+      {
+        "en": "Cross the lines only when traffic is light",
+        "de": "Die Linien nur bei wenig Verkehr überqueren"
+      }
     ],
     "answer": 1,
     "explain": "Über doppelte durchgezogene weiße Linien (double solid white lines) wechselst du nie die Spur. Warte, bis eine einfache unterbrochene weiße Linie kommt; in eine HOV-Spur fährst du nur über die ausgewiesenen Ein- und Ausfahrten (designated entrances and exits).",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Double Solid White Lines" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Double Solid White Lines"
+    }
   },
   {
     "id": "mrk-05",
@@ -71,13 +119,25 @@
       "de": "Was sagen dir unterbrochene weiße Linien zwischen den Spuren einer mehrspurigen Straße?"
     },
     "options": [
-      { "en": "Traffic in these lanes moves in the same direction", "de": "Der Verkehr auf diesen Spuren fährt in dieselbe Richtung" },
-      { "en": "Traffic in the next lane comes toward you", "de": "Auf der Nachbarspur kommt dir Verkehr entgegen" },
-      { "en": "You may never change lanes across them", "de": "Du darfst über sie nie die Spur wechseln" }
+      {
+        "en": "Traffic in these lanes moves in the same direction",
+        "de": "Der Verkehr auf diesen Spuren fährt in dieselbe Richtung"
+      },
+      {
+        "en": "Traffic in the next lane comes toward you",
+        "de": "Auf der Nachbarspur kommt dir Verkehr entgegen"
+      },
+      {
+        "en": "You may never change lanes across them",
+        "de": "Du darfst über sie nie die Spur wechseln"
+      }
     ],
     "answer": 0,
     "explain": "Unterbrochene weiße Linien (broken white lines) trennen Spuren, auf denen der Verkehr in dieselbe Richtung fährt. Auch eine einfache durchgezogene weiße Linie trennt Spuren in gleicher Richtung, etwa auf Einbahnstraßen; die Mitte einer Straße mit Gegenverkehr ist dagegen gelb markiert.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Broken White Lines" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Broken White Lines"
+    }
   },
   {
     "id": "mrk-06",
@@ -87,13 +147,25 @@
       "de": "Du fährst auf dem Freeway auf einer Spur, die mit großen unterbrochenen Linien markiert ist. Worauf solltest du vorbereitet sein?"
     },
     "options": [
-      { "en": "The lane will turn into a carpool (HOV) lane", "de": "Die Spur wird zur Fahrgemeinschaftsspur (HOV lane)" },
-      { "en": "Vehicles in the next lane must yield to you", "de": "Fahrzeuge auf der Nachbarspur müssen dir Vorfahrt gewähren" },
-      { "en": "The lane may end, or you may have to exit the freeway", "de": "Die Spur kann enden, oder du musst den Freeway verlassen" }
+      {
+        "en": "The lane will turn into a carpool (HOV) lane",
+        "de": "Die Spur wird zur Fahrgemeinschaftsspur (HOV lane)"
+      },
+      {
+        "en": "Vehicles in the next lane must yield to you",
+        "de": "Fahrzeuge auf der Nachbarspur müssen dir Vorfahrt gewähren"
+      },
+      {
+        "en": "The lane may end, or you may have to exit the freeway",
+        "de": "Die Spur kann enden, oder du musst den Freeway verlassen"
+      }
     ],
     "answer": 2,
     "explain": "Große unterbrochene Linien (large broken lines) markieren meist endende Spuren auf Freeways und Straßen. Sei bereit, den Freeway zu verlassen oder einzufädeln, und achte auf ein Schild, das dir sagt, ob du abfahren (exit) oder einfädeln (merge) musst.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "End of Lane Markings" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "End of Lane Markings"
+    }
   },
   {
     "id": "mrk-07",
@@ -103,13 +175,25 @@
       "de": "Quer über deiner Spur ist eine Reihe weißer Dreiecke aufgemalt. Was zeigt diese Wartelinie (yield line)?"
     },
     "options": [
-      { "en": "Where to yield or stop; the triangles point in the direction you must drive", "de": "Wo du Vorfahrt gewähren oder anhalten musst; die Dreiecke zeigen in deine Fahrtrichtung" },
-      { "en": "Where to yield or stop; the triangles point toward approaching vehicles", "de": "Wo du Vorfahrt gewähren oder anhalten musst; die Dreiecke zeigen auf herankommende Fahrzeuge" },
-      { "en": "Where a passing zone begins; the triangles point to the passing lane", "de": "Wo eine Überholzone beginnt; die Dreiecke zeigen zur Überholspur" }
+      {
+        "en": "Where to yield or stop; the triangles point in the direction you must drive",
+        "de": "Wo du Vorfahrt gewähren oder anhalten musst; die Dreiecke zeigen in deine Fahrtrichtung"
+      },
+      {
+        "en": "Where to yield or stop; the triangles point toward approaching vehicles",
+        "de": "Wo du Vorfahrt gewähren oder anhalten musst; die Dreiecke zeigen auf herankommende Fahrzeuge"
+      },
+      {
+        "en": "Where a passing zone begins; the triangles point to the passing lane",
+        "de": "Wo eine Überholzone beginnt; die Dreiecke zeigen zur Überholspur"
+      }
     ],
     "answer": 1,
     "explain": "Eine Wartelinie (yield line) ist eine Reihe weißer Dreiecke und zeigt herankommenden Fahrzeugen, wo sie Vorfahrt gewähren (yield) oder anhalten müssen. Die Spitzen der Dreiecke zeigen auf die herankommenden Fahrzeuge, also auf dich.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Yield Line" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Yield Line"
+    }
   },
   {
     "id": "mrk-08",
@@ -119,13 +203,25 @@
       "de": "Auf einer Straße mit drei Spuren in deine Richtung: Welche Spur ist die Number 1 Lane?"
     },
     "options": [
-      { "en": "The far-right lane", "de": "Die Spur ganz rechts" },
-      { "en": "The middle lane", "de": "Die mittlere Spur" },
-      { "en": "The far-left lane", "de": "Die Spur ganz links" }
+      {
+        "en": "The far-right lane",
+        "de": "Die Spur ganz rechts"
+      },
+      {
+        "en": "The middle lane",
+        "de": "Die mittlere Spur"
+      },
+      {
+        "en": "The far-left lane",
+        "de": "Die Spur ganz links"
+      }
     ],
     "answer": 2,
     "explain": "Die Spur ganz links (left or fast lane) heißt Number 1 Lane, die Spur rechts daneben Number 2 Lane und so weiter. Die linke Spur nutzt du zum Überholen oder Linksabbiegen, die rechte zum Einfädeln und Abfahren oder wenn du vom Bordstein oder Seitenstreifen losfährst.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Choosing a Lane" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Choosing a Lane"
+    }
   },
   {
     "id": "mrk-09",
@@ -135,13 +231,25 @@
       "de": "Wer darf, wenn kein Schild etwas anderes sagt, mit nur einer Person an Bord eine Fahrgemeinschaftsspur (HOV lane) benutzen?"
     },
     "options": [
-      { "en": "A motorcycle", "de": "Ein Motorrad" },
-      { "en": "A zero-emission car without a DMV decal", "de": "Ein emissionsfreies Auto ohne DMV-Plakette (decal)" },
-      { "en": "A pickup truck towing a trailer", "de": "Ein Pickup, der einen Anhänger zieht" }
+      {
+        "en": "A motorcycle",
+        "de": "Ein Motorrad"
+      },
+      {
+        "en": "A zero-emission car without a DMV decal",
+        "de": "Ein emissionsfreies Auto ohne DMV-Plakette"
+      },
+      {
+        "en": "A pickup truck towing a trailer",
+        "de": "Ein Pickup, der einen Anhänger zieht"
+      }
     ],
     "answer": 0,
     "explain": "Die HOV-Spur dürfen Fahrzeuge mit der auf Schildern genannten Mindestzahl an Personen nutzen, außerdem emissionsarme oder emissionsfreie Fahrzeuge mit DMV-Plakette (decal) und Motorräder, sofern nichts anderes ausgeschildert ist. Die Spur ist mit einer Raute (diamond) und den Worten Carpool Lane markiert, und über doppelte durchgezogene Linien fährst du weder hinein noch hinaus.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Carpool/High-Occupancy Vehicle (HOV) Lanes" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Carpool/High-Occupancy Vehicle (HOV) Lanes"
+    }
   },
   {
     "id": "mrk-10",
@@ -151,29 +259,53 @@
       "de": "Wie weit darfst du höchstens in einer mittleren Linksabbiegespur (center left turn lane) fahren?"
     },
     "options": [
-      { "en": "100 feet", "de": "100 Fuß" },
-      { "en": "200 feet", "de": "200 Fuß" },
-      { "en": "500 feet", "de": "500 Fuß" }
+      {
+        "en": "100 feet",
+        "de": "100 Fuß"
+      },
+      {
+        "en": "200 feet",
+        "de": "200 Fuß"
+      },
+      {
+        "en": "500 feet",
+        "de": "500 Fuß"
+      }
     ],
     "answer": 1,
     "explain": "In der mittleren Linksabbiegespur (center left turn lane) darfst du höchstens 200 Fuß (ca. 60 m) fahren. Sie dient nur dazu, ein Linksabbiegen oder einen U-Turn vorzubereiten und auszuführen; sie ist weder normale Fahrspur noch Überholspur.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Center Left Turn Lanes" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Center Left Turn Lanes"
+    }
   },
   {
     "id": "mrk-11",
     "topic": "markings",
     "q": {
       "en": "You are driving slowly on a two-lane road where passing is unsafe, and you see this SLOWER TRAFFIC USE TURNOUTS sign. What does it require of you?",
-      "de": "Du fährst langsam auf einer zweispurigen Straße, auf der Überholen unsicher ist, und siehst dieses Schild SLOWER TRAFFIC USE TURNOUTS. Was verlangt es von dir?"
+      "de": "Du fährst langsam auf einer Straße mit je einer Spur pro Richtung (two-lane road), auf der Überholen unsicher ist, und siehst dieses Schild SLOWER TRAFFIC USE TURNOUTS. Was verlangt es von dir?"
     },
     "options": [
-      { "en": "Pull into a turnout when 5 or more vehicles are following you", "de": "In eine Ausweichstelle fahren, wenn 5 oder mehr Fahrzeuge hinter dir sind" },
-      { "en": "Pull into a turnout only when a driver behind you flashes the headlights", "de": "Nur dann in eine Ausweichstelle fahren, wenn hinter dir jemand die Lichthupe gibt" },
-      { "en": "Pull into a turnout as soon as 2 vehicles are following you", "de": "In eine Ausweichstelle fahren, sobald 2 Fahrzeuge hinter dir sind" }
+      {
+        "en": "Pull into a turnout when 5 or more vehicles are following you",
+        "de": "In eine Ausweichstelle fahren, wenn 5 oder mehr Fahrzeuge hinter dir sind"
+      },
+      {
+        "en": "Pull into a turnout only when a driver behind you flashes the headlights",
+        "de": "Nur dann in eine Ausweichstelle fahren, wenn hinter dir jemand die Lichthupe gibt"
+      },
+      {
+        "en": "Pull into a turnout as soon as 2 vehicles are following you",
+        "de": "In eine Ausweichstelle fahren, sobald 2 Fahrzeuge hinter dir sind"
+      }
     ],
     "answer": 0,
-    "explain": "Du musst eine Ausweichstelle (turnout) nutzen, wenn du auf einer zweispurigen Straße langsam fährst, Überholen unsicher ist und 5 oder mehr Fahrzeuge hinter dir sind. Fahr dann hinein und lass die Fahrzeuge vorbei.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Turnout Areas or Lanes" },
+    "explain": "Du musst eine Ausweichstelle (turnout) nutzen, wenn du auf einer Straße mit je einer Spur pro Richtung (two-lane road) langsam fährst, Überholen unsicher ist und 5 oder mehr Fahrzeuge hinter dir sind. Fahr dann hinein und lass die Fahrzeuge vorbei.",
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Turnout Areas or Lanes"
+    },
     "sign": "turnouts"
   },
   {
@@ -184,12 +316,24 @@
       "de": "In welcher Situation darfst du mit dem Auto auf einem Radfahrstreifen (bicycle lane) fahren?"
     },
     "options": [
-      { "en": "When traffic in your lane is stopped and no bicyclist is near", "de": "Wenn der Verkehr auf deiner Spur steht und kein Radfahrer in der Nähe ist" },
-      { "en": "When you are passing a vehicle that is turning left", "de": "Wenn du ein Fahrzeug überholst, das links abbiegt" },
-      { "en": "When you are within 200 feet of an intersection where you will turn", "de": "Wenn du weniger als 200 Fuß vor einer Kreuzung bist, an der du abbiegst" }
+      {
+        "en": "When traffic in your lane is stopped and no bicyclist is near",
+        "de": "Wenn der Verkehr auf deiner Spur steht und kein Radfahrer in der Nähe ist"
+      },
+      {
+        "en": "When you are passing a vehicle that is turning left",
+        "de": "Wenn du ein Fahrzeug überholst, das links abbiegt"
+      },
+      {
+        "en": "When you are within 200 feet of an intersection where you will turn",
+        "de": "Wenn du innerhalb von 200 Fuß vor einer Kreuzung bist, an der du abbiegst"
+      }
     ],
     "answer": 2,
     "explain": "Auf dem Radfahrstreifen (bicycle lane) darfst du nur fahren, um zu parken (wo erlaubt), um auf die Straße zu fahren oder sie zu verlassen, oder um innerhalb von 200 Fuß (ca. 60 m) vor einer Kreuzung abzubiegen. Prüfe vorher deinen toten Winkel auf Radfahrer.",
-    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Bicycle Lanes" }
+    "ref": {
+      "section": "Section 6: Navigating the Roads",
+      "heading": "Bicycle Lanes"
+    }
   }
 ]
