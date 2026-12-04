@@ -34,9 +34,10 @@ import '../styles/quiz.css';
 
 <script>
   import { BY_ID } from '../data/bank';
-  import { load, dueIds, allLeitnerIds, boxCounts, nextDue } from '../lib/storage';
+  import { load, dueIds, allLeitnerIds, boxCounts, nextDue, masteredCount, type CardMove } from '../lib/storage';
+  import type { AnswerLog } from '../lib/quiz';
   import { runSession } from '../lib/session';
-  import { formatDateTime } from '../lib/util';
+  import { formatDate } from '../lib/util';
 
   const root = document.querySelector<HTMLElement>('[data-review]')!;
   const panel = root.querySelector<HTMLElement>('[data-panel]')!;
@@ -50,7 +51,7 @@ import '../styles/quiz.css';
       el.querySelector('[data-box-count]')!.textContent = String(counts[b]);
       el.classList.toggle('is-empty', counts[b] === 0);
     });
-    const mastered = Object.keys(s.mastered).length;
+    const mastered = masteredCount(s);
     root.querySelector<HTMLElement>('[data-mastered]')!.textContent = mastered
       ? `${mastered} ${mastered === 1 ? 'Frage' : 'Fragen'} aus dem Fehlertraining gelernt.`
       : '';
@@ -58,6 +59,30 @@ import '../styles/quiz.css';
 
   function questionsFor(ids: string[]) {
     return ids.map((id) => BY_ID.get(id)).filter((q): q is NonNullable<typeof q> => !!q);
+  }
+
+  /** How many answers of a round had each effect on their card. */
+  function moves(log: AnswerLog[]): Record<CardMove, number> {
+    const n: Record<CardMove, number> = { none: 0, box1: 0, up: 0, learned: 0, kept: 0 };
+    for (const l of log) n[l.move] += 1;
+    return n;
+  }
+
+  function roundTitle(right: number, total: number, log: AnswerLog[]): string {
+    if (!total) return 'Runde beendet.';
+    if (right < total) return 'Runde geschafft.';
+    return moves(log).up === total ? 'Alle richtig, ab in die nächste Box.' : 'Alle richtig.';
+  }
+
+  function roundText(log: AnswerLog[]): string {
+    const n = moves(log);
+    const parts = [
+      n.learned ? `${n.learned} gelernt` : '',
+      n.up ? `${n.up} eine Box weiter` : '',
+      n.kept ? `${n.kept} ${n.kept === 1 ? 'bleibt' : 'bleiben'} in ihrer Box (vorgezogen)` : '',
+      n.box1 ? `${n.box1} zurück in Box 1` : '',
+    ].filter(Boolean);
+    return parts.length ? `${parts.join(', ')}.` : '';
   }
 
   function start(ids: string[]) {
@@ -71,12 +96,8 @@ import '../styles/quiz.css';
       root: root.querySelector<HTMLElement>('[data-session]')!,
       questions: qs,
       mode: 'review',
-      doneTitle: (right, total) => (right === total ? 'Alle richtig, ab in die nächste Box.' : 'Runde geschafft.'),
-      doneText: (log) => {
-        const up = log.filter((l) => l.correct).length;
-        const back = log.length - up;
-        return `${up} eine Box weiter, ${back} zurück in Box 1.`;
-      },
+      doneTitle: roundTitle,
+      doneText: roundText,
       actions: () => {
         const due = dueIds(load()).length;
         return [
@@ -102,7 +123,7 @@ import '../styles/quiz.css';
       const next = nextDue(s);
       panel.innerHTML = `
         <p class="panel__title">Gerade ist nichts fällig.</p>
-        <p class="panel__text">${next ? `Nächste Wiederholung: ${formatDateTime(next)}.` : ''} Du kannst trotzdem schon jetzt üben.</p>
+        <p class="panel__text">${next ? `Nächste Wiederholung am ${formatDate(next)}.` : ''} Du kannst trotzdem schon jetzt üben, richtig beantwortet bleiben die Fragen dann in ihrer Box.</p>
         <button type="button" class="btn btn--block" data-go>Alle ${all.length} vorziehen</button>`;
       panel.querySelector('[data-go]')!.addEventListener('click', () => start(allLeitnerIds(load())));
     } else {

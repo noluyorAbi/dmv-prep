@@ -7,7 +7,7 @@
 import type { Question } from './types';
 import { TOPIC_BY_ID } from '../data/topics';
 import { signSvg } from './sign-svg';
-import { load, recordAnswer, setSettings, type Mode } from './storage';
+import { load, recordAnswer, setSettings, type CardMove, type Mode } from './storage';
 import { esc, shuffle, formatClock, prefersReducedMotion } from './util';
 
 export interface AnswerLog {
@@ -15,6 +15,8 @@ export interface AnswerLog {
   /** original option index the learner chose */
   chosen: number;
   correct: boolean;
+  /** what the answer did to the question's Leitner card */
+  move: CardMove;
 }
 
 export interface QuizConfig {
@@ -104,8 +106,10 @@ export class Quiz {
   start(): void {
     const { root, mode, questions } = this.cfg;
     const isExam = mode === 'exam';
+    // tabindex -1: a click on text or on an answered (disabled) option focuses the quiz instead
+    // of the page, so Enter still continues and the shortcuts stay scoped to the quiz
     root.innerHTML = `
-      <div class="quiz" data-mode="${mode}">
+      <div class="quiz" data-mode="${mode}" tabindex="-1">
         <div class="quiz__bar">
           <p class="quiz__count num" aria-live="off"></p>
           <div class="quiz__meta">
@@ -240,8 +244,8 @@ export class Quiz {
     this.answered = true;
     const original = this.perm[display]!;
     const correct = original === q.answer;
-    recordAnswer(q.id, correct, this.cfg.mode);
-    this.log.push({ id: q.id, chosen: original, correct });
+    const move = recordAnswer(q.id, correct, this.cfg.mode);
+    this.log.push({ id: q.id, chosen: original, correct, move });
 
     const rightDisplay = this.perm.indexOf(q.answer);
     this.optionButtons().forEach((b, d) => {
@@ -288,8 +292,8 @@ export class Quiz {
       const q = this.q;
       const original = this.perm[this.selected]!;
       const correct = original === q.answer;
-      recordAnswer(q.id, correct, 'exam');
-      this.log.push({ id: q.id, chosen: original, correct });
+      const move = recordAnswer(q.id, correct, 'exam');
+      this.log.push({ id: q.id, chosen: original, correct, move });
       this.updateMeter(this.idx + 1);
     } else if (!this.answered) {
       return;

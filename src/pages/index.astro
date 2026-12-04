@@ -159,7 +159,7 @@ const total = BANK.length;
 </Base>
 
 <script>
-  import { load, dueIds, streak, readiness } from '../lib/storage';
+  import { load, dueIds, streak, readiness, questionStats } from '../lib/storage';
   import { countUp } from '../lib/util';
 
   const root = document.querySelector<HTMLElement>('[data-status]');
@@ -167,8 +167,9 @@ const total = BANK.length;
     const s = load();
     const total = Number(root.dataset.total) || 0;
     const ready = Math.round(readiness(total, s) * 100);
-    const answered = Object.keys(s.q).length;
-    const sure = Object.values(s.q).filter((v) => v.last === 1).length;
+    const stats = questionStats(s);
+    const answered = stats.length;
+    const sure = stats.filter((v) => v.last === 1).length;
 
     const readyEl = root.querySelector<HTMLElement>('[data-ready]')!;
     countUp(readyEl, ready);

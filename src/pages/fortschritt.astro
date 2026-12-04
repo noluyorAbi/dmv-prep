@@ -94,17 +94,20 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
 </Base>
 
 <script>
-  import { load, streak, setSettings, exportJson, importJson, resetProgress } from '../lib/storage';
+  import { load, streak, setSettings, exportJson, importJson, resetProgress, questionStats, SaveError } from '../lib/storage';
   import { getThemePref, setThemePref, type ThemePref } from '../lib/theme';
   import { esc, formatDateTime, formatDuration, pct } from '../lib/util';
 
   const root = document.querySelector<HTMLElement>('[data-stats]')!;
   const ids = JSON.parse(root.dataset.ids!) as Record<string, string[]>;
   const names = JSON.parse(root.dataset.names!) as Record<string, string>;
+  const examsBox = root.querySelector<HTMLElement>('[data-exams]')!;
+  // the empty state as rendered at build time, restored once the history is gone (reset, import)
+  const noExams = examsBox.innerHTML;
 
   function render() {
     const s = load();
-    const all = Object.values(s.q);
+    const all = questionStats(s);
     const sure = all.filter((v) => v.last === 1).length;
     const attempts = all.reduce((n, v) => n + v.a, 0);
     const correct = all.reduce((n, v) => n + v.c, 0);
@@ -138,8 +141,9 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
       .join('');
 
     const exams = s.exams.slice().reverse();
-    const box = root.querySelector<HTMLElement>('[data-exams]')!;
-    if (exams.length) {
+    if (!exams.length) {
+      examsBox.innerHTML = noExams;
+    } else {
       const last10 = s.exams.slice(-10);
       const bars = last10
         .map((e) => {
@@ -148,7 +152,7 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
         })
         .join('');
       const needLine = last10.length ? last10[last10.length - 1]!.need / last10[last10.length - 1]!.n : 0.83;
-      box.innerHTML = `
+      examsBox.innerHTML = `
         <div class="chart card" role="group" aria-label="Die letzten ${last10.length} Simulationen">
           <ol class="bars" style="--need:${needLine}">${bars}</ol>
           <p class="small muted chart__legend"><span class="legend legend--line"></span>Bestehensgrenze</p>
@@ -218,14 +222,20 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
     const input = e.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
+    let imported = false;
     try {
       importJson(await file.text());
+      imported = true;
       msg.textContent = 'Import erfolgreich. Dein Stand wurde übernommen.';
-      render();
-    } catch {
-      msg.textContent = 'Diese Datei konnte nicht gelesen werden. Bitte eine exportierte dmv-prep Datei wählen.';
+    } catch (err) {
+      msg.textContent =
+        err instanceof SaveError
+          ? 'Import nicht gespeichert: Der Speicher dieses Browsers ist voll oder gesperrt. Dein bisheriger Stand bleibt.'
+          : 'Diese Datei konnte nicht gelesen werden. Bitte eine exportierte dmv-prep Datei wählen.';
     }
     input.value = '';
+    // outside the try: a display error must not turn a saved import into a reported failure
+    if (imported) render();
   });
   let armed: number | undefined;
   const resetBtn = root.querySelector<HTMLButtonElement>('[data-reset]')!;

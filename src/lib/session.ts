@@ -18,7 +18,7 @@ export interface SessionOptions {
   questions: Question[];
   mode: Mode;
   /** heading above the summary */
-  doneTitle?: (right: number, total: number) => string;
+  doneTitle?: (right: number, total: number, log: AnswerLog[]) => string;
   /** extra text under the score */
   doneText?: (log: AnswerLog[]) => string;
   actions?: (log: AnswerLog[]) => SessionAction[];
@@ -60,7 +60,7 @@ function renderSummary(opts: SessionOptions, log: AnswerLog[], ms: number): void
   const showDe = load().settings.de;
   const byId = new Map(opts.questions.map((q) => [q.id, q]));
   const actions = opts.actions?.(log) ?? [];
-  const title = (opts.doneTitle ?? defaultTitle)(right, total);
+  const title = (opts.doneTitle ?? defaultTitle)(right, total, log);
 
   root.innerHTML = `
     <section class="summary card card--pad-lg" aria-labelledby="summary-title" tabindex="-1">

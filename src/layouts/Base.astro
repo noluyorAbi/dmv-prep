@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import { PRIMARY, PRACTICE, GUIDES } from '../data/nav';
+import { BANK } from '../data/bank';
 
 interface Props {
   title: string;
@@ -25,6 +26,8 @@ const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const inMore = [...PRACTICE, ...GUIDES].some((i) => isActive(i.href));
 const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
+// read by storage.ts: progress stored for ids the bank no longer has stays out of every count
+const questionIds = JSON.stringify(BANK.map((q) => q.id));
 ---
 <!doctype html>
 <html lang="de" data-theme="light">
@@ -107,6 +110,12 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     </header>
 
     <main id="main" class:list={['page', { 'page--narrow': narrow }]}>
+      <div class="callout callout--warn storage-note" role="status" data-storage-note hidden>
+        <p><strong>Dein Fortschritt wird nicht gespeichert.</strong> Website-Daten sind in diesem Browser blockiert oder der Speicher ist voll. Was du übst, gilt nur, bis du die Seite verlässt.</p>
+        <button class="icon-btn storage-note__close" type="button" aria-label="Hinweis schließen" data-storage-note-close>
+          <Icon name="x" />
+        </button>
+      </div>
       <slot />
     </main>
 
@@ -174,8 +183,9 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
       </nav>
     </div>
 
+    <script is:inline type="application/json" id="question-ids" set:html={questionIds} />
     <script>
-      import { load, dueIds } from '../lib/storage';
+      import { load, dueIds, storageAvailable, PROGRESS_EVENT } from '../lib/storage';
       import { applyTheme, effectiveTheme, getThemePref, setThemePref, watchSystemTheme } from '../lib/theme';
 
       applyTheme();
@@ -193,14 +203,46 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
         setThemePref(next);
       });
 
-      // Due review badge (Leitner box items that are due now)
-      const due = dueIds(load()).length;
-      document.querySelectorAll<HTMLElement>('[data-due-badge]').forEach((el) => {
-        if (due > 0) {
-          el.hidden = false;
+      // Due review badge (Leitner box items that are due now), updated after every change
+      const syncDueBadge = () => {
+        const due = dueIds(load()).length;
+        document.querySelectorAll<HTMLElement>('[data-due-badge]').forEach((el) => {
+          el.hidden = due === 0;
           if (el.classList.contains('due-badge')) el.textContent = String(due);
-          el.setAttribute('aria-label', `${due} fällig`);
+          if (due > 0) el.setAttribute('aria-label', `${due} fällig`);
+          else el.removeAttribute('aria-label');
+        });
+      };
+      syncDueBadge();
+
+      // Say once when progress cannot be stored (site data blocked, storage full). A dismissal
+      // lasts for the tab session where sessionStorage still works.
+      const note = document.querySelector<HTMLElement>('[data-storage-note]');
+      const NOTE_DISMISSED = 'dmv-prep:storage-note';
+      let noteShown = false;
+      const showNote = () => {
+        if (noteShown || !note) return;
+        noteShown = true;
+        try {
+          if (sessionStorage.getItem(NOTE_DISMISSED)) return;
+        } catch {
+          // sessionStorage blocked as well: show the note on every page
         }
+        note.hidden = false;
+      };
+      note?.querySelector('[data-storage-note-close]')?.addEventListener('click', () => {
+        note.hidden = true;
+        try {
+          sessionStorage.setItem(NOTE_DISMISSED, '1');
+        } catch {
+          // nothing to remember it in
+        }
+      });
+      if (!storageAvailable()) showNote();
+
+      document.addEventListener(PROGRESS_EVENT, (e) => {
+        syncDueBadge();
+        if (!(e as CustomEvent<{ saved: boolean }>).detail.saved) showNote();
       });
     </script>
   </body>
@@ -669,5 +711,23 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
 
   .page {
     padding-bottom: 48px;
+  }
+
+  /* Storage note: a warn callout with a close button that keeps its 44px target without growing the box */
+  .storage-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .storage-note p {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .storage-note__close {
+    flex: none;
+    margin: -10px -12px -10px 0;
   }
 </style>

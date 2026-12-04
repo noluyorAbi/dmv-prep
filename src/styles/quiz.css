@@ -6,6 +6,11 @@
   gap: 12px;
 }
 
+/* focusable only so clicks inside keep focus in the quiz, never a tab stop */
+.quiz:focus {
+  outline: none;
+}
+
 .quiz__bar {
   display: flex;
   align-items: center;
