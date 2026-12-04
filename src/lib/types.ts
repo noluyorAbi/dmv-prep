@@ -6,6 +6,9 @@ export interface Bilingual {
   de: string;
 }
 
+/** Cross-topic question tags. 'de-vs-ca': rules that differ between Germany and California. */
+export type QuestionTag = 'de-vs-ca';
+
 export interface Question {
   id: string;
   topic: TopicId;
@@ -17,4 +20,5 @@ export interface Question {
   explain: string;
   ref: { section: string; heading: string };
   sign?: SignId;
+  tags?: QuestionTag[];
 }

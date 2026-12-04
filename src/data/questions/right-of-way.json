@@ -25,7 +25,10 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Intersections"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "row-02",
@@ -53,7 +56,10 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Intersections"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "row-03",
@@ -81,7 +87,10 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Intersections"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "row-04",
@@ -221,7 +230,10 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Crosswalks"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "row-09",
@@ -249,7 +261,10 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Pedestrians"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "row-10",

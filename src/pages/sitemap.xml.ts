@@ -7,6 +7,8 @@ const PATHS = [
   ...TOPICS.map((t) => `/lernen/${t.id}/`),
   '/pruefung/',
   '/karteikarten/',
+  '/deutschland-kalifornien/',
+  '/lernen/deutschland-kalifornien/',
   '/fahrpruefung/',
   '/real-id/',
   '/termin/',

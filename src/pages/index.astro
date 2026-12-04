@@ -90,6 +90,14 @@ const total = BANK.length;
         </span>
       </a>
     </div>
+    <a class="card feature" href="/deutschland-kalifornien/">
+      <span class="feature__codes" aria-hidden="true"><span class="cc cc--de">D</span><span class="cc cc--ca">CA</span></span>
+      <span class="feature__body">
+        <span class="feature__title">Deutschland vs. Kalifornien</span>
+        <span class="feature__text">Rechts vor links, 4-Way-Stop, Rot rechts abbiegen, Schulbus: die Regeln, bei denen dein deutscher Führerschein dich auf die falsche Fährte bringt. Mit Skizzen und kurzen Animationen.</span>
+      </span>
+      <Icon name="right" />
+    </a>
   </section>
 
   <section class="section" aria-labelledby="facts-title">
@@ -361,6 +369,45 @@ const total = BANK.length;
     display: flex;
     flex-direction: column;
     gap: 2px;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 16px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .feature__codes {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .feature__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .feature__title {
+    font-weight: 800;
+  }
+
+  .feature__text {
+    font-size: 0.875rem;
+    color: var(--text-2);
+  }
+
+  .feature > :global(.icon) {
+    flex: none;
+    margin-left: auto;
+    color: var(--text-3);
   }
 
   .mode__title {

@@ -31,6 +31,7 @@ Gebaut für Erwachsene, die in Kalifornien zum ersten Mal einen Führerschein be
 | Fahrprüfung | Pre-Drive Safety Check mit allen 17 Punkten, Bewertung, Critical Driving Errors und typische Stolperfallen. |
 | REAL ID mit J-1 | Dokumenten-Checkliste (Pass, I-94, DS-2019, SSN, zwei Wohnsitznachweise), Gebühr, Gültigkeit. |
 | Ablauf und Termin | Vom Online-Antrag bis zur Karte im Briefkasten, als abhakbare Checkliste. |
+| Deutschland vs. Kalifornien | 21 Regeln nebeneinander, links StVO, rechts Handbook, jeweils mit Quelle: rechts vor links, 4-Way-Stop, Rot rechts abbiegen, Schulbus, Rettungsgasse, Bordsteinfarben und mehr. Mit eigenen Skizzen, vier kurzen Animationen und einem Filter, der nur die passenden Fragen (Tag `de-vs-ca`) übt. |
 
 Alles läuft im Browser. Es gibt kein Konto, kein Tracking und keine Cookies. Dein Fortschritt liegt nur im localStorage deines Browsers.
 
@@ -60,6 +61,19 @@ pnpm test:e2e     # Playwright: Seiten, Abläufe, Speicherung
 
 `pnpm build` führt vorher `scripts/verify-bank.mjs` aus. Das Skript bricht ab, wenn eine Frage nicht genau drei Antworten hat, wenn eine ID doppelt vorkommt, wenn ein Handbuchabschnitt falsch benannt ist oder wenn ein Text einen Gedankenstrich enthält.
 
+### Animationen neu rendern
+
+Die vier Animationen auf der Vergleichsseite entstehen mit [Remotion](https://www.remotion.dev/) aus denselben Zeichenfunktionen wie die Skizzen (`src/lib/scenes/`). Das Remotion-Projekt liegt in `video/` und hat eigene Abhängigkeiten, die der Website-Build nie installiert.
+
+```bash
+cd video
+npm install
+npm run render    # schreibt public/media/*.webm und *.mp4 (je unter 100 KB)
+npm run studio    # Vorschau im Browser
+```
+
+Ist schon ein `chrome-headless-shell` installiert, spart `REMOTION_BROWSER=/pfad/zur/chrome-headless-shell npm run render` den Download. Für die mp4-Dateien wird `ffmpeg` im PATH gebraucht.
+
 ## Aufbau
 
 ```
@@ -71,10 +85,13 @@ src/
   lib/quiz.ts             Quiz-Engine für Übung, Simulation und Wiederholung
   lib/storage.ts          localStorage-Schema (dmv-prep:v1) und Leitner-Logik
   lib/sign-svg.ts         SVG-Zeichnungen der Schilder
+  lib/scenes/             Verkehrsszenen (SVG) für Skizzen und Animationen
+  data/de-ca.ts           Vergleichskarten Deutschland und Kalifornien
   pages/                  Seiten (Astro, statisch)
 scripts/verify-bank.mjs   Prüfung des Fragenkatalogs vor jedem Build
 tests/e2e/                Playwright-Tests
 docs/SOURCES.md           Alle Quellen und Entscheidungen
+video/                    Remotion-Projekt für die Animationen
 ```
 
 Technik: [Astro 7](https://astro.build) mit statischer Ausgabe, etwas TypeScript für die interaktiven Teile und kein UI-Framework. Die Schrift ist [Overpass](https://github.com/RedHatOfficial/Overpass) (SIL Open Font License 1.1), angelehnt an die Schrift auf US-Verkehrsschildern. Gehostet wird auf Vercel.

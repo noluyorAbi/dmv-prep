@@ -1,0 +1,19 @@
+{
+  "name": "dmv-prep-video",
+  "private": true,
+  "type": "module",
+  "description": "Remotion source for the animated explainers on dmv.adatepe.dev. Renders the scene functions in ../src/lib/scenes to small looping webm and mp4 files in ../public/media.",
+  "license": "MIT",
+  "scripts": {
+    "render": "node render.mjs",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.489",
+    "@remotion/cli": "4.0.489",
+    "@remotion/renderer": "4.0.489",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.489"
+  }
+}

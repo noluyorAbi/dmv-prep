@@ -27,3 +27,10 @@ lighthouse-*.json
 .DS_Store
 *.log
 .vercel
+
+# Remotion (video/): dependencies and scratch output stay local
+video/node_modules/
+video/out/
+
+# local agent worktrees and settings
+.claude/

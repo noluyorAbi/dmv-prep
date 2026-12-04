@@ -1,0 +1,262 @@
+---
+// A traffic scene: animated explainer (video over a static poster), a Germany vs. California
+// comparison (two panels), or a single diagram. Images are static SVG files from
+// /media/scenes/, videos are rendered by Remotion (video/) into /media/.
+import { SCENES, type SceneId } from '../lib/scenes/index.ts';
+
+interface Props {
+  id: SceneId;
+}
+
+const { id } = Astro.props;
+const sc = SCENES[id];
+const img = (name: string) => `/media/scenes/${name}.svg`;
+---
+{
+  sc.kind === 'video' && (
+    <figure class="scene explainer" data-explainer data-webm={`/media/${id}.webm`} data-mp4={`/media/${id}.mp4`}>
+      <div class="explainer__frame">
+        <img src={img(id)} alt={sc.alt} width={sc.w} height={sc.h} loading="lazy" decoding="async" />
+        <video muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback aria-hidden="true" tabindex="-1" width={sc.w} height={sc.h} />
+        <button type="button" class="explainer__toggle" data-toggle hidden aria-label="Animation abspielen">
+          <svg class="i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" /></svg>
+        </button>
+      </div>
+      <figcaption>
+        <span class="explainer__badge">Animation</span>
+        {sc.caption}
+      </figcaption>
+    </figure>
+  )
+}
+{
+  sc.kind === 'compare' && (
+    <figure class="scene compare">
+      <div class="compare__grid">
+        <div class="compare__panel">
+          <p class="compare__who"><span class="cc cc--de" aria-hidden="true">D</span>Deutschland</p>
+          <img src={img(`${id}-de`)} alt={sc.deAlt} width={sc.w} height={sc.h} loading="lazy" decoding="async" />
+          <p class="compare__cap">{sc.deCaption}</p>
+        </div>
+        <div class="compare__panel compare__panel--ca">
+          <p class="compare__who"><span class="cc cc--ca" aria-hidden="true">CA</span>Kalifornien</p>
+          <img src={img(`${id}-ca`)} alt={sc.caAlt} width={sc.w} height={sc.h} loading="lazy" decoding="async" />
+          <p class="compare__cap">{sc.caCaption}</p>
+        </div>
+      </div>
+    </figure>
+  )
+}
+{
+  sc.kind === 'still' && (
+    <figure class="scene diagram">
+      <img src={img(id)} alt={sc.alt} width={sc.w} height={sc.h} loading="lazy" decoding="async" />
+      <figcaption>{sc.caption}</figcaption>
+    </figure>
+  )
+}
+
+<script>
+  // Videos load only when they come into view, play muted in a loop and pause off screen.
+  // With prefers-reduced-motion nothing loads; the static poster stays and a play button
+  // lets the learner start the animation on purpose.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-explainer]')) {
+    const video = fig.querySelector('video');
+    const btn = fig.querySelector<HTMLButtonElement>('[data-toggle]');
+    if (!video || !btn) continue;
+    let loaded = false;
+    let userPaused = false;
+    let visible = false;
+
+    const sync = () => {
+      const playing = !video.paused;
+      btn.setAttribute('aria-label', playing ? 'Animation anhalten' : 'Animation abspielen');
+      fig.classList.toggle('is-playing', playing);
+    };
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      const sources: [string, string | undefined][] = [
+        ['video/webm; codecs=vp9', fig.dataset.webm],
+        ['video/mp4', fig.dataset.mp4],
+      ];
+      for (const [type, src] of sources) {
+        if (!src) continue;
+        const s = document.createElement('source');
+        s.src = src;
+        s.type = type;
+        video.append(s);
+      }
+      video.load();
+    };
+    const play = () => {
+      load();
+      video.play().catch(() => sync());
+    };
+
+    video.addEventListener('playing', () => {
+      fig.classList.add('has-video');
+      sync();
+    });
+    video.addEventListener('pause', sync);
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      if (video.paused) {
+        userPaused = false;
+        play();
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+    });
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = !!entry?.isIntersecting;
+        if (visible && !reduce.matches && !userPaused) play();
+        else if (!visible && !video.paused) video.pause();
+      },
+      { rootMargin: '120px 0px' },
+    );
+    io.observe(fig);
+    reduce.addEventListener('change', () => {
+      if (reduce.matches && !video.paused) video.pause();
+      else if (!reduce.matches && visible && !userPaused) play();
+    });
+  }
+</script>
+
+<style>
+  .scene {
+    margin: 16px 0 0;
+  }
+
+  .explainer__frame {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 440px;
+    margin-inline: auto;
+    border-radius: var(--r);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #cfe6bf;
+  }
+
+  .explainer__frame img,
+  .explainer__frame video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .explainer__frame video {
+    opacity: 0;
+    transition: opacity 320ms var(--ease-out);
+  }
+
+  .has-video video {
+    opacity: 1;
+  }
+
+  .explainer__toggle {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid oklch(0.2 0.02 258 / 0.14);
+    background: oklch(1 0 0 / 0.94);
+    color: oklch(0.23 0.02 258);
+    cursor: pointer;
+    transition: transform var(--t-fast) var(--ease-out);
+  }
+
+  .explainer__toggle:active {
+    transform: scale(0.94);
+  }
+
+  .explainer__toggle .i-pause,
+  .is-playing .explainer__toggle .i-play {
+    display: none;
+  }
+
+  .is-playing .explainer__toggle .i-pause {
+    display: block;
+  }
+
+  figcaption,
+  .compare__cap {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  .explainer figcaption {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .explainer__badge {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--accent-weak);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    vertical-align: 1px;
+  }
+
+  .compare__grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .compare__panel img,
+  .diagram img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border);
+    background: #cfe6bf;
+  }
+
+  .compare__panel img {
+    max-width: 360px;
+    aspect-ratio: 1;
+  }
+
+  .compare__who {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-weight: 800;
+    font-size: 0.875rem;
+  }
+
+  :global(:root[data-theme='dark']) .explainer__frame,
+  :global(:root[data-theme='dark']) .compare__panel img,
+  :global(:root[data-theme='dark']) .diagram img {
+    filter: brightness(0.9) saturate(0.95);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .explainer__frame video,
+    .explainer__toggle {
+      transition: none;
+    }
+  }
+</style>

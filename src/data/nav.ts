@@ -3,7 +3,7 @@ export interface NavItem {
   label: string;
   /** short label for the mobile tab bar */
   short?: string;
-  icon: 'home' | 'learn' | 'exam' | 'repeat' | 'cards' | 'chart' | 'car' | 'id' | 'calendar' | 'help' | 'source';
+  icon: 'home' | 'learn' | 'exam' | 'repeat' | 'cards' | 'chart' | 'car' | 'id' | 'calendar' | 'help' | 'source' | 'flag';
   hint?: string;
 }
 
@@ -21,6 +21,7 @@ export const PRACTICE: NavItem[] = [
 ];
 
 export const GUIDES: NavItem[] = [
+  { href: '/deutschland-kalifornien/', label: 'Deutschland vs. Kalifornien', short: 'DE vs. CA', icon: 'flag', hint: 'Was in Kalifornien anders ist' },
   { href: '/fahrpruefung/', label: 'Fahrprüfung', icon: 'car', hint: 'Behind-the-Wheel Test' },
   { href: '/real-id/', label: 'REAL ID mit J-1', icon: 'id', hint: 'Dokumente und Checkliste' },
   { href: '/termin/', label: 'Ablauf und Termin', icon: 'calendar', hint: 'Schritt für Schritt' },

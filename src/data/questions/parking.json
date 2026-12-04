@@ -25,7 +25,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "Parking at Colored Curbs"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "prk-02",
@@ -53,7 +56,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "Parking at Colored Curbs"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "prk-03",
@@ -81,7 +87,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "Parking at Colored Curbs"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "prk-04",

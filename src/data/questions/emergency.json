@@ -25,7 +25,10 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Emergency Vehicles"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "emg-02",
@@ -109,7 +112,10 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Move Over and Slow Down"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "emg-05",

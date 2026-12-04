@@ -81,7 +81,10 @@
     "ref": {
       "section": "Section 5: An Introduction to Driving",
       "heading": "Using Your Headlights"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "lit-04",
@@ -221,7 +224,10 @@
     "ref": {
       "section": "Section 5: An Introduction to Driving",
       "heading": "Using Your Horn"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "lit-09",

@@ -19,6 +19,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Fahrprüfung](${o}/fahrpruefung/): Pre-Drive Check, Bewertung, Critical Driving Errors`,
     `- [REAL ID mit J-1 Visum](${o}/real-id/): Dokumente und Checkliste`,
     `- [Ablauf und Termin](${o}/termin/): vom Online-Antrag bis zur Karte`,
+    `- [Deutschland vs. Kalifornien](${o}/deutschland-kalifornien/): Verkehrsregeln, die in Kalifornien anders sind als in Deutschland, mit StVO- und Handbook-Quellen`,
     `- [FAQ](${o}/faq/)`,
     `- [Quellen](${o}/quellen/): offizielle DMV-Quellen und Abweichungen`,
     '',

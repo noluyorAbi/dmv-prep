@@ -1,0 +1,302 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import SceneFigure from '../components/SceneFigure.astro';
+import { CARDS, GROUPS, handbookUrl } from '../data/de-ca';
+import { BANK } from '../data/bank';
+
+const tagged = BANK.filter((q) => q.tags?.includes('de-vs-ca'));
+const different = CARDS.filter((c) => c.kind === 'anders').length;
+const practice = '/lernen/deutschland-kalifornien/';
+const fragen = (n: number) => (n === 1 ? '1 Frage' : `${n} Fragen`);
+---
+<Base
+  narrow
+  title="Deutschland vs. Kalifornien: Verkehrsregeln im Vergleich"
+  description={`${CARDS.length} Verkehrsregeln, die in Kalifornien anders sind als in Deutschland: Rechts vor links, 4-Way-Stop, Rot rechts abbiegen, Schulbus. Mit StVO und Handbook.`}
+>
+  <PageHeader
+    eyebrow="Deutschland vs. Kalifornien"
+    title="Was in Kalifornien anders ist"
+    lead={`${different} Regeln, bei denen dich dein deutscher Führerschein auf die falsche Fährte bringt, und ${CARDS.length - different} fast gleiche. Links die Regel aus der StVO, rechts die aus dem California Driver's Handbook, dazu Skizzen und kurze Animationen.`}
+  >
+    <a class="btn btn--primary" href={practice}>{tagged.length} Fragen dazu üben <Icon name="right" /></a>
+  </PageHeader>
+
+  <nav class="jump" aria-label="Themen auf dieser Seite">
+    {GROUPS.map((g) => <a class="chip" href={`#${g.id}`}>{g.title}</a>)}
+  </nav>
+
+  {
+    GROUPS.map((g) => (
+      <section class="section dc-group" id={g.id} aria-labelledby={`${g.id}-title`}>
+        <h2 id={`${g.id}-title`}>{g.title}</h2>
+        <div class="stack" style="--gap: 16px">
+          {CARDS.filter((c) => c.group === g.id).map((c) => (
+            <article class="dc card" id={c.id} aria-labelledby={`${c.id}-t`}>
+              <header class="dc__head">
+                <h3 id={`${c.id}-t`}>{c.title}</h3>
+                <span class={`dc__kind dc__kind--${c.kind}`}>{c.kind === 'anders' ? 'Anders' : 'Ähnlich'}</span>
+              </header>
+              <p class="dc__en" lang="en">{c.en}</p>
+              <div class="dc__grid">
+                <p class="dc__short dc__short--de">
+                  <span class="dc__who"><span class="cc cc--de" aria-hidden="true">D</span>Deutschland</span>
+                  <strong>{c.de.short}</strong>
+                </p>
+                <div class="dc__body dc__body--de">
+                  <p class="dc__bl" aria-hidden="true">Deutschland</p>
+                  <p set:html={c.de.text} />
+                  <p class="dc__src">
+                    Quelle:{' '}
+                    {c.de.refs.map((r, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        <a href={r.url} rel="noopener">{r.label}</a>
+                      </>
+                    ))}
+                  </p>
+                </div>
+                <p class="dc__short dc__short--ca">
+                  <span class="dc__who"><span class="cc cc--ca" aria-hidden="true">CA</span>Kalifornien</span>
+                  <strong>{c.ca.short}</strong>
+                </p>
+                <div class="dc__body dc__body--ca">
+                  <p class="dc__bl" aria-hidden="true">Kalifornien</p>
+                  <p set:html={c.ca.text} />
+                  <p class="dc__src">
+                    Quelle:{' '}
+                    {c.ca.refs.map((r, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        <a href={handbookUrl(r)} rel="noopener" lang="en">{r.section.replace(/:.*/, '')}: {r.heading}</a>
+                      </>
+                    ))}
+                  </p>
+                </div>
+              </div>
+              {c.scene && <SceneFigure id={c.scene} />}
+              <p class="dc__tip"><span class="dc__tipl">Merke</span>{c.tip}</p>
+              <a class="dc__practice" href={`${practice}?karte=${c.id}`}>
+                {fragen(c.questions.length)} dazu üben <Icon name="right" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section" aria-labelledby="dc-sources">
+    <h2 id="dc-sources">Woher die Regeln stammen</h2>
+    <p>
+      Die kalifornische Seite folgt dem <a href="https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/" rel="noopener" lang="en">California Driver's Handbook</a> (DL 600, REV. 6/2025),
+      die deutsche der <a href="https://www.gesetze-im-internet.de/stvo_2013/" rel="noopener">Straßenverkehrs-Ordnung (StVO)</a> und dem
+      <a href="https://www.gesetze-im-internet.de/stvg/" rel="noopener">Straßenverkehrsgesetz (StVG)</a> auf gesetze-im-internet.de, Stand 4. Dezember 2026.
+      Jede Aussage wurde mit einem wörtlichen Zitat aus der jeweiligen Quelle belegt. Die Texte hier sind kurze Zusammenfassungen, keine Rechtsberatung.
+    </p>
+    <p class="small muted">Skizzen und Animationen sind eigene Zeichnungen. Die Animationen sind mit <a href="https://www.remotion.dev/" rel="noopener">Remotion</a> gerendert; der Quellcode liegt im Repository.</p>
+    <a class="btn" href={practice}>Alle {tagged.length} Fragen zu diesen Unterschieden üben <Icon name="right" /></a>
+  </section>
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .jump .chip {
+    text-decoration: none;
+  }
+
+  .dc-group {
+    scroll-margin-top: calc(var(--header-h) + 12px);
+  }
+
+  .dc {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    scroll-margin-top: calc(var(--header-h) + 12px);
+  }
+
+  @media (min-width: 640px) {
+    .dc {
+      padding: 20px;
+    }
+  }
+
+  .dc__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .dc__head h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .dc__en {
+    margin: -8px 0 0;
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+
+  .dc__kind {
+    flex: none;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .dc__kind--anders {
+    background: var(--accent-weak);
+    color: var(--accent);
+  }
+
+  .dc__kind--aehnlich {
+    background: var(--surface-2);
+    color: var(--text-2);
+  }
+
+  .dc__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'sd sc'
+      'bd bd'
+      'bc bc';
+    column-gap: 8px;
+  }
+
+  .dc__short--de { grid-area: sd; }
+  .dc__short--ca { grid-area: sc; }
+  .dc__body--de { grid-area: bd; }
+  .dc__body--ca { grid-area: bc; }
+
+  .dc__short {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .dc__short--ca {
+    background: var(--accent-weak);
+  }
+
+  .dc__short strong {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .dc__who {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-2);
+  }
+
+  .dc__body {
+    padding: 12px 2px 0;
+    font-size: 0.9375rem;
+  }
+
+  .dc__body p {
+    margin: 0;
+  }
+
+  .dc__body p + p {
+    margin-top: 6px;
+  }
+
+  .dc__bl {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .dc__src {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+
+  @media (min-width: 600px) {
+    .dc__grid {
+      grid-template-areas:
+        'sd sc'
+        'bd bc';
+      column-gap: 12px;
+    }
+
+    .dc__bl {
+      display: none;
+    }
+
+    .dc__body {
+      padding: 12px 4px 0;
+    }
+  }
+
+  .dc__tip {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--accent-line);
+    font-size: 0.9375rem;
+  }
+
+  .dc__tipl {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  .dc__practice {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+
+  .dc__practice :global(.icon) {
+    transition: transform var(--t) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dc__practice:hover :global(.icon) {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dc__practice :global(.icon) {
+      transition: none;
+    }
+  }
+</style>

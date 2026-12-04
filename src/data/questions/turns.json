@@ -53,7 +53,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "Right Turn Against a Red Light"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "trn-03",
@@ -193,7 +196,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "Left Turn Against a Red Light"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "trn-08",
@@ -221,7 +227,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "U-TURN"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "trn-09",
@@ -249,7 +258,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "U-TURN"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "trn-10",
@@ -333,7 +345,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "How to Pass"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "trn-13",

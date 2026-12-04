@@ -41,6 +41,17 @@ older dated PDFs.
 | [Evaluation of the Class C Driver License Written Knowledge Tests, RSS-06-221](https://www.dmv.ca.gov/portal/file/evaluation-of-the-class-c-driver-license-written-knowledge-tests/) | December 2006 | Test length: 36 questions for applicants 18 and older (DL 5), 46 for applicants under 18 (DL 5T); passing standard then in force: at most 6 errors (DL 5) and 8 errors (DL 5T). |
 | [Evaluation of the Class C Driver License Written Knowledge Tests (Masten)](https://www.dmv.ca.gov/portal/file/evaluation-of-the-class-c-driver-license-written-knowledge-tests-2/) | March 1999 | Confirms the 36 / 46 question format. |
 
+## German law (Deutschland vs. Kalifornien page only)
+
+| Source | Retrieved | Used for |
+|---|---|---|
+| [Straßenverkehrs-Ordnung (StVO)](https://www.gesetze-im-internet.de/stvo_2013/) | 2026-12-04 | German side of the comparison cards: §§ 3, 5, 7, 8, 9, 11, 12, 16, 17, 18, 20, 21, 23, 25, 26, 37, 38 and Anlage 2 (signs 206, 237, 245). |
+| [Straßenverkehrsgesetz (StVG)](https://www.gesetze-im-internet.de/stvg/) | 2026-12-04 | § 24a (0.5 per mille) and § 24c (zero alcohol during probation and under 21). |
+
+Every statement on both sides of a card has a verbatim evidence quote (statute or handbook), checked mechanically.
+The cards paraphrase in German and link the paragraph or handbook section. Not used: the recommended speed of
+130 km/h on the Autobahn, because the ordinance could not be retrieved from gesetze-im-internet.de.
+
 ## Discrepancies and decisions
 
 - **Test length and cut.** Current dmv.ca.gov pages only state the 80 % passing score. The 36-question adult format

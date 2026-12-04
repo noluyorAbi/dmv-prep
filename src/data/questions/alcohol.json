@@ -53,7 +53,10 @@
     "ref": {
       "section": "Section 9: Alcohol and Drugs",
       "heading": "Blood Alcohol Concentration (BAC) Limits"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "alc-03",
@@ -81,7 +84,10 @@
     "ref": {
       "section": "Section 9: Alcohol and Drugs",
       "heading": "Blood Alcohol Concentration (BAC) Limits"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "alc-04",

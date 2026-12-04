@@ -25,7 +25,10 @@
     "ref": {
       "section": "Section 8: Safe Driving",
       "heading": "Cell Phones and Texting"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "dis-02",
@@ -81,7 +84,10 @@
     "ref": {
       "section": "Section 8: Safe Driving",
       "heading": "Cell Phones and Texting"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "dis-04",
@@ -109,7 +115,10 @@
     "ref": {
       "section": "Section 8: Safe Driving",
       "heading": "Minors And Cell Phones"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "dis-05",

@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { PRIMARY, PAGES, DATED, NOTES, RETRIEVED, type Source } from '../data/sources';
+import { PRIMARY, PAGES, DATED, GERMAN, NOTES, RETRIEVED, type Source } from '../data/sources';
 
-const groups: { title: string; items: Source[] }[] = [
+const groups: { title: string; items: Source[]; lang?: string }[] = [
   { title: 'Hauptquellen', items: PRIMARY },
   { title: 'Seiten auf dmv.ca.gov', items: PAGES },
   { title: 'Ältere DMV-Dokumente', items: DATED },
+  { title: 'Deutsches Recht (nur für den Vergleich Deutschland und Kalifornien)', items: GERMAN, lang: 'de' },
 ];
 ---
 <Base
@@ -27,7 +28,7 @@ const groups: { title: string; items: Source[] }[] = [
         <ul class="sources">
           {g.items.map((s) => (
             <li class="source">
-              <a href={s.url} rel="noopener" lang="en">{s.title}</a>
+              <a href={s.url} rel="noopener" lang={g.lang ?? 'en'}>{s.title}</a>
               {s.edition && <span class="chip">{s.edition}</span>}
               <p class="source__use">{s.use}</p>
             </li>

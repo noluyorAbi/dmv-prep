@@ -13,6 +13,8 @@ export const ROUTES = [
   '/wiederholen/',
   '/karteikarten/',
   '/fortschritt/',
+  '/deutschland-kalifornien/',
+  '/lernen/deutschland-kalifornien/',
   '/fahrpruefung/',
   '/real-id/',
   '/termin/',

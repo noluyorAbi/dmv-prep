@@ -109,7 +109,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "Double Solid White Lines"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "mrk-05",
@@ -249,7 +252,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "Carpool/High-Occupancy Vehicle (HOV) Lanes"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "mrk-10",
@@ -334,6 +340,9 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "Bicycle Lanes"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   }
 ]

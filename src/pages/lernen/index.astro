@@ -6,6 +6,7 @@ import { TOPICS } from '../../data/topics';
 import { BANK, countsByTopic } from '../../data/bank';
 
 const counts = countsByTopic();
+const deCa = BANK.filter((q) => q.tags?.includes('de-vs-ca')).length;
 const ids = Object.fromEntries(TOPICS.map((t) => [t.id, BANK.filter((q) => q.topic === t.id).map((q) => q.id)]));
 ---
 <Base
@@ -26,6 +27,10 @@ const ids = Object.fromEntries(TOPICS.map((t) => [t.id, BANK.filter((q) => q.top
     <a class="card quick__item" href="/wiederholen/">
       <span class="quick__icon quick__icon--bad"><Icon name="repeat" /></span>
       <span><span class="quick__title">Fehler wiederholen</span><span class="quick__text" data-due-text>Deine falsch beantworteten Fragen</span></span>
+    </a>
+    <a class="card quick__item" href="/lernen/deutschland-kalifornien/">
+      <span class="quick__icon"><Icon name="flag" /></span>
+      <span><span class="quick__title">Deutschland vs. Kalifornien</span><span class="quick__text">{deCa} Fragen, bei denen deutsche Regeln in die Irre führen</span></span>
     </a>
   </div>
 

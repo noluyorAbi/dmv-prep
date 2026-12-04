@@ -137,7 +137,10 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Around Children"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "sch-06",
@@ -165,7 +168,10 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Around Children"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "sch-07",
@@ -193,6 +199,9 @@
     "ref": {
       "section": "Section 7: Laws and Rules of the Road",
       "heading": "Around Children"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   }
 ]

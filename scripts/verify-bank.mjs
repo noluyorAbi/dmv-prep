@@ -58,6 +58,9 @@ function walkStrings(value, fn, path = '') {
 
 const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
 const seen = new Map();
+// Known question tags (see QuestionTag in src/lib/types.ts).
+const TAGS = new Set(['de-vs-ca']);
+const perTag = new Map();
 const seenText = new Map();
 const perTopic = new Map([...topics.keys()].map((t) => [t, 0]));
 const answerSpread = [0, 0, 0];
@@ -77,7 +80,7 @@ for (const file of files) {
   data.forEach((q, i) => {
     const where = `${file}#${i} ${q?.id ?? '(no id)'}`;
     if (!q || typeof q !== 'object') return err(where, 'not an object');
-    const allowed = new Set(['id', 'topic', 'q', 'options', 'answer', 'explain', 'ref', 'sign']);
+    const allowed = new Set(['id', 'topic', 'q', 'options', 'answer', 'explain', 'ref', 'sign', 'tags']);
     for (const k of Object.keys(q)) if (!allowed.has(k)) err(where, `unknown field "${k}"`);
 
     if (!nonEmpty(q.id) || !/^[a-z]+-\d{2,3}$/.test(q.id)) err(where, 'id must look like "abc-01"');
@@ -123,6 +126,15 @@ for (const file of files) {
 
     if (q.sign !== undefined && !signIds.has(q.sign)) err(where, `unknown sign "${q.sign}"`);
 
+    if (q.tags !== undefined) {
+      if (!Array.isArray(q.tags) || q.tags.length === 0) err(where, 'tags must be a non-empty array');
+      else {
+        for (const t of q.tags) if (!TAGS.has(t)) err(where, `unknown tag "${t}"`);
+        if (new Set(q.tags).size !== q.tags.length) err(where, 'duplicate tag');
+        for (const t of q.tags) perTag.set(t, (perTag.get(t) ?? 0) + 1);
+      }
+    }
+
     walkStrings(q, (s, path) => {
       if (FORBIDDEN.test(s)) err(where, `forbidden dash character in ${path}`);
       if (/\s{2,}/.test(s.trim())) warn.push(`${where}: double space in ${path}`);
@@ -139,6 +151,7 @@ if (total < MIN_TOTAL) err('bank', `only ${total} questions (minimum ${MIN_TOTAL
 const summary = [...perTopic].map(([t, n]) => `${t}=${n}`).join(' ');
 console.log(`question bank: ${total} questions in ${files.length} files`);
 console.log(`per topic: ${summary}`);
+console.log(`tags: ${[...perTag].map(([t, n]) => `${t}=${n}`).join(' ') || 'none'}`);
 console.log(`answer index spread: A=${answerSpread[0]} B=${answerSpread[1]} C=${answerSpread[2]}`);
 for (const w of warn.slice(0, 20)) console.warn(`warn ${w}`);
 if (errors.length) {

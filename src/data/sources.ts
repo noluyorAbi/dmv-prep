@@ -117,6 +117,22 @@ export const DATED: Source[] = [
   },
 ];
 
+/** German law, used only on the Deutschland vs. Kalifornien page. */
+export const GERMAN: Source[] = [
+  {
+    title: 'Straßenverkehrs-Ordnung (StVO)',
+    url: 'https://www.gesetze-im-internet.de/stvo_2013/',
+    edition: 'abgerufen 4.12.2026',
+    use: 'Deutsche Seite der Vergleichskarten: §§ 3, 5, 7, 8, 9, 11, 12, 16, 17, 18, 20, 21, 23, 25, 26, 37, 38 und Anlage 2 (Zeichen 206, 237, 245).',
+  },
+  {
+    title: 'Straßenverkehrsgesetz (StVG), §§ 24a und 24c',
+    url: 'https://www.gesetze-im-internet.de/stvg/',
+    edition: 'abgerufen 4.12.2026',
+    use: '0,5-Promille-Grenze und Alkoholverbot in der Probezeit und unter 21 Jahren.',
+  },
+];
+
 export const NOTES: string[] = [
   'Rangfolge bei Widersprüchen: Handbuch (6/2025) vor aktuellen dmv.ca.gov-Seiten vor älteren PDFs.',
   'Testlänge und Grenze: Auf den aktuellen DMV-Seiten steht nur die Bestehensgrenze von 80 %. 36 Fragen für Erwachsene (unter 18: 46) und höchstens 6 Fehler (unter 18: 8) stammen aus dem DMV-Bericht RSS-06-221 von 2006. Die Simulation verlangt deshalb 30 von 36, die Langform 38 von 46.',

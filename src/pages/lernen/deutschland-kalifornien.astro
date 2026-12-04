@@ -1,0 +1,234 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import StudyItem from '../../components/StudyItem.astro';
+import { BANK } from '../../data/bank';
+import { CARDS, DE_CA_TAG } from '../../data/de-ca';
+import '../../styles/quiz.css';
+
+const questions = BANK.filter((q) => q.tags?.includes(DE_CA_TAG));
+const ids = new Set(questions.map((q) => q.id));
+// every card must point at tagged questions, and every tagged question must belong to a card
+for (const c of CARDS) {
+  for (const id of c.questions) if (!ids.has(id)) throw new Error(`de-ca card "${c.id}" lists ${id}, which is not tagged ${DE_CA_TAG}`);
+}
+const covered = new Set(CARDS.flatMap((c) => c.questions));
+for (const q of questions) if (!covered.has(q.id)) throw new Error(`${q.id} is tagged ${DE_CA_TAG} but no card lists it`);
+
+const cards = Object.fromEntries(CARDS.map((c) => [c.id, { title: c.title, ids: c.questions }]));
+---
+<Base
+  narrow
+  title="Deutschland vs. Kalifornien üben"
+  description={`${questions.length} Fragen zu den Verkehrsregeln, die in Kalifornien anders sind als in Deutschland: Vorfahrt, Rot rechts abbiegen, Schulbus, Tempo, Alkohol.`}
+>
+  <nav class="crumbs small" aria-label="Brotkrumen">
+    <a href="/lernen/">Lernen</a><span aria-hidden="true">/</span><span aria-current="page">Deutschland vs. Kalifornien</span>
+  </nav>
+
+  <header class="th">
+    <p class="eyebrow">Fragen mit Tag „DE vs. CA“</p>
+    <h1>Deutschland vs. Kalifornien</h1>
+    <p class="lead">
+      Nur die Fragen, bei denen deutsche Gewohnheiten zur falschen Antwort führen. Die Regeln dazu stehen nebeneinander unter <a href="/deutschland-kalifornien/">Deutschland vs. Kalifornien</a>.
+    </p>
+  </header>
+
+  <div class="practice" data-practice data-cards={JSON.stringify(cards)}>
+    <p class="filter callout small" data-filter hidden>
+      <span data-filter-text></span>
+      <a href="/lernen/deutschland-kalifornien/" data-filter-reset>Alle {questions.length} Fragen</a>
+    </p>
+    <div class="start card card--pad-lg">
+      <div class="start__info">
+        <p class="start__count num"><strong data-count>{questions.length}</strong> Fragen</p>
+        <p class="muted small" data-start-stat>Sofort-Feedback nach jeder Antwort, Fehler landen automatisch im Fehlertraining.</p>
+      </div>
+      <div class="start__actions">
+        <button type="button" class="btn btn--primary" data-start="all">
+          Übung starten <Icon name="right" />
+        </button>
+        <button type="button" class="btn" data-start="weak" hidden>Nur unsichere Fragen</button>
+      </div>
+      <noscript><p class="small">Für die Übung wird JavaScript benötigt. Unten findest du alle Fragen mit Lösungen.</p></noscript>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" id="tag-questions" set:html={JSON.stringify(questions).replace(/</g, '\\u003c')} />
+
+  <section class="section" aria-labelledby="all-title">
+    <details class="disclosure study">
+      <summary><h2 class="study__title" id="all-title">Alle {questions.length} Fragen mit Lösungen ansehen</h2></summary>
+      <div class="disclosure__body">
+        <p class="small muted">Zum Nachlesen. Zum Lernen besser erst selbst antworten, dann hier vergleichen.</p>
+        <div class="stack" style="--gap: 8px">
+          {questions.map((q) => <StudyItem q={q} />)}
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <a class="card back" href="/deutschland-kalifornien/">
+    <Icon name="left" />
+    <span><span class="small muted">Zurück zum Vergleich</span><span class="back__name">Was in Kalifornien anders ist</span></span>
+  </a>
+</Base>
+
+<script>
+  import { load } from '../../lib/storage';
+  import { runSession } from '../../lib/session';
+  import { shuffle } from '../../lib/util';
+  import type { Question } from '../../lib/types';
+
+  const root = document.querySelector<HTMLElement>('[data-practice]');
+  const data = document.getElementById('tag-questions');
+  if (root && data) {
+    const every = JSON.parse(data.textContent || '[]') as Question[];
+    const cards = JSON.parse(root.dataset.cards || '{}') as Record<string, { title: string; ids: string[] }>;
+
+    // ?karte=<card id> narrows the set to the questions of one card
+    const key = new URLSearchParams(location.search).get('karte') ?? '';
+    const card = Object.hasOwn(cards, key) ? cards[key] : undefined;
+    const all = card ? every.filter((q) => card.ids.includes(q.id)) : every;
+    if (card && all.length) {
+      const box = root.querySelector<HTMLElement>('[data-filter]');
+      const label = root.querySelector<HTMLElement>('[data-filter-text]');
+      const count = root.querySelector<HTMLElement>('[data-count]');
+      if (box && label) {
+        label.textContent = `Gefiltert: ${card.title}.`;
+        box.hidden = false;
+      }
+      if (count) count.textContent = String(all.length);
+    }
+
+    const s = load();
+    const weak = () => all.filter((q) => s.q[q.id]?.last !== 1);
+    const seen = all.filter((q) => s.q[q.id]).length;
+    const sure = all.filter((q) => s.q[q.id]?.last === 1).length;
+    const stat = root.querySelector<HTMLElement>('[data-start-stat]');
+    if (stat && seen > 0) stat.textContent = `${sure} von ${all.length} sicher, ${seen} schon gesehen.`;
+    const weakBtn = root.querySelector<HTMLButtonElement>('[data-start="weak"]');
+    if (weakBtn && seen > 0 && weak().length > 0 && weak().length < all.length) {
+      weakBtn.hidden = false;
+      weakBtn.textContent = `Nur unsichere (${weak().length})`;
+    }
+
+    // unseen and wrong first, then the rest
+    const ordered = () => {
+      const cur = load();
+      const rank = (id: string) => (cur.q[id] ? (cur.q[id]!.last === 1 ? 2 : 0) : 1);
+      return shuffle(all).sort((a, b) => rank(a.id) - rank(b.id));
+    };
+
+    const start = (list: () => Question[]) => {
+      runSession({
+        root,
+        questions: list(),
+        mode: 'practice',
+        actions: (log) => {
+          const wrongIds = new Set(log.filter((l) => !l.correct).map((l) => l.id));
+          return [
+            ...(wrongIds.size
+              ? [{ label: `Fehler nochmal (${wrongIds.size})`, primary: true, run: () => shuffle(all.filter((q) => wrongIds.has(q.id))) }]
+              : []),
+            { label: card ? 'Diese Fragen nochmal' : 'Alle nochmal', primary: !wrongIds.size, run: ordered },
+            { label: 'Zum Vergleich DE und CA', href: card ? `/deutschland-kalifornien/#${key}` : '/deutschland-kalifornien/' },
+          ];
+        },
+      });
+    };
+
+    root.querySelector('[data-start="all"]')?.addEventListener('click', () => start(ordered));
+    weakBtn?.addEventListener('click', () => start(() => shuffle(weak())));
+  }
+</script>
+
+<style>
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--text-3);
+    margin-bottom: 12px;
+  }
+
+  .crumbs a {
+    color: var(--text-2);
+  }
+
+  .th {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .th .eyebrow {
+    color: var(--accent);
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: center;
+    margin: 0 0 12px;
+  }
+
+  .start {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .start {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .start__count {
+    font-size: 1.25rem;
+  }
+
+  .start__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 639px) {
+    .start__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+
+  .study__title {
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  .back {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    margin-top: 40px;
+  }
+
+  .back > span {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .back__name {
+    font-weight: 700;
+  }
+
+  .back :global(.icon) {
+    flex: none;
+    color: var(--text-3);
+  }
+</style>

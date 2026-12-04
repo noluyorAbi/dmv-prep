@@ -25,7 +25,10 @@
     "ref": {
       "section": "Section 6: Navigating the Roads",
       "heading": "Merging"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "fwy-02",
@@ -53,7 +56,10 @@
     "ref": {
       "section": "Section 8: Safe Driving",
       "heading": "Know What is At Your Side"
-    }
+    },
+    "tags": [
+      "de-vs-ca"
+    ]
   },
   {
     "id": "fwy-03",
