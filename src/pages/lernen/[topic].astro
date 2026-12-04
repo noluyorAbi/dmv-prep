@@ -53,6 +53,8 @@ const questions = questionsFor(topic.id);
     </div>
   </div>
 
+  <script is:inline type="application/json" id="topic-questions" set:html={JSON.stringify(questions).replace(/</g, '\\u003c')} />
+
   <section class="section" aria-labelledby="all-title">
     <details class="disclosure study">
       <summary><span id="all-title">Alle {questions.length} Fragen mit Lösungen ansehen</span></summary>
@@ -78,16 +80,15 @@ const questions = questionsFor(topic.id);
 </Base>
 
 <script>
-  import { questionsFor } from '../../data/bank';
   import { load } from '../../lib/storage';
   import { runSession } from '../../lib/session';
   import { shuffle } from '../../lib/util';
-  import type { TopicId } from '../../data/topics';
+  import type { Question } from '../../lib/types';
 
   const root = document.querySelector<HTMLElement>('[data-practice]');
-  if (root) {
-    const topic = root.dataset.topic as TopicId;
-    const all = questionsFor(topic);
+  const data = document.getElementById('topic-questions');
+  if (root && data) {
+    const all = JSON.parse(data.textContent || '[]') as Question[];
     const s = load();
     const weak = () => all.filter((q) => s.q[q.id]?.last !== 1);
     const seen = all.filter((q) => s.q[q.id]).length;

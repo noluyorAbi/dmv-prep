@@ -1,7 +1,6 @@
 // Practice and review sessions: run a quiz, then show a summary with next steps.
 
 import type { Question } from './types';
-import { BY_ID } from '../data/bank';
 import { Quiz, reviewItemHtml, type AnswerLog } from './quiz';
 import { load, type Mode } from './storage';
 import { esc, countUp, formatDuration, prefersReducedMotion } from './util';
@@ -59,6 +58,7 @@ function renderSummary(opts: SessionOptions, log: AnswerLog[], ms: number): void
   const right = log.filter((l) => l.correct).length;
   const wrong = log.filter((l) => !l.correct);
   const showDe = load().settings.de;
+  const byId = new Map(opts.questions.map((q) => [q.id, q]));
   const actions = opts.actions?.(log) ?? [];
   const title = (opts.doneTitle ?? defaultTitle)(right, total);
 
@@ -83,7 +83,7 @@ function renderSummary(opts: SessionOptions, log: AnswerLog[], ms: number): void
       wrong.length
         ? `<section class="section" aria-labelledby="wrong-title"><h2 id="wrong-title">Deine Fehler (${wrong.length})</h2><div class="stack" style="--gap:8px">${wrong
             .map((l) => {
-              const q = BY_ID.get(l.id);
+              const q = byId.get(l.id);
               return q ? reviewItemHtml(q, l.chosen, showDe) : '';
             })
             .join('')}</div></section>`
