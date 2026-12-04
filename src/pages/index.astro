@@ -162,6 +162,14 @@ const total = BANK.length;
   import { countUp } from '../lib/util';
 
   const root = document.querySelector<HTMLElement>('[data-status]');
+  // server-rendered empty states, restored when progress is reset elsewhere
+  const text = (sel: string) => document.querySelector<HTMLElement>(sel)?.textContent ?? '';
+  const empty = {
+    hint: text('[data-ready-hint]'),
+    cta: text('[data-cta-label]'),
+    last: text('[data-last-exam]'),
+    lastHint: text('[data-last-exam-hint]'),
+  };
   const render = (first: boolean) => {
     if (!root) return;
     const s = load();
@@ -175,11 +183,14 @@ const total = BANK.length;
     if (first) countUp(readyEl, ready);
     else readyEl.textContent = String(ready);
     root.querySelector<HTMLElement>('[data-ready-bar]')!.style.setProperty('--p', String(ready / 100));
+    const label = document.querySelector<HTMLElement>('[data-cta-label]');
     if (answered > 0) {
       root.querySelector<HTMLElement>('[data-ready-hint]')!.textContent =
         `${sure} von ${total} Fragen zuletzt richtig beantwortet.`;
-      const label = document.querySelector<HTMLElement>('[data-cta-label]');
       if (label) label.textContent = 'Weiterlernen';
+    } else {
+      root.querySelector<HTMLElement>('[data-ready-hint]')!.textContent = empty.hint;
+      if (label) label.textContent = empty.cta;
     }
 
     const due = dueIds(s).length;
@@ -190,12 +201,17 @@ const total = BANK.length;
     root.querySelector<HTMLElement>('[data-streak-unit]')!.textContent = st === 1 ? 'Tag' : 'Tage';
 
     const last = s.exams[s.exams.length - 1];
+    const lastEl = root.querySelector<HTMLElement>('[data-last-exam]')!;
+    const lastHint = root.querySelector<HTMLElement>('[data-last-exam-hint]')!;
     if (last) {
       const passed = last.correct >= last.need;
-      const lastEl = root.querySelector<HTMLElement>('[data-last-exam]')!;
       lastEl.textContent = `${last.correct}/${last.n}`;
       lastEl.classList.remove('stat__value--empty');
-      root.querySelector<HTMLElement>('[data-last-exam-hint]')!.textContent = passed ? 'Bestanden' : 'Nicht bestanden';
+      lastHint.textContent = passed ? 'Bestanden' : 'Nicht bestanden';
+    } else {
+      lastEl.textContent = empty.last;
+      lastEl.classList.add('stat__value--empty');
+      lastHint.textContent = empty.lastHint;
     }
   };
   render(true);

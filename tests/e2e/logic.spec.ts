@@ -340,3 +340,18 @@ test('the nav badge does not change during a simulation, only after it', async (
     await expect(badge).toBeHidden();
   }
 });
+
+test('the home page returns to its empty state when progress is reset in another tab', async ({ page, context }) => {
+  await page.goto('/lernen/signs/');
+  await page.getByRole('button', { name: /Übung starten/ }).click();
+  await page.locator('.qcard .opt').first().click();
+  await page.goto('/');
+  await expect(page.locator('[data-cta-label]')).toHaveText('Weiterlernen');
+  const other = await context.newPage();
+  await other.goto('/fortschritt/');
+  other.on('dialog', (d) => d.accept());
+  await other.evaluate(() => localStorage.removeItem('dmv-prep:v1'));
+  await other.close();
+  await expect(page.locator('[data-cta-label]')).toHaveText('Jetzt lernen');
+  await expect(page.locator('[data-ready-hint]')).toContainText('Noch keine Fragen beantwortet');
+});

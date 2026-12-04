@@ -111,7 +111,7 @@ const questionIds = JSON.stringify(BANK.map((q) => q.id));
 
     <main id="main" class:list={['page', { 'page--narrow': narrow }]}>
       <div class="callout callout--warn storage-note" role="status" data-storage-note hidden>
-        <p><strong>Dein Fortschritt wird nicht gespeichert.</strong> Website-Daten sind in diesem Browser blockiert oder der Speicher ist voll. Was du übst, gilt nur, bis du die Seite verlässt.</p>
+        <p><strong>Dein Fortschritt wird nicht gespeichert.</strong><span class="storage-note__more"> Website-Daten sind in diesem Browser blockiert oder der Speicher ist voll. Was du übst, gilt nur, bis du die Seite verlässt.</span></p>
         <button class="icon-btn storage-note__close" type="button" aria-label="Hinweis schließen" data-storage-note-close>
           <Icon name="x" />
         </button>
@@ -747,6 +747,13 @@ const questionIds = JSON.stringify(BANK.map((q) => q.id));
     position: sticky;
     top: calc(var(--header-h) + 8px);
     z-index: 5;
+    align-items: center;
+    padding-block: 0;
+  }
+
+  /* pinned: one line only, the full explanation stays in the unpinned note on the next page */
+  .storage-note--sticky .storage-note__more {
+    display: none;
   }
 
   .storage-note {
