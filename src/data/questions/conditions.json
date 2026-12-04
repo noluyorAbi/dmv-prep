@@ -199,25 +199,25 @@
     "id": "cnd-08",
     "topic": "conditions",
     "q": {
-      "en": "At night, the headlights of an oncoming vehicle are too bright. What should you do?",
-      "de": "Nachts blenden dich die Scheinwerfer eines entgegenkommenden Fahrzeugs. Was tust du?"
+      "en": "You drive out of a brightly lit parking garage onto a dark street at night. What should you do?",
+      "de": "Du fährst nachts aus einem hell beleuchteten Parkhaus auf eine dunkle Straße. Was solltest du tun?"
     },
     "options": [
       {
-        "en": "Look directly at the headlights to judge how close the vehicle is",
-        "de": "Direkt in die Scheinwerfer schauen, um die Entfernung einzuschätzen"
+        "en": "Drive slowly until your eyes adjust to the darkness",
+        "de": "Langsam fahren, bis sich deine Augen an die Dunkelheit gewöhnt haben"
       },
       {
-        "en": "Look toward the right edge of your lane",
-        "de": "Zum rechten Rand deiner Fahrspur schauen"
+        "en": "Turn on your high beams in every situation until you reach the freeway",
+        "de": "Bis zum Freeway in jeder Situation das Fernlicht einschalten"
       },
       {
-        "en": "Keep your high beams on so the other driver dims theirs",
-        "de": "Dein Fernlicht anlassen, damit der andere Fahrer abblendet"
+        "en": "Drive at the normal speed limit because your headlights are on",
+        "de": "Mit der normalen Höchstgeschwindigkeit fahren, weil dein Licht an ist"
       }
     ],
-    "answer": 1,
-    "explain": "Schau nicht direkt in die Scheinwerfer, sondern zum rechten Rand deiner Spur (right edge of your lane), und behalte das andere Fahrzeug aus dem Augenwinkel im Blick. Mit deinem Fernlicht zu reagieren macht es für euch beide nur schwerer zu sehen. Kommst du aus einer hell beleuchteten Umgebung, fahre langsam, bis sich deine Augen an die Dunkelheit gewöhnt haben.",
+    "answer": 0,
+    "explain": "Wenn du einen hell beleuchteten Ort verlässt, fährst du langsam, bis sich deine Augen an die Dunkelheit gewöhnt haben (until your eyes adjust to the darkness). Fernlicht ist nur auf offenen, dunklen Straßen sinnvoll und muss bei Gegenverkehr abgeblendet werden.",
     "ref": {
       "section": "Section 8: Safe Driving",
       "heading": "Darkness"

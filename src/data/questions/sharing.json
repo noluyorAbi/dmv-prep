@@ -7,13 +7,25 @@
       "de": "Du fährst hinter einem großen Lkw und kannst seine Seitenspiegel nicht sehen. Was bedeutet das?"
     },
     "options": [
-      { "en": "The truck driver cannot see you", "de": "Der Lkw-Fahrer kann dich nicht sehen" },
-      { "en": "You are in the safest spot behind the truck", "de": "Du bist an der sichersten Stelle hinter dem Lkw" },
-      { "en": "The truck driver can see you in the large side mirrors", "de": "Der Lkw-Fahrer sieht dich in seinen großen Seitenspiegeln" }
+      {
+        "en": "The truck driver cannot see you",
+        "de": "Der Lkw-Fahrer kann dich nicht sehen"
+      },
+      {
+        "en": "You are in the safest spot behind the truck",
+        "de": "Du bist an der sichersten Stelle hinter dem Lkw"
+      },
+      {
+        "en": "The truck driver can see you in the large side mirrors",
+        "de": "Der Lkw-Fahrer sieht dich in seinen großen Seitenspiegeln"
+      }
     ],
     "answer": 0,
     "explain": "Lkw haben große tote Winkel (No Zones), in denen dein Auto für den Fahrer verschwindet. Faustregel: Siehst du die Seitenspiegel des Lkw nicht, sieht der Fahrer dich auch nicht. Fahr deshalb nicht zu dicht auf und bleib nicht länger als nötig neben einem Lkw.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Blind Spots (the No Zone)" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Blind Spots (the No Zone)"
+    }
   },
   {
     "id": "shr-02",
@@ -23,13 +35,25 @@
       "de": "Wie unterscheidet sich bei 55 mph der Anhalteweg eines großen Lkw von dem eines Pkw?"
     },
     "options": [
-      { "en": "It is about the same, around 300 feet", "de": "Er ist etwa gleich, rund 300 Fuß" },
-      { "en": "A car can stop within 300 feet, a truck can need up to 400 feet", "de": "Ein Pkw hält innerhalb von 300 Fuß, ein Lkw braucht bis zu 400 Fuß" },
-      { "en": "The truck stops sooner because its brakes are stronger", "de": "Der Lkw hält früher, weil seine Bremsen stärker sind" }
+      {
+        "en": "It is about the same, around 300 feet",
+        "de": "Er ist etwa gleich, rund 300 Fuß"
+      },
+      {
+        "en": "A car can stop within 300 feet, a truck can need up to 400 feet",
+        "de": "Ein Pkw hält innerhalb von 300 Fuß, ein Lkw braucht bis zu 400 Fuß"
+      },
+      {
+        "en": "The truck stops sooner because its brakes are stronger",
+        "de": "Der Lkw hält früher, weil seine Bremsen stärker sind"
+      }
     ],
     "answer": 1,
     "explain": "Beim Anhalteweg (stopping distance) gilt bei 55 mph (ca. 89 km/h): Ein durchschnittlicher Pkw steht nach 300 Fuß (ca. 90 m), ein großes Fahrzeug braucht bis zu 400 Fuß (ca. 120 m). Je schwerer und schneller das Fahrzeug, desto länger der Weg, ein beladener Lkw braucht also mehr als ein leerer. Bremse deshalb nie plötzlich, nachdem du vor einen Lkw gewechselt bist.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Braking" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Braking"
+    }
   },
   {
     "id": "shr-03",
@@ -39,13 +63,25 @@
       "de": "Der große Lkw vor dir blinkt rechts, zieht aber zuerst nach links. Was passiert hier am wahrscheinlichsten?"
     },
     "options": [
-      { "en": "The driver changed plans and is turning left", "de": "Der Fahrer hat es sich anders überlegt und biegt links ab" },
-      { "en": "The driver is moving over so you can pass on the right", "de": "Der Fahrer macht Platz, damit du rechts überholen kannst" },
-      { "en": "The truck is swinging wide to make a right turn", "de": "Der Lkw holt weit aus, um rechts abzubiegen" }
+      {
+        "en": "The driver changed plans and is turning left",
+        "de": "Der Fahrer hat es sich anders überlegt und biegt links ab"
+      },
+      {
+        "en": "The driver is moving over so you can pass on the right",
+        "de": "Der Fahrer macht Platz, damit du rechts überholen kannst"
+      },
+      {
+        "en": "The truck is swinging wide to make a right turn",
+        "de": "Der Lkw holt weit aus, um rechts abzubiegen"
+      }
     ],
     "answer": 2,
     "explain": "Bei langen Fahrzeugen nehmen die Hinterräder einen kürzeren Weg als die Vorderräder, deshalb müssen Lkw zum Abbiegen oft weit ausholen (swing wide). Achte vor dem Überholen auf den Blinker (turn signals): Ein Lkw, der nach links zieht, kann gerade rechts abbiegen. Einen Lkw überholst du ohnehin immer links, nie rechts.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Turning" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Turning"
+    }
   },
   {
     "id": "shr-04",
@@ -55,13 +91,25 @@
       "de": "Du willst auf einem Highway mit mehreren Spuren in deine Richtung einen großen Lkw überholen. Wie gehst du vor?"
     },
     "options": [
-      { "en": "Pass on the left side, then move ahead of the truck", "de": "Links überholen und dann vor den Lkw fahren" },
-      { "en": "Pass on the right side, where the truck driver can see you best", "de": "Rechts überholen, weil der Lkw-Fahrer dich dort am besten sieht" },
-      { "en": "Stay next to the truck for a while so the driver knows you are there", "de": "Eine Weile neben dem Lkw bleiben, damit der Fahrer dich bemerkt" }
+      {
+        "en": "Pass on the left side, then move ahead of the truck",
+        "de": "Links überholen und dann vor den Lkw fahren"
+      },
+      {
+        "en": "Pass on the right side, where the truck driver can see you best",
+        "de": "Rechts überholen, weil der Lkw-Fahrer dich dort am besten sieht"
+      },
+      {
+        "en": "Stay next to the truck for a while so the driver knows you are there",
+        "de": "Eine Weile neben dem Lkw bleiben, damit der Fahrer dich bemerkt"
+      }
     ],
     "answer": 0,
     "explain": "Große Fahrzeuge überholst du immer links (pass on the left) und fährst danach vor sie, statt länger als nötig neben ihnen zu bleiben. Wechsle nicht direkt vor einen Lkw, um eine Ausfahrt zu erreichen, und bremse vor ihm nicht plötzlich. Auf geteilten Highways mit vier oder mehr Spuren pro Richtung dürfen Lkw die zwei rechten Spuren benutzen.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Maneuvering" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Maneuvering"
+    }
   },
   {
     "id": "shr-05",
@@ -71,13 +119,25 @@
       "de": "Ein Trolley (Straßenbahn) hält an einer Sicherheitszone (safety zone), die mit erhöhten Knöpfen auf der Fahrbahn markiert ist. Wie darfst du vorbeifahren?"
     },
     "options": [
-      { "en": "Through the safety zone at 10 mph or less, if no one is waiting there", "de": "Durch die Sicherheitszone mit höchstens 10 mph, wenn dort niemand wartet" },
-      { "en": "At no more than 10 mph, without driving through the safety zone", "de": "Mit höchstens 10 mph, ohne durch die Sicherheitszone zu fahren" },
-      { "en": "At normal speed, as long as you stay out of the safety zone", "de": "Mit normaler Geschwindigkeit, solange du nicht durch die Sicherheitszone fährst" }
+      {
+        "en": "Through the safety zone at 10 mph or less, if no one is waiting there",
+        "de": "Durch die Sicherheitszone mit höchstens 10 mph, wenn dort niemand wartet"
+      },
+      {
+        "en": "At no more than 10 mph, without driving through the safety zone",
+        "de": "Mit höchstens 10 mph, ohne durch die Sicherheitszone zu fahren"
+      },
+      {
+        "en": "At normal speed, as long as you stay out of the safety zone",
+        "de": "Mit normaler Geschwindigkeit, solange du nicht durch die Sicherheitszone fährst"
+      }
     ],
     "answer": 1,
     "explain": "Sicherheitszonen (safety zones) sind für Fahrgäste von Bussen, Straßenbahnen und Trolleys reserviert und mit erhöhten Knöpfen oder Markierungen gekennzeichnet: Durch sie fährst du unter keinen Umständen. Hält ein Bus, eine Straßenbahn oder ein Trolley an einer Sicherheitszone oder Ampel, darfst du mit höchstens 10 mph (ca. 16 km/h) vorbeifahren.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Buses, Streetcars, Trolleys" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Buses, Streetcars, Trolleys"
+    }
   },
   {
     "id": "shr-06",
@@ -87,13 +147,25 @@
       "de": "Du willst an einer Ampel links über Stadtbahngleise abbiegen, während sich eine Stadtbahn (light rail vehicle) nähert. Was tust du?"
     },
     "options": [
-      { "en": "Speed up and finish your turn before it reaches you", "de": "Beschleunigen und abbiegen, bevor sie dich erreicht" },
-      { "en": "Turn in front of it, because light rail vehicles must yield to cars", "de": "Vor ihr abbiegen, weil Stadtbahnen Autos Vorrang lassen müssen" },
-      { "en": "Wait until it has passed and turn only when the traffic light allows it", "de": "Warten, bis sie vorbei ist, und erst abbiegen, wenn die Ampel es erlaubt" }
+      {
+        "en": "Speed up and finish your turn before it reaches you",
+        "de": "Beschleunigen und abbiegen, bevor sie dich erreicht"
+      },
+      {
+        "en": "Turn in front of it, because light rail vehicles must yield to cars",
+        "de": "Vor ihr abbiegen, weil Stadtbahnen Autos Vorrang lassen müssen"
+      },
+      {
+        "en": "Wait until it has passed and turn only when the traffic light allows it",
+        "de": "Warten, bis sie vorbei ist, und erst abbiegen, wenn die Ampel es erlaubt"
+      }
     ],
     "answer": 2,
     "explain": "Biege nie vor einer herannahenden Stadtbahn (light rail vehicle) ab; sie hat auf öffentlichen Straßen dieselben Rechte und Pflichten wie andere Fahrzeuge, und du biegst erst ab, wenn die Ampel es erlaubt. Links überholen darfst du eine Stadtbahn oder Straßenbahn nur, wenn die Gleise so nah am rechten Rand liegen, dass du rechts nicht vorbeikommst, auf einer Einbahnstraße oder wenn ein Verkehrspolizist es anordnet.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Light Rail Vehicles" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Light Rail Vehicles"
+    }
   },
   {
     "id": "shr-07",
@@ -103,13 +175,25 @@
       "de": "Wie viel Abstand solltest du halten, wenn du hinter einem Motorrad fährst?"
     },
     "options": [
-      { "en": "A three-second following distance", "de": "Einen Abstand von drei Sekunden" },
-      { "en": "Less than behind a car, because a motorcycle is smaller", "de": "Weniger als hinter einem Auto, weil ein Motorrad kleiner ist" },
-      { "en": "One car length", "de": "Eine Wagenlänge" }
+      {
+        "en": "A three-second following distance",
+        "de": "Einen Abstand von drei Sekunden"
+      },
+      {
+        "en": "Less than behind a car, because a motorcycle is smaller",
+        "de": "Weniger als hinter einem Auto, weil ein Motorrad kleiner ist"
+      },
+      {
+        "en": "One car length",
+        "de": "Eine Wagenlänge"
+      }
     ],
     "answer": 0,
     "explain": "Hinter Motorrädern hältst du einen sicheren Abstand von drei Sekunden (three-second following distance), damit du nicht auffährst, wenn der Fahrer plötzlich bremst oder stürzt. Auf Metallflächen wie Brückengittern oder Schienen und auf Schotter lässt du noch mehr Platz. Prüfe außerdem vor dem Öffnen deiner Tür zur Fahrbahn, ob ein Motorrad kommt.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Motorcycles" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Motorcycles"
+    }
   },
   {
     "id": "shr-08",
@@ -119,13 +203,25 @@
       "de": "Welche Aussage über das Teilen der Straße mit Motorrädern ist in Kalifornien richtig?"
     },
     "options": [
-      { "en": "You may pass a motorcycle in your lane if the rider stays near the edge", "de": "Du darfst ein Motorrad in deiner Spur überholen, wenn der Fahrer am Rand bleibt" },
-      { "en": "It is legal for motorcycles to share lanes with cars (lane splitting)", "de": "Motorräder dürfen sich legal eine Spur mit Autos teilen (lane splitting)" },
-      { "en": "Motorcyclists have fewer rights on the road than car drivers", "de": "Motorradfahrer haben auf der Straße weniger Rechte als Autofahrer" }
+      {
+        "en": "You may pass a motorcycle in your lane if the rider stays near the edge",
+        "de": "Du darfst ein Motorrad in deiner Spur überholen, wenn der Fahrer am Rand bleibt"
+      },
+      {
+        "en": "It is legal for motorcycles to share lanes with cars (lane splitting)",
+        "de": "Motorräder dürfen sich legal eine Spur mit Autos teilen (lane splitting)"
+      },
+      {
+        "en": "Motorcyclists have fewer rights on the road than car drivers",
+        "de": "Motorradfahrer haben auf der Straße weniger Rechte als Autofahrer"
+      }
     ],
     "answer": 1,
     "explain": "In Kalifornien ist es erlaubt, dass sich Motorräder und Autos eine Spur teilen (lane splitting). Trotzdem gibst du einem Motorrad wenn möglich die ganze Spur und überholst es nie innerhalb deiner eigenen Spur. Motorradfahrer haben dieselben Rechte und Pflichten wie alle anderen Fahrer.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Motorcycles" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Motorcycles"
+    }
   },
   {
     "id": "shr-09",
@@ -135,13 +231,25 @@
       "de": "Du kannst nicht die Spur wechseln, um einen Radfahrer zu überholen, und die Spur ist zu schmal für 3 Fuß Abstand. Was tust du?"
     },
     "options": [
-      { "en": "Pass slowly, leaving as much space as the lane allows", "de": "Langsam überholen und so viel Abstand lassen, wie die Spur hergibt" },
-      { "en": "Drive close behind the bicyclist so they move aside for you", "de": "Dicht hinter dem Radfahrer fahren, damit er dir Platz macht" },
-      { "en": "Stay behind the bicyclist until you can pass with at least 3 feet of space", "de": "Hinter dem Radfahrer bleiben, bis du mit mindestens 3 Fuß Abstand überholen kannst" }
+      {
+        "en": "Pass slowly, leaving as much space as the lane allows",
+        "de": "Langsam überholen und so viel Abstand lassen, wie die Spur hergibt"
+      },
+      {
+        "en": "Drive close behind the bicyclist so they move aside for you",
+        "de": "Dicht hinter dem Radfahrer fahren, damit er dir Platz macht"
+      },
+      {
+        "en": "Stay behind the bicyclist until you can pass with at least 3 feet of space",
+        "de": "Hinter dem Radfahrer bleiben, bis du mit mindestens 3 Fuß Abstand überholen kannst"
+      }
     ],
     "answer": 2,
     "explain": "Kannst du nicht die Spur wechseln, musst du beim Überholen mindestens 3 Fuß (ca. 0,9 m) Abstand zum Radfahrer lassen (three feet). Ist das nicht möglich, überholst du nicht, sondern folgst mit sicherem Abstand, bis genug Platz ist. Gib Radfahrern so viel Raum, dass sie nicht in parkende Autos oder geöffnete Türen gedrängt werden.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Passing a Bicyclist" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Passing a Bicyclist"
+    }
   },
   {
     "id": "shr-10",
@@ -151,13 +259,25 @@
       "de": "Welche Aussage über Radfahrer im Straßenverkehr in Kalifornien ist richtig?"
     },
     "options": [
-      { "en": "They may move left to avoid hazards such as parked cars or trash", "de": "Sie dürfen nach links fahren, um Gefahren wie parkenden Autos oder Müll auszuweichen" },
-      { "en": "They must ride facing oncoming traffic so they can see cars", "de": "Sie müssen gegen die Fahrtrichtung fahren, damit sie die Autos sehen" },
-      { "en": "All bicyclists must wear a helmet, whatever their age", "de": "Alle Radfahrer müssen einen Helm tragen, egal wie alt sie sind" }
+      {
+        "en": "They may move left to avoid hazards such as parked cars or trash",
+        "de": "Sie dürfen nach links fahren, um Gefahren wie parkenden Autos oder Müll auszuweichen"
+      },
+      {
+        "en": "They must ride facing oncoming traffic so they can see cars",
+        "de": "Sie müssen gegen die Fahrtrichtung fahren, damit sie die Autos sehen"
+      },
+      {
+        "en": "All bicyclists must wear a helmet, whatever their age",
+        "de": "Alle Radfahrer müssen einen Helm tragen, egal wie alt sie sind"
+      }
     ],
     "answer": 0,
     "explain": "Radfahrer haben dieselben Rechte und Pflichten wie andere Fahrer (same rights and responsibilities). Sie fahren in Fahrtrichtung und möglichst weit rechts, dürfen aber nach links ausweichen, etwa vor parkenden oder fahrenden Fahrzeugen, Tieren oder Müll. Die Helmpflicht gilt für Radfahrer unter 18 Jahren.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Bicycles" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Bicycles"
+    }
   },
   {
     "id": "shr-11",
@@ -167,30 +287,53 @@
       "de": "Nachts muss ein Fahrrad vorne eine weiße Lampe haben. Aus welcher Entfernung muss dieses Licht sichtbar sein?"
     },
     "options": [
-      { "en": "200 feet", "de": "200 Fuß" },
-      { "en": "300 feet", "de": "300 Fuß" },
-      { "en": "500 feet", "de": "500 Fuß" }
+      {
+        "en": "200 feet",
+        "de": "200 Fuß"
+      },
+      {
+        "en": "300 feet",
+        "de": "300 Fuß"
+      },
+      {
+        "en": "500 feet",
+        "de": "500 Fuß"
+      }
     ],
     "answer": 1,
     "explain": "Für das Radfahren bei Nacht (bicycling at night) gilt: vorne eine weiße Lampe, sichtbar aus 300 Fuß (ca. 90 m). Hinten ein roter Reflektor oder ein rotes Licht, sichtbar aus 500 Fuß (ca. 150 m), und weiße oder gelbe Reflektoren an Pedalen, Schuhen oder Knöcheln, sichtbar aus 200 Fuß (ca. 60 m).",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Bicycling at Night" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Bicycling at Night"
+    }
   },
   {
     "id": "shr-12",
     "topic": "sharing",
     "q": {
-      "en": "You see this orange and red triangle on the back of a vehicle ahead of you. What does it tell you?",
-      "de": "Du siehst dieses orange-rote Dreieck am Heck eines Fahrzeugs vor dir. Was sagt es dir?"
+      "en": "You are driving behind a person riding a horse on a rural road. What does California law say?",
+      "de": "Du fährst auf einer Landstraße hinter einer Person, die auf einem Pferd reitet. Was sagt das kalifornische Recht?"
     },
     "options": [
-      { "en": "The vehicle is carrying a hazardous load", "de": "Das Fahrzeug hat gefährliche Ladung" },
-      { "en": "It is an emergency vehicle and you must pull over", "de": "Es ist ein Einsatzfahrzeug und du musst rechts ranfahren" },
-      { "en": "It is a slow-moving vehicle that usually travels at 25 mph or less", "de": "Es ist ein langsames Fahrzeug, das meist 25 mph oder langsamer fährt" }
+      {
+        "en": "Horses are not allowed on public roads, so you may pass at normal speed",
+        "de": "Pferde sind auf öffentlichen Straßen nicht erlaubt, du darfst mit normaler Geschwindigkeit überholen"
+      },
+      {
+        "en": "It is against the law to intentionally scare horses or livestock",
+        "de": "Es ist verboten, Pferde oder Nutztiere absichtlich zu erschrecken"
+      },
+      {
+        "en": "You must stay behind the rider until the next intersection",
+        "de": "Du musst bis zur nächsten Kreuzung hinter dem Reiter bleiben"
+      }
     ],
-    "answer": 2,
-    "explain": "Das orange-rote Dreieck kennzeichnet ein langsames Fahrzeug (slow-moving vehicle), zum Beispiel ein Straßenwartungsfahrzeug, das meist 25 mph (ca. 40 km/h) oder langsamer fährt. Passe deine Geschwindigkeit an. Gefährliche Ladung erkennst du dagegen an einem rautenförmigen Schild am Lkw.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Slow-moving Vehicles" },
-    "sign": "slow-moving"
+    "answer": 1,
+    "explain": "Pferdefuhrwerke und Reiter dürfen die Straße mit Autos teilen (allowed to share the road). Pferde oder Nutztiere absichtlich zu erschrecken ist verboten (against the law to intentionally scare horses or livestock).",
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Animal-drawn Vehicles"
+    }
   },
   {
     "id": "shr-13",
@@ -200,13 +343,25 @@
       "de": "Neighborhood Electric Vehicles (NEVs) und Low-speed Vehicles (LSVs) dürfen nicht auf Straßen fahren, deren Tempolimit höher ist als:"
     },
     "options": [
-      { "en": "35 mph", "de": "35 mph" },
-      { "en": "25 mph", "de": "25 mph" },
-      { "en": "55 mph", "de": "55 mph" }
+      {
+        "en": "35 mph",
+        "de": "35 mph"
+      },
+      {
+        "en": "25 mph",
+        "de": "25 mph"
+      },
+      {
+        "en": "55 mph",
+        "de": "55 mph"
+      }
     ],
     "answer": 0,
     "explain": "NEVs und LSVs fahren höchstens 25 mph (ca. 40 km/h) und sind von Straßen mit einem Tempolimit über 35 mph (ca. 56 km/h) ausgeschlossen. 25 mph ist also ihre Höchstgeschwindigkeit (maximum speed), nicht die Grenze für die Straße. Achte auf Schilder oder Markierungen wie NEV USE ONLY oder NEV ROUTE.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Neighborhood Electric Vehicles (NEV) and Low-speed Vehicles (LSV)" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Neighborhood Electric Vehicles (NEV) and Low-speed Vehicles (LSV)"
+    }
   },
   {
     "id": "shr-14",
@@ -216,12 +371,24 @@
       "de": "Wann verdoppeln sich die Bußgelder in einer Baustellen- oder Wartungszone auf dem Highway?"
     },
     "options": [
-      { "en": "Only at night", "de": "Nur nachts" },
-      { "en": "When workers are present", "de": "Wenn Arbeiter anwesend sind" },
-      { "en": "Only if you cause a collision there", "de": "Nur wenn du dort einen Unfall verursachst" }
+      {
+        "en": "Only at night",
+        "de": "Nur nachts"
+      },
+      {
+        "en": "When workers are present",
+        "de": "Wenn Arbeiter anwesend sind"
+      },
+      {
+        "en": "Only if you cause a collision there",
+        "de": "Nur wenn du dort einen Unfall verursachst"
+      }
     ],
     "answer": 1,
     "explain": "In Baustellen- und Wartungszonen verdoppeln sich die Bußgelder, wenn Arbeiter anwesend sind (double fines). Verstöße in einer Arbeitszone können 1.000 Dollar oder mehr kosten, und wer einen Straßenarbeiter angreift, riskiert eine Geldstrafe bis zu 2.000 Dollar und bis zu ein Jahr Haft. Fahr langsamer, halte mehr Abstand und rechne mit plötzlichem Bremsen.",
-    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Fines and Double Fine Zones" }
+    "ref": {
+      "section": "Section 7: Laws and Rules of the Road",
+      "heading": "Fines and Double Fine Zones"
+    }
   }
 ]
