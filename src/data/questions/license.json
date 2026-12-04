@@ -283,21 +283,21 @@
     "id": "lic-11",
     "topic": "license",
     "q": {
-      "en": "Your driver's license expired last week and you plan to renew it soon. May you keep driving until then?",
-      "de": "Dein Führerschein ist letzte Woche abgelaufen und du willst ihn bald erneuern. Darfst du bis dahin weiterfahren?"
+      "en": "Your driver's license expired last week and you plan to renew it soon. What is true about driving until then?",
+      "de": "Dein Führerschein ist letzte Woche abgelaufen und du willst ihn bald erneuern. Was gilt bis dahin fürs Fahren?"
     },
     "options": [
       {
-        "en": "Yes, for up to 30 days after it expires",
-        "de": "Ja, bis zu 30 Tage nach Ablauf"
+        "en": "You may drive only during the first 30 days after it expires",
+        "de": "Du darfst nur in den ersten 30 Tagen nach Ablauf fahren"
       },
       {
-        "en": "Yes, if you carry your renewal notice",
-        "de": "Ja, wenn du die Erneuerungsaufforderung dabeihast"
+        "en": "You may drive only if you carry your renewal notice",
+        "de": "Du darfst nur fahren, wenn du die Erneuerungsaufforderung dabeihast"
       },
       {
-        "en": "No, driving with an expired license is against the law",
-        "de": "Nein, mit abgelaufenem Führerschein zu fahren ist verboten"
+        "en": "You may not drive at all until you renew it",
+        "de": "Du darfst gar nicht fahren, bis du ihn erneuert hast"
       }
     ],
     "answer": 2,
@@ -339,21 +339,21 @@
     "id": "lic-13",
     "topic": "license",
     "q": {
-      "en": "May you use the California Driver's Handbook or a translation app on your cell phone during the knowledge test?",
-      "de": "Darfst du während des Wissenstests das California Driver's Handbook oder eine Übersetzungs-App auf dem Handy benutzen?"
+      "en": "Which statement about testing aids during the knowledge test is correct?",
+      "de": "Welche Aussage über Hilfsmittel (testing aids) während des Wissenstests ist richtig?"
     },
     "options": [
       {
-        "en": "Yes, but only the handbook",
-        "de": "Ja, aber nur das Handbuch"
+        "en": "A translation app on your phone is allowed, but the handbook is not",
+        "de": "Eine Übersetzungs-App auf dem Handy ist erlaubt, das Handbuch aber nicht"
       },
       {
-        "en": "Yes, but only the translation app",
-        "de": "Ja, aber nur die Übersetzungs-App"
+        "en": "The California Driver's Handbook is allowed, but a cell phone is not",
+        "de": "Das California Driver's Handbook ist erlaubt, ein Handy aber nicht"
       },
       {
-        "en": "No, testing aids are not allowed",
-        "de": "Nein, Hilfsmittel sind nicht erlaubt"
+        "en": "Testing aids such as the handbook or a cell phone are not allowed",
+        "de": "Hilfsmittel wie das Handbuch oder ein Handy sind nicht erlaubt"
       }
     ],
     "answer": 2,

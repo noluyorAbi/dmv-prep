@@ -22,7 +22,7 @@ const diamond = (fill: string, inner = '') =>
   inner;
 
 const noSymbol = (inner: string) =>
-  `<rect x="2" y="2" width="96" height="96" rx="6" fill="${WHITE}" stroke="#9aa3ad" stroke-width="1.5"/>` +
+  `<rect x="2.5" y="2.5" width="95" height="95" rx="6" fill="${WHITE}" stroke="${INK}" stroke-width="2"/>` +
   inner +
   `<circle cx="50" cy="50" r="38" fill="none" stroke="${RED}" stroke-width="8"/>` +
   `<path d="M23.1 23.1 76.9 76.9" stroke="${RED}" stroke-width="8"/>`;
@@ -65,8 +65,9 @@ const ART: Record<SignId, { vb: string; body: string }> = {
   'no-u-turn': {
     vb: '0 0 100 100',
     body: noSymbol(
-      `<path d="M39 75V45c0-15 24-15 24 0v13" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>` +
-        `<path d="M53 56h20L63 70Z" fill="${INK}"/>`,
+      `<g transform="matrix(-1 0 0 1 100 0)">` +
+        `<path d="M39 75V45c0-15 24-15 24 0v13" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>` +
+        `<path d="M53 56h20L63 70Z" fill="${INK}"/></g>`,
     ),
   },
   'no-left-turn': {
@@ -104,8 +105,8 @@ const ART: Record<SignId, { vb: string; body: string }> = {
   'rr-crossbuck': {
     vb: '0 0 120 120',
     body:
-      `<g transform="rotate(45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(60, 65, 12, INK, 'RAILROAD', 'letter-spacing="1"')}</g>` +
-      `<g transform="rotate(-45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(60, 65, 12, INK, 'CROSSING', 'letter-spacing="1"')}</g>`,
+      `<g transform="rotate(-45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(30, 65, 12, INK, 'RAIL', 'letter-spacing="1"')}${txt(90, 65, 12, INK, 'ROAD', 'letter-spacing="1"')}</g>` +
+      `<g transform="rotate(45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(30, 65, 12, INK, 'CROS', 'letter-spacing="1"')}${txt(90, 65, 12, INK, 'SING', 'letter-spacing="1"')}</g>`,
   },
   school: {
     vb: '0 0 100 100',
@@ -139,11 +140,7 @@ const ART: Record<SignId, { vb: string; body: string }> = {
     vb: '0 0 100 100',
     body: diamond(
       YELLOW,
-      `<g fill="${INK}"><ellipse cx="48" cy="52" rx="17" ry="7.5" transform="rotate(-18 48 52)"/>` +
-        `<path d="M60 46l6-12 6 2-5 13Z"/><ellipse cx="70" cy="33" rx="6" ry="3.5" transform="rotate(-25 70 33)"/></g>` +
-        `<g fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round">` +
-        `<path d="M68 29l-3-8M65 24l-5-3M71 29l2-9M72 23l5-3"/>` +
-        `<path d="M58 55l10 9 4 6M54 57l4 12M36 55l-9 6-6 2M39 58l-5 12M33 49l-5-4"/></g>`,
+      `<path fill="${INK}" d="M26 66 33 57c-3-5-1-11 5-13l15-2 6-1 4-9-2-7 3-1 2 5 3-6 3 1-3 7 1 2 7 3-1 3-6 1-4 9 2 5 8 6 4-1 1 3-6 2-9-6-5 2-12 1-6 4-8 9Z"/>`,
     ),
   },
   slippery: {
@@ -197,9 +194,9 @@ const ART: Record<SignId, { vb: string; body: string }> = {
     body:
       `<path d="M50 2 98 50 50 98 2 50Z" fill="#D7262E"/>` +
       `<path d="M50 7.5 92.5 50 50 92.5 7.5 50Z" fill="none" stroke="${WHITE}" stroke-width="2"/>` +
-      `<path d="M50 18c6 9 13 13 10 24-2 6-6 8-10 8s-9-4-8-10c1-5 5-7 8-22Z" fill="${WHITE}"/>` +
-      txt(50, 66, 8.5, WHITE, 'FLAMMABLE') +
-      txt(50, 85, 12, WHITE, '3'),
+      `<path d="M50 16c2 6 7 8 8 14 1-3 0-6-1-8 5 4 7 10 5 16-2 5-6 8-12 8s-11-4-11-10c0-4 2-7 4-9 0 3 1 5 3 6-1-7 2-12 4-17Z" fill="${WHITE}"/>` +
+      txt(50, 64, 6.6, WHITE, 'FLAMMABLE', 'letter-spacing="0.2"') +
+      txt(50, 84, 12, WHITE, '3'),
   },
   turnouts: {
     vb: '0 0 140 90',

@@ -234,7 +234,7 @@ import '../styles/quiz.css';
     list.innerHTML = exams
       .map((e) => {
         const ok = e.correct >= e.need;
-        return `<li class="history__item"><span class="num history__score">${e.correct}/${e.n}</span><span class="chip ${ok ? 'chip--ok' : 'chip--bad'}">${ok ? 'bestanden' : 'nicht bestanden'}</span><span class="muted small">${esc(formatDateTime(e.at))}${e.ms ? ` · ${esc(formatDuration(e.ms))}` : ''}</span></li>`;
+        return `<li class="history__item"><span class="num history__score">${e.correct}/${e.n}</span><span class="chip ${ok ? 'chip--ok' : 'chip--bad'}">${ok ? 'bestanden' : 'nicht bestanden'}</span><span class="muted small">${esc(formatDateTime(e.at))}${e.ms ? `<span class="dot" aria-hidden="true"></span>${esc(formatDuration(e.ms))}` : ''}</span></li>`;
       })
       .join('');
   }
@@ -380,9 +380,13 @@ import '../styles/quiz.css';
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--control-border), 0 1px 2px oklch(0 0 0 / 0.2);
-    transition: transform var(--t) var(--ease-out);
+    background: var(--control-border);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.2);
+    transition: transform var(--t) var(--ease-out), background-color var(--t) var(--ease-out);
+  }
+
+  .toggle input:checked + .toggle__track span {
+    background: #fff;
   }
 
   .toggle input:checked + .toggle__track {

@@ -68,7 +68,7 @@ function renderSummary(opts: SessionOptions, log: AnswerLog[], ms: number): void
       <h2 id="summary-title">${esc(title)}</h2>
       <div class="summary__score"><span class="summary__big" data-big>${right}</span><span class="summary__of">von ${total} richtig</span></div>
       ${total ? `<div class="meter meter--ok" aria-hidden="true"><span style="--p:${right / total}"></span></div>` : ''}
-      <p class="muted small">${total ? `Dauer: ${formatDuration(ms)}. ` : ''}${opts.doneText ? esc(opts.doneText(log)) : wrong.length ? 'Falsche Antworten liegen jetzt in Box 1 unter Fehler wiederholen.' : ''}</p>
+      <p class="muted small">${total ? `Dauer: ${formatDuration(ms)} ` : ''}${opts.doneText ? esc(opts.doneText(log)) : wrong.length ? 'Falsche Antworten liegen jetzt in Box 1 unter Fehler wiederholen.' : ''}</p>
       <div class="cluster summary__actions">
         ${actions
           .map((a, i) =>

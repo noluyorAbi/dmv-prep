@@ -23,6 +23,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const inMore = [...PRACTICE, ...GUIDES].some((i) => isActive(i.href));
 const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
 ---
 <!doctype html>
@@ -134,7 +135,7 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
           <span class="tabbar__label">{item.short ?? item.label}</span>
         </a>
       ))}
-      <button class="tabbar__item" type="button" popovertarget="more-menu">
+      <button class="tabbar__item" type="button" popovertarget="more-menu" data-active={inMore ? '' : undefined}>
         <span class="tabbar__icon"><Icon name="menu" /></span>
         <span class="tabbar__label">Mehr</span>
       </button>
@@ -143,13 +144,13 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     <div id="more-menu" popover class="more-menu">
       <nav aria-label="Weitere Bereiche">
       <div class="more-menu__head">
-        <p class="eyebrow">Mehr</p>
+        <p class="eyebrow"><span class="more-menu__title-m">Mehr</span><span class="more-menu__title-d">Ratgeber</span></p>
         <button class="icon-btn" type="button" popovertarget="more-menu" popovertargetaction="hide" aria-label="Menü schließen">
           <Icon name="x" />
         </button>
       </div>
-      <p class="more-menu__group">Üben</p>
-      <ul class="more-menu__list">
+      <p class="more-menu__group more-menu__practice">Üben</p>
+      <ul class="more-menu__list more-menu__practice">
         {PRACTICE.map((item) => (
           <li>
             <a href={item.href} class="more-menu__link" aria-current={isActive(item.href) ? 'page' : undefined}>
@@ -159,7 +160,7 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
           </li>
         ))}
       </ul>
-      <p class="more-menu__group">Ratgeber</p>
+      <p class="more-menu__group more-menu__guides-title">Ratgeber</p>
       <ul class="more-menu__list">
         {GUIDES.map((item) => (
           <li>
@@ -212,7 +213,6 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     z-index: 40;
     background: color-mix(in oklch, var(--bg) 86%, transparent);
     backdrop-filter: saturate(1.4) blur(12px);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid var(--border);
     padding-top: env(safe-area-inset-top);
   }
@@ -377,7 +377,6 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
     background: color-mix(in oklch, var(--surface) 92%, transparent);
     backdrop-filter: saturate(1.4) blur(14px);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
     box-shadow: var(--shadow-bar);
   }
 
@@ -400,15 +399,16 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     background: none;
     color: var(--text-3);
     font: inherit;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     text-decoration: none;
     cursor: pointer;
     touch-action: manipulation;
   }
 
-  .tabbar__item[aria-current='page'] {
+  .tabbar__item[aria-current='page'],
+  .tabbar__item[data-active] {
     color: var(--accent);
   }
 
@@ -422,7 +422,8 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     transition: background-color var(--t) var(--ease-out);
   }
 
-  .tabbar__item[aria-current='page'] .tabbar__icon {
+  .tabbar__item[aria-current='page'] .tabbar__icon,
+  .tabbar__item[data-active] .tabbar__icon {
     background: var(--accent-weak);
   }
 
@@ -539,6 +540,29 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     }
   }
 
+  .more-menu__title-d {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .more-menu__title-m,
+    .more-menu__practice,
+    .more-menu__guides-title {
+      display: none;
+    }
+
+    .more-menu__title-d {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 600px) and (max-width: 899px) {
+    .more-menu {
+      width: min(100%, 560px);
+      margin-inline: auto;
+    }
+  }
+
   .more-menu__head {
     display: flex;
     align-items: center;
@@ -639,7 +663,7 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
   .footer-links a {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
+    min-height: 44px;
     color: var(--text-2);
   }
 

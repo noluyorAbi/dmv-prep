@@ -3,21 +3,21 @@
     "id": "mrk-01",
     "topic": "markings",
     "q": {
-      "en": "You are on a road with one lane in each direction. The center line is solid yellow on your side and broken yellow on the other side. May you pass the car ahead of you?",
-      "de": "Du fährst auf einer Straße mit je einer Spur pro Richtung. Die Mittellinie ist auf deiner Seite durchgezogen gelb und auf der anderen Seite unterbrochen gelb. Darfst du das Auto vor dir überholen?"
+      "en": "You are on a road with one lane in each direction. The center line is solid yellow on your side and broken yellow on the other side. What should you do about passing the car ahead?",
+      "de": "Du fährst auf einer Straße mit je einer Spur pro Richtung. Die Mittellinie ist auf deiner Seite durchgezogen gelb und auf der anderen Seite unterbrochen gelb. Was gilt fürs Überholen des Autos vor dir?"
     },
     "options": [
       {
-        "en": "No, because the solid yellow line is on your side",
-        "de": "Nein, weil die durchgezogene gelbe Linie auf deiner Seite liegt"
+        "en": "Do not pass, because the solid yellow line is on your side",
+        "de": "Nicht überholen, weil die durchgezogene gelbe Linie auf deiner Seite ist"
       },
       {
-        "en": "Yes, as long as no oncoming traffic is in sight",
-        "de": "Ja, solange kein Gegenverkehr zu sehen ist"
+        "en": "Pass as long as no oncoming traffic is in sight",
+        "de": "Überholen, solange kein Gegenverkehr zu sehen ist"
       },
       {
-        "en": "Yes, because the center marking includes a broken line",
-        "de": "Ja, weil die Mittelmarkierung eine unterbrochene Linie enthält"
+        "en": "Pass, because the center marking includes a broken line",
+        "de": "Überholen, weil die Mittelmarkierung eine unterbrochene Linie enthält"
       }
     ],
     "answer": 0,

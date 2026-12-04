@@ -196,7 +196,7 @@ export class Quiz {
 
     this.els.stage.innerHTML = `
       <article class="qcard${animate && !prefersReducedMotion() ? ' qcard--enter' : ''}" aria-labelledby="q-text">
-        <p class="qcard__topic">${esc(topic.de)} <span class="muted" lang="en">· ${esc(topic.en)}</span></p>
+        <p class="qcard__topic">${esc(topic.de)}<span class="dot" aria-hidden="true"></span><span class="muted" lang="en">${esc(topic.en)}</span></p>
         ${q.sign ? `<div class="qcard__sign">${signSvg(q.sign)}</div>` : ''}
         <h2 class="qcard__q" id="q-text" lang="en">${esc(q.q.en)}</h2>
         <p class="qcard__de"${this.showDe ? '' : ' hidden'}>${esc(q.q.de)}</p>

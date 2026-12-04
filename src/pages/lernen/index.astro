@@ -72,7 +72,7 @@ const ids = Object.fromEntries(TOPICS.map((t) => [t.id, BANK.filter((q) => q.top
     const bar = card.querySelector<HTMLElement>('.meter > span');
     bar?.style.setProperty('--p', String(total ? sure / total : 0));
     const label = card.querySelector<HTMLElement>('[data-stat]');
-    if (label && seen > 0) label.textContent = `${sure} von ${total} sicher · ${seen} gesehen`;
+    if (label && seen > 0) label.textContent = `${sure} von ${total} sicher, ${seen} gesehen`;
   });
   const due = dueIds(s).length;
   const dueText = document.querySelector<HTMLElement>('[data-due-text]');

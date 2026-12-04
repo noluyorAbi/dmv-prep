@@ -17,7 +17,7 @@ const signData = signCards.map(({ svg: _svg, ...rest }) => rest);
   <header class="th">
     <p class="eyebrow">Karteikarten</p>
     <h1>Schilder und Zahlen</h1>
-    <p class="lead">Die Zahlen und Schilder, die im Test immer wieder vorkommen. Tippe auf eine Karte, um sie umzudrehen.</p>
+    <p class="lead">Die Zahlen und Schilder, die im Test immer wieder vorkommen. Tippe oder klicke auf eine Karte, um sie umzudrehen.</p>
   </header>
 
   <div class="fc" data-fc>
@@ -43,8 +43,8 @@ const signData = signCards.map(({ svg: _svg, ...rest }) => rest);
       <button type="button" class="btn icon-only" data-next aria-label="Nächste Karte"><Icon name="right" /></button>
     </div>
     <div class="fc__tools">
-      <button type="button" class="btn btn--ghost btn--sm" data-shuffle>Mischen</button>
-      <button type="button" class="btn btn--ghost btn--sm" data-flip>Umdrehen</button>
+      <button type="button" class="btn btn--sm" data-shuffle>Mischen</button>
+      <button type="button" class="btn btn--sm" data-flip>Umdrehen</button>
     </div>
   </div>
 
@@ -119,11 +119,11 @@ const signData = signCards.map(({ svg: _svg, ...rest }) => rest);
     live.textContent = '';
     if (deck === 'numbers') {
       const c = data.numbers[order[i]!]!;
-      front.innerHTML = `<span class="fc-kicker">Frage</span><span class="fc-q">${esc(c.q)}</span><span class="fc-tap">Tippen zum Umdrehen</span>`;
+      front.innerHTML = `<span class="fc-kicker">Frage</span><span class="fc-q">${esc(c.q)}</span><span class="fc-tap">Zum Umdrehen antippen</span>`;
       back.innerHTML = `<span class="fc-a num">${esc(c.a)}</span><span class="fc-detail">${esc(c.detail)}</span><span class="fc-en" lang="en">${esc(c.en)}</span><span class="fc-ref">${esc(c.ref)}</span>`;
     } else {
       const c = data.signs[order[i]!]!;
-      front.innerHTML = `<span class="fc-kicker">Was bedeutet dieses Schild?</span><span class="fc-sign">${signSvgFor(c.id)}</span><span class="fc-tap">Tippen zum Umdrehen</span>`;
+      front.innerHTML = `<span class="fc-kicker">Was bedeutet dieses Schild?</span><span class="fc-sign">${signSvgFor(c.id)}</span><span class="fc-tap">Zum Umdrehen antippen</span>`;
       back.innerHTML = `<span class="fc-a fc-a--sign" lang="en">${esc(c.en)}</span><span class="fc-de">${esc(c.de)}</span><span class="fc-detail">${esc(c.meaning)}</span><span class="fc-ref">${esc(c.ref)}</span>`;
     }
     pos.textContent = String(i + 1);
@@ -237,6 +237,10 @@ const signData = signCards.map(({ svg: _svg, ...rest }) => rest);
     transition:
       background-color var(--t-fast) var(--ease-out),
       color var(--t-fast) var(--ease-out);
+  }
+
+  :global([data-theme='dark']) .seg__btn[aria-pressed='true'] {
+    background: var(--surface-3);
   }
 
   .seg__btn[aria-pressed='true'] {

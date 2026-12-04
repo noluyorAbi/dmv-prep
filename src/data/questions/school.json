@@ -143,21 +143,21 @@
     "id": "sch-06",
     "topic": "school",
     "q": {
-      "en": "You are on a highway with two lanes in each direction. A school bus on the other side of the highway is stopped with its red lights flashing. Must you stop?",
-      "de": "Du fährst auf einer Straße mit zwei Spuren in jeder Richtung. Auf der anderen Straßenseite steht ein Schulbus mit roten Blinklichtern. Musst du anhalten?"
+      "en": "You are on a highway with two lanes in each direction. A school bus on the other side of the highway is stopped with its red lights flashing. What should you do?",
+      "de": "Du fährst auf einem Highway mit zwei Spuren pro Richtung. Ein Schulbus auf der anderen Seite des Highways hält mit roten Blinklichtern. Was tust du?"
     },
     "options": [
       {
-        "en": "No, you do not need to stop",
-        "de": "Nein, du musst nicht anhalten"
+        "en": "Continue with caution, you do not need to stop",
+        "de": "Vorsichtig weiterfahren, du musst nicht anhalten"
       },
       {
-        "en": "Yes, until the red lights stop flashing",
-        "de": "Ja, bis die roten Lichter aufhören zu blinken"
+        "en": "Stop and wait until the red lights stop flashing",
+        "de": "Anhalten und warten, bis die roten Lichter aufhören zu blinken"
       },
       {
-        "en": "Yes, and then you may pass at no more than 10 mph",
-        "de": "Ja, danach darfst du mit höchstens 10 mph vorbeifahren"
+        "en": "Stop, then pass the bus at no more than 10 mph",
+        "de": "Anhalten und dann mit höchstens 10 mph am Bus vorbeifahren"
       }
     ],
     "answer": 0,

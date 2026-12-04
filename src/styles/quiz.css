@@ -41,8 +41,8 @@
 }
 
 .chip--btn {
-  min-height: 32px;
-  min-width: 44px;
+  min-height: 40px;
+  min-width: 48px;
   justify-content: center;
   cursor: pointer;
   font: inherit;
@@ -111,7 +111,7 @@
 
 .qcard__sign .sign {
   width: auto;
-  height: 132px;
+  height: clamp(88px, 26vw, 132px);
   filter: drop-shadow(0 1px 0 oklch(0 0 0 / 0.08));
 }
 
@@ -173,7 +173,7 @@
 @media (hover: hover) and (pointer: fine) {
   .opt:hover:not(:disabled) {
     border-color: var(--accent-line);
-    background: color-mix(in oklch, var(--surface) 88%, var(--accent-weak));
+    background: color-mix(in oklab, var(--surface) 88%, var(--accent-weak));
   }
 }
 
@@ -305,12 +305,22 @@
 
 .fb--ok {
   border-color: var(--ok-line);
-  background: color-mix(in oklch, var(--ok-weak) 70%, var(--surface));
+  background: color-mix(in oklab, var(--ok-weak) 70%, var(--surface));
 }
 
 .fb--bad {
   border-color: var(--bad-line);
-  background: color-mix(in oklch, var(--bad-weak) 70%, var(--surface));
+  background: color-mix(in oklab, var(--bad-weak) 70%, var(--surface));
+}
+
+.qcard__feedback {
+  scroll-margin-bottom: calc(var(--tabbar-h) + 96px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 900px) {
+  .qcard__feedback {
+    scroll-margin-bottom: 104px;
+  }
 }
 
 .fb--enter {
@@ -381,14 +391,33 @@
   padding: 8px;
   margin: 0 -8px;
   border-radius: 16px;
-  background: color-mix(in oklch, var(--bg) 82%, transparent);
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 @media (min-width: 900px) {
   .quiz__actions {
     bottom: 16px;
+  }
+}
+
+/* Before an answer exists the bar only holds a disabled button: keep it in the flow */
+.quiz__actions:has(.quiz__next:disabled) {
+  position: static;
+}
+
+/* Focus mode on phones: the session gets the whole screen, "Beenden" leaves it */
+@media (max-width: 899px) {
+  body:has(.quiz) .tabbar {
+    display: none;
+  }
+
+  body:has(.quiz) .quiz__actions {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  body:has(.quiz) .qcard__feedback {
+    scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 }
 
@@ -561,5 +590,15 @@
 
   .opt {
     transition-property: background-color, border-color, opacity;
+  }
+}
+
+.summary__actions .btn {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 479px) {
+  .summary__actions .btn {
+    flex-basis: 100%;
   }
 }

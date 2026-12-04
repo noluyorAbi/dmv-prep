@@ -88,6 +88,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -157,8 +161,10 @@ a {
   text-underline-offset: 3px;
 }
 
-a:hover {
-  color: var(--accent-hover);
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--accent-hover);
+  }
 }
 
 :focus-visible {
@@ -313,7 +319,7 @@ a.card {
 @media (hover: hover) and (pointer: fine) {
   a.card:hover {
     border-color: var(--accent-line);
-    background: color-mix(in oklch, var(--surface) 92%, var(--accent-weak));
+    background: color-mix(in oklab, var(--surface) 92%, var(--accent-weak));
   }
 }
 
@@ -340,8 +346,8 @@ a.card:active {
 }
 
 .callout--warn {
-  background: color-mix(in oklch, var(--warn) 18%, var(--surface));
-  border-color: color-mix(in oklch, var(--warn) 55%, var(--border));
+  background: color-mix(in oklab, var(--warn) 18%, var(--surface));
+  border-color: color-mix(in oklab, var(--warn) 55%, var(--border));
 }
 
 /* Buttons */
@@ -417,7 +423,7 @@ a.card:active {
 }
 
 .btn--sm {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 12px;
   font-size: 0.9375rem;
 }
@@ -645,7 +651,7 @@ details.disclosure > .disclosure__body > * + * {
 }
 
 .check:has(input:checked) {
-  background: color-mix(in oklch, var(--ok-weak) 60%, var(--surface));
+  background: color-mix(in oklab, var(--ok-weak) 60%, var(--surface));
   border-color: var(--ok-line);
 }
 
@@ -659,11 +665,13 @@ details.disclosure > .disclosure__body > * + * {
 }
 
 .check__title {
+  display: block;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .check__body {
+  display: block;
   margin-top: 4px;
   color: var(--text-2);
   font-size: 0.9375rem;
@@ -719,4 +727,25 @@ details.disclosure > .disclosure__body > * + * {
 ::view-transition-new(root) {
   animation-duration: 180ms;
   animation-timing-function: var(--ease-out);
+}
+
+/* Checklists inside long-form pages keep their own spacing */
+.prose .checklist {
+  padding-left: 0;
+}
+
+.prose .checklist li + li {
+  margin-top: 0;
+}
+
+/* Small dot separator (the font's middle dot has uneven spacing) */
+.dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 0.45em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+  opacity: 0.7;
 }

@@ -131,7 +131,7 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
       .map(
         (r) => `<li><a class="tstat" href="/lernen/${esc(r.t)}/">
           <span class="tstat__name">${esc(names[r.t] ?? r.t)}</span>
-          <span class="tstat__val num">${r.ok}/${r.n} sicher${r.acc >= 0 ? ` · ${Math.round(r.acc * 100)}%` : ''}</span>
+          <span class="tstat__val num">${r.ok}/${r.n} sicher${r.acc >= 0 ? `<span class="dot" aria-hidden="true"></span>${Math.round(r.acc * 100)}%` : ''}</span>
           <span class="meter meter--ok" aria-hidden="true"><span style="--p:${r.n ? r.ok / r.n : 0}"></span></span>
         </a></li>`,
       )
@@ -144,7 +144,7 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
       const bars = last10
         .map((e) => {
           const ok = e.correct >= e.need;
-          return `<li class="bar ${ok ? 'bar--ok' : 'bar--bad'}" style="--h:${e.correct / e.n}" title="${e.correct}/${e.n}"><span class="sr-only">${esc(formatDateTime(e.at))}: ${e.correct} von ${e.n}, ${ok ? 'bestanden' : 'nicht bestanden'}</span></li>`;
+          return `<li class="bar ${ok ? 'bar--ok' : 'bar--bad'}" style="--h:${e.correct / e.n}"><span class="bar__v" aria-hidden="true">${e.correct}</span><span class="sr-only">${esc(formatDateTime(e.at))}: ${e.correct} von ${e.n}, ${ok ? 'bestanden' : 'nicht bestanden'}</span></li>`;
         })
         .join('');
       const needLine = last10.length ? last10[last10.length - 1]!.need / last10[last10.length - 1]!.n : 0.83;
@@ -156,7 +156,7 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
         <ol class="elist">${exams
           .map((e) => {
             const ok = e.correct >= e.need;
-            return `<li class="eitem"><span class="num eitem__score">${e.correct}/${e.n}</span><span class="chip ${ok ? 'chip--ok' : 'chip--bad'}">${ok ? 'bestanden' : 'nicht bestanden'}</span><span class="muted small">${esc(formatDateTime(e.at))}${e.ms ? ` · ${esc(formatDuration(e.ms))}` : ''}</span></li>`;
+            return `<li class="eitem"><span class="num eitem__score">${e.correct}/${e.n}</span><span class="chip ${ok ? 'chip--ok' : 'chip--bad'}">${ok ? 'bestanden' : 'nicht bestanden'}</span><span class="muted small">${esc(formatDateTime(e.at))}${e.ms ? `<span class="dot" aria-hidden="true"></span>${esc(formatDuration(e.ms))}` : ''}</span></li>`;
           })
           .join('')}</ol>`;
     }
@@ -337,11 +337,27 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
     margin-bottom: 12px;
   }
 
+  :global(.bar) {
+    position: relative;
+  }
+
+  :global(.bar__v) {
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
   :global(.bars) {
     position: relative;
     list-style: none;
-    margin: 0;
+    margin: 20px 0 0;
     padding: 0;
+    max-width: 30rem;
     height: 120px;
     display: flex;
     align-items: flex-end;
@@ -469,6 +485,10 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
     cursor: pointer;
   }
 
+  :global([data-theme='dark']) .seg3 button[aria-checked='true'] {
+    background: var(--surface-3);
+  }
+
   .seg3 button[aria-checked='true'] {
     background: var(--surface);
     color: var(--text);
@@ -498,9 +518,13 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--control-border), 0 1px 2px oklch(0 0 0 / 0.25);
-    transition: transform var(--t) var(--ease-out);
+    background: var(--control-border);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.25);
+    transition: transform var(--t) var(--ease-out), background-color var(--t) var(--ease-out);
+  }
+
+  .switch:checked::after {
+    background: #fff;
   }
 
   .switch:checked {
