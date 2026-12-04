@@ -158,11 +158,12 @@ const total = BANK.length;
 </Base>
 
 <script>
-  import { load, dueIds, streak, readiness, questionStats } from '../lib/storage';
+  import { load, dueIds, streak, readiness, questionStats, PROGRESS_EVENT } from '../lib/storage';
   import { countUp } from '../lib/util';
 
   const root = document.querySelector<HTMLElement>('[data-status]');
-  if (root) {
+  const render = (first: boolean) => {
+    if (!root) return;
     const s = load();
     const total = Number(root.dataset.total) || 0;
     const ready = Math.round(readiness(total, s) * 100);
@@ -171,7 +172,8 @@ const total = BANK.length;
     const sure = stats.filter((v) => v.last === 1).length;
 
     const readyEl = root.querySelector<HTMLElement>('[data-ready]')!;
-    countUp(readyEl, ready);
+    if (first) countUp(readyEl, ready);
+    else readyEl.textContent = String(ready);
     root.querySelector<HTMLElement>('[data-ready-bar]')!.style.setProperty('--p', String(ready / 100));
     if (answered > 0) {
       root.querySelector<HTMLElement>('[data-ready-hint]')!.textContent =
@@ -195,7 +197,10 @@ const total = BANK.length;
       lastEl.classList.remove('stat__value--empty');
       root.querySelector<HTMLElement>('[data-last-exam-hint]')!.textContent = passed ? 'Bestanden' : 'Nicht bestanden';
     }
-  }
+  };
+  render(true);
+  // progress changed in another tab or was reset: show the current numbers
+  document.addEventListener(PROGRESS_EVENT, () => render(false));
 </script>
 
 <style>

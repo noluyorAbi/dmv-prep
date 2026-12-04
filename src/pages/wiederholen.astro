@@ -34,7 +34,7 @@ import '../styles/quiz.css';
 
 <script>
   import { BY_ID } from '../data/bank';
-  import { load, dueIds, allLeitnerIds, boxCounts, nextDue, masteredCount, type CardMove } from '../lib/storage';
+  import { load, dueIds, allLeitnerIds, boxCounts, nextDue, masteredCount, PROGRESS_EVENT, type CardMove } from '../lib/storage';
   import type { AnswerLog } from '../lib/quiz';
   import { runSession } from '../lib/session';
   import { formatDate } from '../lib/util';
@@ -87,7 +87,12 @@ import '../styles/quiz.css';
 
   function start(ids: string[]) {
     const qs = questionsFor(ids).slice(0, MAX);
-    if (!qs.length) return;
+    if (!qs.length) {
+      // the due cards are gone (answered or reset in another tab): show the current state
+      refreshBoxes();
+      renderPanel();
+      return;
+    }
     root.querySelector('.boxes')?.setAttribute('hidden', '');
     root.querySelector('.th')?.setAttribute('hidden', '');
     root.querySelector('[data-mastered]')?.setAttribute('hidden', '');
@@ -144,6 +149,12 @@ import '../styles/quiz.css';
 
   refreshBoxes();
   renderPanel();
+  document.addEventListener(PROGRESS_EVENT, () => {
+    if (!panel.hidden) {
+      refreshBoxes();
+      renderPanel();
+    }
+  });
 </script>
 
 <style>

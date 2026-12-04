@@ -204,7 +204,20 @@ const questionIds = JSON.stringify(BANK.map((q) => q.id));
       });
 
       // Due review badge (Leitner box items that are due now), updated after every change
+      const examRunning = () => !!document.querySelector('.quiz[data-mode="exam"]');
+      let deferred = false;
       const syncDueBadge = () => {
+        // during a simulation a growing count would reveal wrong answers: update after it ends
+        if (examRunning()) {
+          if (!deferred) {
+            deferred = true;
+            setTimeout(() => {
+              deferred = false;
+              if (!examRunning()) syncDueBadge();
+            }, 0);
+          }
+          return;
+        }
         const due = dueIds(load()).length;
         document.querySelectorAll<HTMLElement>('[data-due-badge]').forEach((el) => {
           el.hidden = due === 0;
@@ -219,30 +232,46 @@ const questionIds = JSON.stringify(BANK.map((q) => q.id));
       // lasts for the tab session where sessionStorage still works.
       const note = document.querySelector<HTMLElement>('[data-storage-note]');
       const NOTE_DISMISSED = 'dmv-prep:storage-note';
+      const SAVE_FAILED = 'dmv-prep:save-failed';
+      // per tab memory: sessionStorage, and window.name for browsers that block both storages
+      const memo = {
+        has(k: string) {
+          try {
+            if (sessionStorage.getItem(k)) return true;
+          } catch {
+            // blocked
+          }
+          return window.name.includes(`[${k}]`);
+        },
+        set(k: string) {
+          try {
+            sessionStorage.setItem(k, '1');
+          } catch {
+            // blocked
+          }
+          if (!window.name.includes(`[${k}]`)) window.name += `[${k}]`;
+        },
+      };
       let noteShown = false;
-      const showNote = () => {
-        if (noteShown || !note) return;
+      const showNote = (failedNow = false) => {
+        if (noteShown || !note || memo.has(NOTE_DISMISSED)) return;
         noteShown = true;
-        try {
-          if (sessionStorage.getItem(NOTE_DISMISSED)) return;
-        } catch {
-          // sessionStorage blocked as well: show the note on every page
-        }
         note.hidden = false;
+        // a save that just failed happens mid-page: keep the note in view
+        if (failedNow) note.classList.add('storage-note--sticky');
       };
       note?.querySelector('[data-storage-note-close]')?.addEventListener('click', () => {
         note.hidden = true;
-        try {
-          sessionStorage.setItem(NOTE_DISMISSED, '1');
-        } catch {
-          // nothing to remember it in
-        }
+        memo.set(NOTE_DISMISSED);
       });
-      if (!storageAvailable()) showNote();
+      if (!storageAvailable() || memo.has(SAVE_FAILED)) showNote();
 
       document.addEventListener(PROGRESS_EVENT, (e) => {
         syncDueBadge();
-        if (!(e as CustomEvent<{ saved: boolean }>).detail.saved) showNote();
+        if (!(e as CustomEvent<{ saved: boolean }>).detail.saved) {
+          memo.set(SAVE_FAILED);
+          showNote(true);
+        }
       });
     </script>
   </body>
@@ -714,6 +743,12 @@ const questionIds = JSON.stringify(BANK.map((q) => q.id));
   }
 
   /* Storage note: a warn callout with a close button that keeps its 44px target without growing the box */
+  .storage-note--sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 8px);
+    z-index: 5;
+  }
+
   .storage-note {
     display: flex;
     align-items: flex-start;

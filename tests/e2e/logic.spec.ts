@@ -91,7 +91,7 @@ test('progress for question ids the bank does not have stays out of counts and d
 test.describe('Leitner schedule in calendar days (America/Los_Angeles)', () => {
   test.use({ timezoneId: 'America/Los_Angeles' });
 
-  test('a card due in 1 day is due from the start of the next local day', async ({ page }) => {
+  test('a card due in 1 day is due from the start of the next learning day (04:00)', async ({ page }) => {
     const answered = new Date('2026-12-04T19:30:00-08:00');
     await page.clock.setFixedTime(answered);
     await seed(page, { leitner: { 'row-01': { box: 1, due: answered.getTime() - 1000 } } });
@@ -99,10 +99,10 @@ test.describe('Leitner schedule in calendar days (America/Los_Angeles)', () => {
     const key = await answerKey(page, 'right-of-way');
     await page.getByRole('button', { name: 'Wiederholung starten' }).click();
     await answer(page, key, true);
-    expect((await state(page)).leitner['row-01']).toEqual({ box: 2, due: Date.parse('2026-12-05T00:00:00-08:00') });
+    expect((await state(page)).leitner['row-01']).toEqual({ box: 2, due: Date.parse('2026-12-05T04:00:00-08:00') });
 
-    // same evening: not due yet, the next review is tomorrow
-    await page.clock.setFixedTime(new Date('2026-12-04T23:59:00-08:00'));
+    // same evening and just after midnight: still the same learning day, not due yet
+    await page.clock.setFixedTime(new Date('2026-12-05T00:05:00-08:00'));
     await page.goto('/wiederholen/');
     await expect(page.locator('.panel__title')).toHaveText('Gerade ist nichts fällig.');
     await expect(page.locator('.panel__text')).toContainText('Nächste Wiederholung am 05.12.2026.');
@@ -124,8 +124,8 @@ test.describe('Leitner schedule in calendar days (America/Los_Angeles)', () => {
     await expect(page.locator('.panel__big')).toHaveText('1');
   });
 
-  test('a 2 day wait across the end of daylight saving time still ends at local midnight', async ({ page }) => {
-    // Saturday 20:00 PDT plus 2 days is Monday 00:00 PST: 29 hours, because Sunday 1 Nov 2026 has 25
+  test('a 2 day wait across the end of daylight saving time still ends at 04:00 local time', async ({ page }) => {
+    // Saturday 20:00 PDT plus 2 days is Monday 04:00 PST: 33 hours, because Sunday 1 Nov 2026 has 25
     const answered = new Date('2026-10-31T20:00:00-07:00');
     await page.clock.setFixedTime(answered);
     await seed(page, { leitner: { 'row-03': { box: 2, due: answered.getTime() - 1000 } } });
@@ -133,7 +133,7 @@ test.describe('Leitner schedule in calendar days (America/Los_Angeles)', () => {
     const key = await answerKey(page, 'right-of-way');
     await page.getByRole('button', { name: 'Wiederholung starten' }).click();
     await answer(page, key, true);
-    expect((await state(page)).leitner['row-03']).toEqual({ box: 3, due: Date.parse('2026-11-02T00:00:00-08:00') });
+    expect((await state(page)).leitner['row-03']).toEqual({ box: 3, due: Date.parse('2026-11-02T04:00:00-08:00') });
   });
 });
 
@@ -327,4 +327,16 @@ test.describe('flashcards on a touch screen', () => {
     await page.touchscreen.tap(x, y);
     await expect(card).not.toHaveClass(/is-flipped/);
   });
+});
+
+test('the nav badge does not change during a simulation, only after it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/pruefung/');
+  await page.getByRole('button', { name: /Simulation starten/ }).click();
+  const badge = page.locator('.due-badge').first();
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press(String((i % 3) + 1));
+    await page.keyboard.press('Enter');
+    await expect(badge).toBeHidden();
+  }
 });

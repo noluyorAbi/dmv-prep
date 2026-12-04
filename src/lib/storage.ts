@@ -243,13 +243,17 @@ export function todayKey(d = new Date()): string {
   return `${y}-${m}-${day}`;
 }
 
-/** Local midnight `days` calendar days after the day of `ts`. Built from date parts, so a DST day still counts as one day. */
+/** A learning day starts at 04:00 local time, so a session that runs past midnight still counts as one day. */
+export const DAY_START_HOUR = 4;
+
+/** Start (04:00 local) of the learning day `days` days after the one containing `ts`. Built from date parts, so a DST day still counts as one day. */
 export function dayStart(ts: number, days = 0): number {
   const d = new Date(ts);
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days).getTime();
+  if (d.getHours() < DAY_START_HOUR) d.setDate(d.getDate() - 1);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days, DAY_START_HOUR).getTime();
 }
 
-/** A card is due for the whole local calendar day of its due timestamp, and after it. */
+/** A card is due for the whole learning day of its due timestamp, and after it. */
 export function isDue(card: Card, now = Date.now()): boolean {
   return card.due < dayStart(now, 1);
 }
