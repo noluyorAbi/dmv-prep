@@ -14,7 +14,8 @@ test('topic practice gives instant feedback and records the answer', async ({ pa
   await expect(page.locator('.fb__ref')).toContainText('Section');
   const s = await state(page);
   expect(Object.keys(s.q)).toHaveLength(1);
-  await page.getByRole('button', { name: /Weiter|Fertig/ }).click();
+  // anchored: an option can contain "Weiter" too ("Weiterfahren")
+  await page.getByRole('button', { name: /^(Weiter|Fertig)$/ }).click();
   await expect(page.locator('.qcard .opt').first()).toBeEnabled();
 });
 
@@ -57,7 +58,7 @@ test('wrong answers land in the Leitner review and persist across reloads', asyn
     await page.locator('.qcard .opt').first().click();
     const wrong = await page.locator('.opt.is-wrong').count();
     if (wrong) break;
-    await page.getByRole('button', { name: /Weiter|Fertig/ }).click();
+    await page.getByRole('button', { name: /^(Weiter|Fertig)$/ }).click();
   }
   const s = await state(page);
   const due = Object.keys(s.leitner).length;
