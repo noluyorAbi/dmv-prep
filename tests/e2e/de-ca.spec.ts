@@ -126,3 +126,15 @@ test('card filter: singular count, notice stays during the round, summary offers
   await page.getByRole('button', { name: /^(Weiter|Fertig|Auswertung)/ }).click();
   await expect(page.getByRole('link', { name: /^Alle \d+ Fragen$/ }).last()).toBeVisible();
 });
+
+test('explainer falls back to the mp4 (H.264) file when webm cannot be used', async ({ page }) => {
+  await page.route(/\/media\/[a-z-]+\.webm$/, (route) => route.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/deutschland-kalifornien/');
+  const fig = page.locator('#schulbus figure.explainer');
+  await fig.scrollIntoViewIfNeeded();
+  const video = fig.locator('video');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.readyState >= 2)).toBe(true);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.currentSrc)).toMatch(/\/media\/school-bus\.mp4$/);
+  await expect(fig.locator('[data-toggle]')).toBeVisible();
+});

@@ -123,7 +123,7 @@ export const GERMAN: Source[] = [
     title: 'Straßenverkehrs-Ordnung (StVO)',
     url: 'https://www.gesetze-im-internet.de/stvo_2013/',
     edition: 'abgerufen 4.12.2026',
-    use: 'Deutsche Seite der Vergleichskarten: §§ 3, 5, 7, 8, 9, 11, 12, 16, 17, 18, 20, 21, 23, 25, 26, 37, 38 und Anlage 2 (Zeichen 206, 237, 245).',
+    use: 'Deutsche Seite der Vergleichskarten: §§ 3, 5, 7, 8, 9, 11, 12, 16, 17, 18, 20, 21, 23, 25, 26, 37, 38, 39 und Anlage 2 (Zeichen 206, 237, 245, 272, 295).',
   },
   {
     title: 'Straßenverkehrsgesetz (StVG), §§ 24a und 24c',

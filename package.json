@@ -1,7 +1,7 @@
 {
   "name": "dmv-prep",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Kostenlose Lernhilfe für den California DMV Knowledge Test und die Fahrprüfung, auf Deutsch mit englischen Originalbegriffen.",
   "license": "MIT",

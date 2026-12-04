@@ -45,7 +45,7 @@ older dated PDFs.
 
 | Source | Retrieved | Used for |
 |---|---|---|
-| [Straßenverkehrs-Ordnung (StVO)](https://www.gesetze-im-internet.de/stvo_2013/) | 2026-12-04 | German side of the comparison cards: §§ 3, 5, 7, 8, 9, 11, 12, 16, 17, 18, 20, 21, 23, 25, 26, 37, 38 and Anlage 2 (signs 206, 237, 245). |
+| [Straßenverkehrs-Ordnung (StVO)](https://www.gesetze-im-internet.de/stvo_2013/) | 2026-12-04 | German side of the comparison cards: §§ 3, 5, 7, 8, 9, 11, 12, 16, 17, 18, 20, 21, 23, 25, 26, 37, 38, 39 and Anlage 2 (signs 206, 237, 245, 272, 295). |
 | [Straßenverkehrsgesetz (StVG)](https://www.gesetze-im-internet.de/stvg/) | 2026-12-04 | § 24a (0.5 per mille) and § 24c (zero alcohol during probation and under 21). |
 
 Every statement on both sides of a card has a verbatim evidence quote (statute or handbook), checked mechanically.
