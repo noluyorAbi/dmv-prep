@@ -10,13 +10,13 @@ const total = BANK.length;
 <Base
   rawTitle
   title="DMV Prep Kalifornien: Knowledge Test auf Deutsch üben"
-  description={`California DMV Knowledge Test auf Deutsch üben: ${total} englische Prüfungsfragen mit Übersetzung und Erklärung, Simulation, Karteikarten, REAL ID und Fahrprüfung.`}
+  description={`California DMV Knowledge Test auf Deutsch üben: ${total} englische Übungsfragen mit Übersetzung und Erklärung, Simulation, Karteikarten, REAL ID und Fahrprüfung.`}
 >
   <section class="hero">
     <p class="eyebrow">California DMV<span class="dot" aria-hidden="true"></span>Class C<span class="dot" aria-hidden="true"></span>Erstantrag</p>
     <h1>Den Knowledge Test beim <span class="hl">ersten Versuch</span> bestehen.</h1>
     <p class="lead">
-      {total} Prüfungsfragen auf Englisch, so wie sie im DMV-Büro gestellt werden, mit deutscher Übersetzung,
+      {total} Übungsfragen auf Englisch im Stil des DMV-Tests, mit deutscher Übersetzung,
       Erklärung und Verweis auf das offizielle California Driver's Handbook.
     </p>
     <div class="hero__cta">
@@ -86,7 +86,7 @@ const total = BANK.length;
         <span class="mode__icon"><Icon name="cards" /></span>
         <span class="mode__body">
           <span class="mode__title">Karteikarten</span>
-          <span class="mode__text">Schilder und die Zahlen, die im Test vorkommen: Fuß, mph, Tage, Promille.</span>
+          <span class="mode__text">Schilder und die Zahlen, die im Test vorkommen: Fuß, mph, Tage, Blutalkohol.</span>
         </span>
       </a>
     </div>
@@ -101,7 +101,7 @@ const total = BANK.length;
       </div>
       <div class="fact card">
         <p class="fact__num num">{EXAM.passPercent}%</p>
-        <p class="fact__text">Bestehensgrenze laut DMV. Die Simulation verlangt {EXAM.adult.pass} von {EXAM.adult.questions} richtig, also etwas mehr.</p>
+        <p class="fact__text">Bestehensgrenze laut DMV. Ein DMV-Bericht nennt höchstens 6 Fehler, also {EXAM.adult.pass} von {EXAM.adult.questions} richtig. So zählt auch die Simulation.</p>
       </div>
       <div class="fact card">
         <p class="fact__num num">3</p>
@@ -113,7 +113,7 @@ const total = BANK.length;
       </div>
     </div>
     <p class="small muted facts__note">
-      Quellen: DMV-Seite Learner's Permits (80 %), DMV-Forschungsberichte zum Class-C-Test (36 bzw. 46 Fragen), Handbuch Section 3. Details unter <a href="/quellen/">Quellen</a>.
+      Quellen: DMV-Seite Learner's Permits (80 %), DMV-Forschungsberichte zum Class-C-Test von 1998 bis 2006 (36 bzw. 46 Fragen, höchstens 6 bzw. 8 Fehler), Handbuch Section 3. Details unter <a href="/quellen/">Quellen</a>.
     </p>
   </section>
 
@@ -138,7 +138,7 @@ const total = BANK.length;
         <span class="path__num" aria-hidden="true">3</span>
         <div>
           <h3>Fahrprüfung (Behind-the-Wheel)</h3>
-          <p>Mit ausländischem Führerschein Pflicht. Eigener Termin, eigenes Auto, Begleitperson für Hin- und Rückweg.</p>
+          <p>Mit ausländischem Führerschein Pflicht. Eigener Termin, ein verkehrssicheres Auto (auch geliehen oder gemietet), Begleitperson für Hin- und Rückweg.</p>
         </div>
       </li>
     </ol>

@@ -14,7 +14,7 @@ import '../styles/quiz.css';
     <header class="th">
       <p class="eyebrow">Prüfung</p>
       <h1>Prüfungssimulation</h1>
-      <p class="lead">Wie im DMV-Büro: Fragen aus allen Themen, keine Lösungen zwischendurch. Am Ende siehst du dein Ergebnis, deine Schwächen und jede falsche Antwort mit Erklärung.</p>
+      <p class="lead">Fragen aus allen Themen, keine Lösungen zwischendurch. Am Ende siehst du dein Ergebnis, deine Schwächen und jede falsche Antwort mit Erklärung.</p>
     </header>
 
     <form class="setup card card--pad-lg" data-setup>
@@ -50,8 +50,8 @@ import '../styles/quiz.css';
       </div>
 
       <p class="callout small">
-        Offiziell gilt eine Bestehensgrenze von <strong>{EXAM.passPercent} %</strong>. Die Simulation ist mit {EXAM.adult.pass} von {EXAM.adult.questions} etwas strenger.
-        Tipp: Übe am Ende ohne Übersetzung, der echte Test ist auf Englisch.
+        Der DMV nennt eine Bestehensgrenze von <strong>{EXAM.passPercent} %</strong>. Ein DMV-Bericht zum Test für Erwachsene nennt höchstens 6 Fehler, also {EXAM.adult.pass} von {EXAM.adult.questions} richtig. Genau so zählt die Simulation.
+        Tipp: Übe am Ende ohne Übersetzung. Der Test wird in mehreren Sprachen angeboten; machst du ihn auf Englisch, musst du die Begriffe aus dem Handbuch sicher erkennen.
       </p>
 
       <button type="submit" class="btn btn--primary btn--block">Simulation starten <Icon name="right" /></button>

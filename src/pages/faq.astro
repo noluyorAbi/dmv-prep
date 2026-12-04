@@ -5,7 +5,7 @@ import { EXAM } from '../data/exam';
 const faqs: { q: string; a: string }[] = [
   {
     q: 'Wie viele Fragen hat der Wissenstest und wie viele muss ich richtig haben?',
-    a: `Der DMV gibt als Bestehensgrenze <strong>${EXAM.passPercent} %</strong> an. Laut DMV-Forschungsberichten zum Class-C-Test bekommen Erstantragsteller ab 18 Jahren <strong>${EXAM.adult.questions} Fragen</strong>, unter 18 sind es ${EXAM.minor.questions}. Die Simulation hier verlangt ${EXAM.adult.pass} von ${EXAM.adult.questions} richtig, etwas mehr als 80 %, damit du sicher über der Grenze liegst.`,
+    a: `Der DMV gibt als Bestehensgrenze <strong>${EXAM.passPercent} %</strong> an. Laut DMV-Forschungsberichten zum Class-C-Test bekommen Erstantragsteller ab 18 Jahren <strong>${EXAM.adult.questions} Fragen</strong>, unter 18 sind es ${EXAM.minor.questions}. Derselbe Bericht von 2006 nennt als Bestehensstandard höchstens 6 Fehler, also ${EXAM.adult.pass} von ${EXAM.adult.questions} richtig. Genau so zählt die Simulation hier. Die aktuellen DMV-Seiten nennen keine Fragenzahl.`,
   },
   {
     q: 'Brauche ich mit meinem deutschen Führerschein wirklich beide Tests?',
@@ -13,7 +13,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Darf ich bis dahin mit dem deutschen Führerschein fahren?',
-    a: 'Laut DMV-Merkblatt FFDL 5 dürfen Besucher ab 18 Jahren mit gültigem Führerschein ihres Heimatlandes in Kalifornien fahren. Wer zum Einwohner (resident) wird, muss innerhalb von 10 Tagen einen kalifornischen Führerschein beantragen. Ob das auf dich zutrifft, hängt von deiner Situation ab. Im Zweifel beim DMV nachfragen.',
+    a: 'Laut DMV-Merkblatt FFDL 5 (2020) dürfen Besucher ab 18 Jahren mit gültigem Führerschein ihres Heimatlandes in Kalifornien fahren, solange dieser gültig ist. Wer zum Einwohner (resident) wird, muss innerhalb von 10 Tagen einen kalifornischen Führerschein haben, nicht nur beantragen. Als Einwohner gilt laut FFDL 5 zum Beispiel, wer in Kalifornien wählt oder Studiengebühren für Einwohner zahlt. Ob das auf dich zutrifft, hängt von deiner Situation ab. Im Zweifel beim DMV nachfragen.',
   },
   {
     q: 'In welcher Sprache wird getestet?',
@@ -25,7 +25,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Was kostet der Führerschein?',
-    a: 'Der Antrag für einen Class-C-Führerschein (Erstantrag) kostet laut DMV-Gebührentabelle <strong>$46</strong>. Er ist 12 Monate gültig. Eine wiederholte Fahrprüfung kostet laut Gebührentabelle $9 (eine ältere DMV-Seite nennt $7). Kartenzahlung kostet eine kleine, nicht erstattbare Servicegebühr.',
+    a: 'Der Antrag für einen Class-C-Führerschein (Erstantrag) kostet laut DMV-Gebührentabelle <strong>$46</strong>. Er ist 12 Monate gültig. Eine wiederholte Fahrprüfung kostet laut Gebührentabelle $9 (die DMV-Seite Driver’s Licenses nennt noch $7). Kartenzahlung kostet im Büro 2,1 % nicht erstattbare Servicegebühr.',
   },
   {
     q: 'Wie lange gilt mein Führerschein mit J-1 Visum?',
@@ -37,7 +37,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Bis wann kann ich im Büro den Test machen?',
-    a: 'Wissenstests beginnen nur bis 4:30 p.m. Komm also nicht zu spät am Tag.',
+    a: 'Ein Wissenstest muss vor 4:30 p.m. beginnen. Komm also nicht zu spät am Tag.',
   },
   {
     q: 'Wie aktuell sind die Fragen?',

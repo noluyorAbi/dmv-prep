@@ -83,7 +83,7 @@ export const SIGNS: readonly Sign[] = [
   {
     id: 'no-turn-on-red', en: 'NO TURN ON RED', de: 'Kein Abbiegen bei Rot',
     shape: 'Weißes Rechteck mit schwarzer Schrift (Vorschriftzeichen)',
-    meaning: 'Rechtsabbiegen bei roter Ampel ist hier nicht erlaubt. Ohne dieses Schild darfst du nach vollständigem Halt bei Rot rechts abbiegen.',
+    meaning: 'Abbiegen bei Rot ist hier verboten. Ohne dieses Schild darfst du bei rotem Licht nach vollständigem Halt rechts abbiegen, wenn Fußgänger und Verkehr frei sind, bei rotem Pfeil aber nie.',
     ref: 'Section 6: Right Turn Against a Red Light',
   },
   {
@@ -184,7 +184,7 @@ export const SIGNS: readonly Sign[] = [
   },
   {
     id: 'hov-lane', en: 'CARPOOL LANE', de: 'Fahrgemeinschaftsspur (HOV)',
-    shape: 'Weißes Schild mit schwarzer Raute (diamond)',
+    shape: 'Weißes Schild, oben schwarzes Feld mit weißer Raute (diamond), darunter schwarze Schrift',
     meaning: 'Spur für Fahrgemeinschaften (HOV). Schilder nennen die Mindestzahl an Personen und die Uhrzeiten. Die Fahrbahn trägt eine Raute und die Worte Carpool Lane.',
     ref: 'Section 6: Carpool/High-Occupancy Vehicle (HOV) Lanes',
   },

@@ -56,12 +56,12 @@ export const PAGES: Source[] = [
   {
     title: 'Licensing Fees',
     url: 'https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/licensing-fees/',
-    use: 'Gebühr Class C Erstantrag $46, Wiederholung Fahrprüfung $9.',
+    use: 'Gebühr Class C Erstantrag $46, Wiederholung Fahrprüfung $9, Servicegebühr bei Kartenzahlung 2,1 % im Büro und 1,95 % online.',
   },
   {
     title: 'Payments and Refunds',
     url: 'https://www.dmv.ca.gov/portal/customer-service/payments-refunds/',
-    use: 'Servicegebühr bei Kartenzahlung (2,1 % für Digital Wallets).',
+    use: 'Servicegebühr bei Kartenzahlung ist nicht erstattbar.',
   },
   {
     title: 'Driver’s License / ID Card Application (eDL 44)',
@@ -71,7 +71,7 @@ export const PAGES: Source[] = [
   {
     title: 'REAL ID und What Is REAL ID?',
     url: 'https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/real-id/what-is-real-id/',
-    use: 'Kennzeichnung, Pflicht seit 7. Mai 2025, ein Identitätsdokument, zwei Wohnsitznachweise, SSN im Antrag.',
+    use: 'Kennzeichnung, seit 7. Mai 2025 für Inlandsflüge und gesicherte Bundesgebäude nötig (oder z. B. Reisepass), sonst optional, ein Identitätsdokument, zwei Wohnsitznachweise, SSN im Antrag.',
   },
   {
     title: 'REAL ID Checklist',
@@ -95,7 +95,7 @@ export const DATED: Source[] = [
     title: 'Fast Facts FFDL 5: Requirements for a California Driver License',
     url: 'https://www.dmv.ca.gov/portal/file/fast-facts-5-requirements-for-a-california-drivers-license/',
     edition: 'REV. 6/2020',
-    use: 'Ablauf im Büro, Touchscreen-Test in mehreren Sprachen, 10-Tage-Regel für neue Einwohner, SSN-Nachweis für REAL ID.',
+    use: 'Ablauf im Büro, Touchscreen-Test in mehreren Sprachen, 10-Tage-Regel für neue Einwohner, damals SSN-Nachweis für REAL ID.',
   },
   {
     title: 'Residency Documents List',
@@ -107,7 +107,7 @@ export const DATED: Source[] = [
     title: 'Evaluation of the Class C Driver License Written Knowledge Tests (RSS-06-221)',
     url: 'https://www.dmv.ca.gov/portal/file/evaluation-of-the-class-c-driver-license-written-knowledge-tests/',
     edition: 'Dezember 2006',
-    use: 'Testlänge: 36 Fragen ab 18 Jahren (DL 5), 46 Fragen unter 18 (DL 5T).',
+    use: 'Testlänge: 36 Fragen ab 18 Jahren (DL 5), 46 Fragen unter 18 (DL 5T); damals geltender Bestehensstandard höchstens 6 Fehler (DL 5) bzw. 8 Fehler (DL 5T).',
   },
   {
     title: 'Evaluation of the Class C Driver License Written Knowledge Tests (Masten)',
@@ -119,9 +119,9 @@ export const DATED: Source[] = [
 
 export const NOTES: string[] = [
   'Rangfolge bei Widersprüchen: Handbuch (6/2025) vor aktuellen dmv.ca.gov-Seiten vor älteren PDFs.',
-  'Testlänge: Auf den aktuellen DMV-Seiten steht nur die Bestehensgrenze von 80 %. Die Anzahl von 36 Fragen für Erwachsene stammt aus DMV-Forschungsberichten. Die Simulation verlangt 30 von 36 (83 %), um sicher über 80 % zu liegen.',
+  'Testlänge und Grenze: Auf den aktuellen DMV-Seiten steht nur die Bestehensgrenze von 80 %. 36 Fragen für Erwachsene (unter 18: 46) und höchstens 6 Fehler (unter 18: 8) stammen aus dem DMV-Bericht RSS-06-221 von 2006. Die Simulation verlangt deshalb 30 von 36, die Langform 38 von 46.',
   'Wiederholungsgebühr der Fahrprüfung: Die Gebührentabelle nennt $9, die Seite Driver’s Licenses noch $7. Angezeigt werden beide.',
-  'SSN: FFDL 5 (2020) verlangt für REAL ID einen Nachweis der SSN, die aktuellen REAL ID Seiten nur die Angabe der Nummer. Empfehlung: Karte mitnehmen.',
+  'SSN: FFDL 5 (2020) verlangte für REAL ID einen Nachweis der SSN; die aktuelle Übersicht DL 1010 E sagt „Card not required“ und „exceptions may apply“. Empfehlung trotzdem: Karte mitnehmen.',
   'DS-2019: steht nicht in der Liste der Identitätsdokumente, wird für J-1 aber als Statusnachweis zum Mitnehmen empfohlen.',
   'Nicht übernommen, weil im aktuellen Handbuch nicht belegt: eine „200 Fuß“-Regel für Schulbusse. Korrigiert: Fernlicht wird innerhalb von 500 Fuß vor Gegenverkehr abgeblendet (300 Fuß hinter einem Fahrzeug); 1.000 Fuß ist die Sichtweite, ab der Licht Pflicht ist.',
   'Die Verkehrszeichen sind eigene, vereinfachte Zeichnungen nach den Beschreibungen im Handbuch und dem US-Standard (MUTCD), keine Kopien.',

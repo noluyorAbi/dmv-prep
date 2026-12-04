@@ -15,7 +15,7 @@
 
 <br>
 
-**[dmv.adatepe.dev](https://dmv.adatepe.dev)** hilft dir, den California DMV Knowledge Test (Class C) beim ersten Versuch zu bestehen. Jede Frage steht auf Englisch, so wie sie im DMV-Büro gestellt wird. Darunter stehen die deutsche Übersetzung, eine kurze Erklärung und der Abschnitt im offiziellen California Driver's Handbook, aus dem die Antwort stammt.
+**[dmv.adatepe.dev](https://dmv.adatepe.dev)** hilft dir, den California DMV Knowledge Test (Class C) beim ersten Versuch zu bestehen. Jede Frage steht auf Englisch im Wortlaut des Handbuchs (eigene Übungsfragen, keine echten Prüfungsfragen). Darunter stehen die deutsche Übersetzung, eine kurze Erklärung und der Abschnitt im offiziellen California Driver's Handbook, aus dem die Antwort stammt.
 
 Gebaut für Erwachsene, die in Kalifornien zum ersten Mal einen Führerschein beantragen, etwa mit deutschem Führerschein und J-1 Visum. Für sie sind Wissenstest und Fahrprüfung Pflicht.
 
@@ -23,10 +23,10 @@ Gebaut für Erwachsene, die in Kalifornien zum ersten Mal einen Führerschein be
 
 | Bereich | Was er macht |
 |---|---|
-| Lernen nach Thema | 208 Fragen in 20 Themen, von Vorfahrt und Schildern bis Alkohol und Versicherung. Nach jeder Antwort siehst du sofort die Lösung mit Erklärung. |
+| Lernen nach Thema | Über 200 Fragen in 20 Themen, von Vorfahrt und Schildern bis Alkohol und Versicherung. Nach jeder Antwort siehst du sofort die Lösung mit Erklärung. |
 | Prüfungssimulation | 36 Fragen aus allen Themen, bestanden ab 30 richtigen. Zwischendurch gibt es keine Lösungen, am Ende eine Auswertung pro Thema und alle Fehler mit Erklärung. Langform mit 46 Fragen optional. |
 | Fehler wiederholen | Falsche Antworten kommen in Leitner-Boxen und kehren nach 1, 2, 4 und 7 Tagen zurück, bis sie sitzen. |
-| Karteikarten | Die Zahlen, die im Test vorkommen (Fuß, mph, Tage, Promille, Punkte), und 25 Verkehrszeichen als eigene SVG-Zeichnungen. |
+| Karteikarten | Die Zahlen, die im Test vorkommen (Fuß, mph, Tage, Blutalkohol in Prozent, Punkte), und 25 Verkehrszeichen als eigene SVG-Zeichnungen. |
 | Fortschritt | Trefferquote pro Thema, Lernserie, Verlauf der Simulationen, Export und Import. |
 | Fahrprüfung | Pre-Drive Safety Check mit allen 17 Punkten, Bewertung, Critical Driving Errors und typische Stolperfallen. |
 | REAL ID mit J-1 | Dokumenten-Checkliste (Pass, I-94, DS-2019, SSN, zwei Wohnsitznachweise), Gebühr, Gültigkeit. |
@@ -37,12 +37,12 @@ Alles läuft im Browser. Es gibt kein Konto, kein Tracking und keine Cookies. De
 ## Wie die Inhalte geprüft wurden
 
 - Grundlage ist das **California Driver's Handbook, DL 600 (REV. 6/2025)**, ergänzt durch die aktuellen Seiten auf dmv.ca.gov. Stand der Prüfung: 3. Dezember 2026.
-- Für jede Frage gibt es ein wörtliches Zitat aus dem Handbuch, das die richtige Antwort belegt. Ein Skript prüft, dass jedes Zitat wirklich im Handbuchtext steht.
+- Für jede Frage gibt es ein wörtliches Zitat aus dem Handbuch, das die richtige Antwort belegt. Ein Skript prüft, dass jedes Zitat wirklich im Handbuchtext steht. Zitate und Skript liegen nicht im öffentlichen Repo, weil sie längere Handbuchpassagen enthalten.
 - Danach haben unabhängige Prüfer jede Frage ohne Lösung aus dem Handbuch beantwortet und mit dem Schlüssel verglichen.
 - Zahlen, die sich nicht belegen ließen, wurden weggelassen. Abweichungen zwischen DMV-Seiten stehen in [docs/SOURCES.md](https://github.com/noluyorAbi/dmv-prep/blob/main/docs/SOURCES.md).
 - Die Fragen sind eigene Formulierungen, keine Kopien echter Prüfungsfragen.
 
-**Zur Testlänge:** Auf dmv.ca.gov steht als Bestehensgrenze 80 %. Dass Erwachsene 36 Fragen bekommen (unter 18: 46), stammt aus Forschungsberichten des DMV. Die Simulation verlangt 30 von 36, also etwas mehr als 80 %.
+**Zur Testlänge:** Auf dmv.ca.gov steht als Bestehensgrenze 80 %. Dass Erwachsene 36 Fragen bekommen (unter 18: 46), stammt aus einem Forschungsbericht des DMV von 2006. Derselbe Bericht nennt als Bestehensstandard höchstens 6 Fehler, also 30 von 36 richtig. So zählt auch die Simulation.
 
 ## Lokal starten
 
@@ -81,7 +81,7 @@ Technik: [Astro 7](https://astro.build) mit statischer Ausgabe, etwas TypeScript
 
 ## English summary
 
-A free, static study site for the California DMV Class C knowledge test, aimed at German speakers. Every question is shown in English as the DMV phrases it, with a German translation, an explanation and the handbook section it comes from. It has topic practice, a 36-question exam simulation (pass at 30), Leitner spaced repetition for wrong answers, flashcards for the numbers and signs, a behind-the-wheel test guide, and a REAL ID document checklist for J-1 visa holders. All content was checked against the California Driver's Handbook (DL 600, REV. 6/2025) and dmv.ca.gov on 2026-12-03. Progress stays in the browser's localStorage.
+A free, static study site for the California DMV Class C knowledge test, aimed at German speakers. Every question is an original practice question in English, worded after the handbook, with a German translation, an explanation and the handbook section it comes from. It has topic practice, a 36-question exam simulation (pass at 30), Leitner spaced repetition for wrong answers, flashcards for the numbers and signs, a behind-the-wheel test guide, and a REAL ID document checklist for J-1 visa holders. All content was checked against the California Driver's Handbook (DL 600, REV. 6/2025) and dmv.ca.gov on 2026-12-03. Progress stays in the browser's localStorage.
 
 ## Haftungsausschluss
 

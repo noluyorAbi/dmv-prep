@@ -106,7 +106,7 @@ const ART: Record<SignId, { vb: string; body: string }> = {
     vb: '0 0 120 120',
     body:
       `<g transform="rotate(-45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(30, 65, 12, INK, 'RAIL', 'letter-spacing="1"')}${txt(90, 65, 12, INK, 'ROAD', 'letter-spacing="1"')}</g>` +
-      `<g transform="rotate(45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(30, 65, 12, INK, 'CROS', 'letter-spacing="1"')}${txt(90, 65, 12, INK, 'SING', 'letter-spacing="1"')}</g>`,
+      `<g transform="rotate(45 60 60)"><rect x="4" y="49" width="112" height="22" rx="3" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${txt(28, 65, 12, INK, 'CROSS', 'letter-spacing="1"')}${txt(92, 65, 12, INK, 'ING', 'letter-spacing="1"')}</g>`,
   },
   school: {
     vb: '0 0 100 100',
@@ -207,10 +207,10 @@ const ART: Record<SignId, { vb: string; body: string }> = {
     body: plate(
       90,
       110,
-      `<path d="M45 10 61 26 45 42 29 26Z" fill="${INK}"/><path d="M45 17 54 26 45 35 36 26Z" fill="${WHITE}"/>` +
-        txt(45, 60, 13, INK, 'CARPOOL') +
-        txt(45, 76, 13, INK, 'LANE') +
-        txt(45, 96, 10.5, INK, '2+ PERSONS'),
+      `<path d="M7.5 1.5h75a6 6 0 0 1 6 6V46H1.5V7.5a6 6 0 0 1 6-6Z" fill="${INK}"/><path d="M45 9 59 26 45 43 31 26Z" fill="none" stroke="${WHITE}" stroke-width="3.5" stroke-linejoin="round"/>` +
+        txt(45, 64, 13, INK, 'CARPOOL') +
+        txt(45, 80, 13, INK, 'LANE') +
+        txt(45, 99, 10.5, INK, '2+ PERSONS'),
     ),
   },
   'disabled-parking': {

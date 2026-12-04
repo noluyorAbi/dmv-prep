@@ -23,10 +23,10 @@ older dated PDFs.
 | [Driver's Licenses](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/driver-licenses-dl/) | Process for holders of a license from another country (knowledge test plus drive test), three attempts, accompanying driver to and from the drive test, temporary license. |
 | [Learner's Permits](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/learners-permits/) | Knowledge test passing score 80 %, no tests after 4:30 p.m., insurance minimums. |
 | [Knowledge and Drive Tests Preparation](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/preparing-for-knowledge-and-drive-tests/) | Answer format (one correct, two clearly wrong), structure of the drive test. |
-| [Licensing Fees](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/licensing-fees/) | Class C original application $46, behind-the-wheel retest $9. |
-| [Payments and Refunds](https://www.dmv.ca.gov/portal/customer-service/payments-refunds/) | Card payments carry a non-refundable processor service fee; digital wallet transactions 2.1 %. |
+| [Licensing Fees](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/licensing-fees/) | Class C original application $46, behind-the-wheel retest $9, card service fee 2.1 % in the office and 1.95 % online (credit, debit and digital wallets). |
+| [Payments and Refunds](https://www.dmv.ca.gov/portal/customer-service/payments-refunds/) | Card service fees are non-refundable. |
 | [Driver's License / ID Card Application (eDL 44)](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/dl-id-online-app-edl-44/) | Online application: account with two-factor authentication, about 9 minutes, stored up to one year, confirmation number by email, REAL ID document upload. |
-| [What Is REAL ID?](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/real-id/what-is-real-id/) | Golden bear and star, required since May 7, 2025, one identity document, two residency documents, SSN on the application. |
+| [What Is REAL ID?](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/real-id/what-is-real-id/) | Golden bear and star, optional but needed (or a passport) for domestic flights and secure federal facilities since May 7, 2025, one identity document, two residency documents, SSN on the application. |
 | [REAL ID Checklist](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/real-id/real-id-checklist/) | Identity document for non-citizens: foreign passport with valid U.S. visa and approved I-94. |
 | [REAL ID Info: Non-U.S. Citizens](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/real-id/what-is-real-id/real-id-info-non-u-s-citizens/) | Residency document list, card expires with the legal presence document. |
 | [Limited Term for Legal Presence](https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/limited-term-for-legal-presence/) | Legal presence document valid 30 days to apply, 60 days to receive the card; USCIS verification; limited term. |
@@ -36,19 +36,20 @@ older dated PDFs.
 
 | Document | Edition | Used for |
 |---|---|---|
-| [Fast Facts FFDL 5](https://www.dmv.ca.gov/portal/file/fast-facts-5-requirements-for-a-california-drivers-license/) | REV. 6/2020 | Office process, touchscreen test in a variety of languages, new residents must get a CA license within 10 days, proof of SSN for REAL ID. |
+| [Fast Facts FFDL 5](https://www.dmv.ca.gov/portal/file/fast-facts-5-requirements-for-a-california-drivers-license/) | REV. 6/2020 | Office process, touchscreen test in a variety of languages, new residents must get a CA license within 10 days, proof of SSN for REAL ID (then; see SSN below). |
 | [Residency Documents List](https://www.dmv.ca.gov/portal/file/residency-documents-list-pdf/) | NOV 2017 | Photocopies and computer-generated documents accepted for residency. |
-| [Evaluation of the Class C Driver License Written Knowledge Tests, RSS-06-221](https://www.dmv.ca.gov/portal/file/evaluation-of-the-class-c-driver-license-written-knowledge-tests/) | December 2006 | Test length: 36 questions for applicants 18 and older (DL 5), 46 for applicants under 18 (DL 5T). |
+| [Evaluation of the Class C Driver License Written Knowledge Tests, RSS-06-221](https://www.dmv.ca.gov/portal/file/evaluation-of-the-class-c-driver-license-written-knowledge-tests/) | December 2006 | Test length: 36 questions for applicants 18 and older (DL 5), 46 for applicants under 18 (DL 5T); passing standard then in force: at most 6 errors (DL 5) and 8 errors (DL 5T). |
 | [Evaluation of the Class C Driver License Written Knowledge Tests (Masten)](https://www.dmv.ca.gov/portal/file/evaluation-of-the-class-c-driver-license-written-knowledge-tests-2/) | March 1999 | Confirms the 36 / 46 question format. |
 
 ## Discrepancies and decisions
 
-- **Test length.** Current dmv.ca.gov pages only state the 80 % passing score. The 36-question adult format comes
-  from DMV research reports. The exam simulation therefore uses 36 questions and requires 30 correct (83 %), which is
-  at or above the official 80 %. A 46/38 long mode (the under-18 format) is offered for extra practice.
+- **Test length and cut.** Current dmv.ca.gov pages only state the 80 % passing score. The 36-question adult format
+  and the cut of at most 6 errors (46 questions and 8 errors under 18) come from RSS-06-221 (2006). The simulation
+  therefore requires 30 of 36 and the long mode 38 of 46, exactly the 2006 cuts. Do not count on 29 of 36 passing.
 - **Drive retest fee.** Licensing Fees says $9, the Driver's Licenses page still says $7. The site shows both.
-- **SSN for REAL ID.** FFDL 5 (2020) asks for proof of SSN; the current REAL ID pages only ask for the number on the
-  application. The site recommends bringing the card.
+- **SSN for REAL ID.** FFDL 5 (2020) asked for proof of SSN; the current overview DL 1010 E says the card is not
+  required and exceptions may apply (applicants who are legally present but ineligible for an SSN are exempt). The site
+  still recommends bringing the card.
 - **DS-2019.** Not on the identity document list (which names a foreign passport with valid U.S. visa and approved
   I-94). The site lists it as recommended for J-1 holders, not as required.
 - **Knowledge test cut-off time.** Most pages say tests are not given after 4:30 p.m.; the Driver's Licenses page says
@@ -64,4 +65,4 @@ older dated PDFs.
 
 - Practice questions are original wording based on the handbook, not copies of real test items or DMV sample tests.
   Each question has a private evidence quote that was checked mechanically against the handbook text.
-- Road sign artwork is drawn from scratch (simplified, following the handbook descriptions and MUTCD conventions).
+- Road sign artwork is drawn from scratch (simplified, following the handbook images and MUTCD conventions).
