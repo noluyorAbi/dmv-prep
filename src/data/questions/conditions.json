@@ -7,13 +7,25 @@
       "de": "Auf einer vereisten Straße gerät dein Fahrzeug ins Rutschen. Du hast nicht gebremst. Was tust du?"
     },
     "options": [
-      { "en": "Slowly take your foot off the accelerator and steer in the direction of the skid", "de": "Langsam den Fuß vom Gas nehmen und in die Richtung lenken, in die das Fahrzeug rutscht" },
-      { "en": "Brake firmly and steer away from the direction of the skid", "de": "Fest bremsen und gegen die Rutschrichtung lenken" },
-      { "en": "Press the accelerator so your tires grip again", "de": "Gas geben, damit die Reifen wieder greifen" }
+      {
+        "en": "Slowly take your foot off the accelerator and steer in the direction of the skid",
+        "de": "Langsam den Fuß vom Gas nehmen und in die Richtung lenken, in die das Fahrzeug rutscht"
+      },
+      {
+        "en": "Brake firmly and steer away from the direction of the skid",
+        "de": "Fest bremsen und gegen die Rutschrichtung lenken"
+      },
+      {
+        "en": "Press the accelerator so your tires grip again",
+        "de": "Gas geben, damit die Reifen wieder greifen"
+      }
     ],
     "answer": 0,
     "explain": "Rutschst du auf glatter Fahrbahn (slippery surface skid): Fuß langsam vom Gas, nicht bremsen und in die Richtung lenken, in die das Fahrzeug rutscht (in the direction of the skid). Versuche außerdem, ein Rad auf trockenen Asphalt zu bringen.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Slippery Surface Skids" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Slippery Surface Skids"
+    }
   },
   {
     "id": "cnd-02",
@@ -23,13 +35,25 @@
       "de": "Du bremst bei hoher Geschwindigkeit zu stark, und die Räder blockieren (locked wheel skid). Dein Fahrzeug hat ein Vier-Rad-Antiblockiersystem (four-wheel ABS). Was tust du?"
     },
     "options": [
-      { "en": "Quickly pump the brake pedal", "de": "Schnell mit dem Bremspedal pumpen" },
-      { "en": "Apply firm pressure on the brake pedal", "de": "Fest auf das Bremspedal drücken" },
-      { "en": "Take your foot off the brake and step on the accelerator", "de": "Den Fuß von der Bremse nehmen und Gas geben" }
+      {
+        "en": "Quickly pump the brake pedal",
+        "de": "Schnell mit dem Bremspedal pumpen"
+      },
+      {
+        "en": "Apply firm pressure on the brake pedal",
+        "de": "Fest auf das Bremspedal drücken"
+      },
+      {
+        "en": "Take your foot off the brake and step on the accelerator",
+        "de": "Den Fuß von der Bremse nehmen und Gas geben"
+      }
     ],
     "answer": 1,
     "explain": "Mit Vier-Rad-ABS (four-wheel ABS) hältst du bei blockierenden Rädern festen Druck auf dem Bremspedal (firm pressure). Pumpen ist die Methode ohne ABS: Dann pumpst du schnell, bis du eine sichere Geschwindigkeit erreichst.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Locked Wheel Skids" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Locked Wheel Skids"
+    }
   },
   {
     "id": "cnd-03",
@@ -39,13 +63,25 @@
       "de": "Nachdem du durch tiefes Wasser gefahren bist, sind deine Bremsen nass. Wie kannst du sie trocknen?"
     },
     "options": [
-      { "en": "Drive faster so the airflow dries them", "de": "Schneller fahren, damit der Fahrtwind sie trocknet" },
-      { "en": "Press only the accelerator and stay off the brake pedal", "de": "Nur Gas geben und nicht auf die Bremse treten" },
-      { "en": "Lightly press the accelerator and the brake pedal at the same time", "de": "Gaspedal und Bremspedal gleichzeitig leicht drücken" }
+      {
+        "en": "Drive faster so the airflow dries them",
+        "de": "Schneller fahren, damit der Fahrtwind sie trocknet"
+      },
+      {
+        "en": "Press only the accelerator and stay off the brake pedal",
+        "de": "Nur Gas geben und nicht auf die Bremse treten"
+      },
+      {
+        "en": "Lightly press the accelerator and the brake pedal at the same time",
+        "de": "Gaspedal und Bremspedal gleichzeitig leicht drücken"
+      }
     ],
     "answer": 2,
     "explain": "Nasse Bremsen trocknest du, indem du Gas- und Bremspedal gleichzeitig leicht drückst, und zwar nur so lange, bis die Bremsen trocken sind. Nach einer überfluteten Straße (flooded road) solltest du außerdem testen, ob deine Bremsen richtig funktionieren.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Locked Wheel Skids" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Locked Wheel Skids"
+    }
   },
   {
     "id": "cnd-04",
@@ -55,13 +91,25 @@
       "de": "Dein Fahrzeug gerät auf nasser Fahrbahn ins Aquaplaning (hydroplaning). Was tust du?"
     },
     "options": [
-      { "en": "Slow down gradually and do not use the brakes", "de": "Allmählich langsamer werden und nicht bremsen" },
-      { "en": "Brake hard to stop as quickly as possible", "de": "Kräftig bremsen, um so schnell wie möglich anzuhalten" },
-      { "en": "Speed up so the tires cut through the water", "de": "Beschleunigen, damit die Reifen durch das Wasser schneiden" }
+      {
+        "en": "Slow down gradually and do not use the brakes",
+        "de": "Allmählich langsamer werden und nicht bremsen"
+      },
+      {
+        "en": "Brake hard to stop as quickly as possible",
+        "de": "Kräftig bremsen, um so schnell wie möglich anzuhalten"
+      },
+      {
+        "en": "Speed up so the tires cut through the water",
+        "de": "Beschleunigen, damit die Reifen durch das Wasser schneiden"
+      }
     ],
     "answer": 0,
     "explain": "Beim Aquaplaning (hydroplaning) verlieren die Reifen jeden Kontakt zur Straße: allmählich langsamer werden und nicht bremsen, denn plötzliches Bremsen kann zum Kontrollverlust führen. Vorbeugen kannst du, indem du langsam fährst, stehendem Wasser ausweichst und langsamer wirst, wenn du Plätschergeräusche (sloshing sounds) von den Reifen hörst.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Hydroplaning" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Hydroplaning"
+    }
   },
   {
     "id": "cnd-05",
@@ -71,13 +119,25 @@
       "de": "Es war wochenlang trocken und heiß, und gerade hat es angefangen zu nieseln. Was tust du?"
     },
     "options": [
-      { "en": "Keep your normal speed until the road is completely wet", "de": "Normal weiterfahren, bis die Straße ganz nass ist" },
-      { "en": "Slow down now, because oil and dust can make the pavement very slippery", "de": "Sofort langsamer fahren, weil Öl und Staub die Fahrbahn sehr glatt machen können" },
-      { "en": "Speed up to get home before the road gets slippery", "de": "Schneller fahren, um zu Hause zu sein, bevor die Straße glatt wird" }
+      {
+        "en": "Keep your normal speed until the road is completely wet",
+        "de": "Normal weiterfahren, bis die Straße ganz nass ist"
+      },
+      {
+        "en": "Slow down now, because oil and dust can make the pavement very slippery",
+        "de": "Sofort langsamer fahren, weil Öl und Staub die Fahrbahn sehr glatt machen können"
+      },
+      {
+        "en": "Speed up to get home before the road gets slippery",
+        "de": "Schneller fahren, um zu Hause zu sein, bevor die Straße glatt wird"
+      }
     ],
     "answer": 1,
     "explain": "Schon beim ersten Anzeichen von Regen, Nieselregen oder Schnee (first sign of rain) solltest du langsamer fahren. Besonders nach einer langen trockenen und heißen Phase ist die Fahrbahn dann sehr glatt, weil Öl und Staub noch nicht weggespült sind.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Slippery Roads" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Slippery Roads"
+    }
   },
   {
     "id": "cnd-06",
@@ -87,13 +147,25 @@
       "de": "An einem kalten, nassen Tag: Welche Aussage über vereiste Stellen auf der Straße ist richtig?"
     },
     "options": [
-      { "en": "Shaded spots under trees are the last places to freeze", "de": "Schattige Stellen unter Bäumen frieren als Letztes" },
-      { "en": "Ice usually forms first on sunny, open stretches of road", "de": "Eis bildet sich meist zuerst auf sonnigen, offenen Straßenabschnitten" },
-      { "en": "Bridges and overpasses tend to freeze before the rest of the road", "de": "Brücken und Überführungen frieren meist früher als die übrige Straße" }
+      {
+        "en": "Shaded spots under trees are the last places to freeze",
+        "de": "Schattige Stellen unter Bäumen frieren als Letztes"
+      },
+      {
+        "en": "Ice usually forms first on sunny, open stretches of road",
+        "de": "Eis bildet sich meist zuerst auf sonnigen, offenen Straßenabschnitten"
+      },
+      {
+        "en": "Bridges and overpasses tend to freeze before the rest of the road",
+        "de": "Brücken und Überführungen frieren meist früher als die übrige Straße"
+      }
     ],
     "answer": 2,
     "explain": "Brücken und Überführungen (bridges and overpasses) frieren vor der übrigen Straße und können vereiste Stellen haben. Auch im Schatten von Bäumen oder Gebäuden kann sich Glatteis verbergen: Diese Stellen frieren zuerst und trocknen zuletzt.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Slippery Roads" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Slippery Roads"
+    }
   },
   {
     "id": "cnd-07",
@@ -103,13 +175,25 @@
       "de": "Du musst bei dichtem Nebel fahren. Welches Licht benutzt du?"
     },
     "options": [
-      { "en": "Low-beam headlights", "de": "Abblendlicht (low beams)" },
-      { "en": "High-beam headlights, so you can see farther", "de": "Fernlicht (high beams), damit du weiter siehst" },
-      { "en": "Only your fog lights or parking lights", "de": "Nur Nebelscheinwerfer oder Standlicht (parking lights)" }
+      {
+        "en": "Low-beam headlights",
+        "de": "Abblendlicht (low beams)"
+      },
+      {
+        "en": "High-beam headlights, so you can see farther",
+        "de": "Fernlicht (high beams), damit du weiter siehst"
+      },
+      {
+        "en": "Only your fog lights or parking lights",
+        "de": "Nur Nebelscheinwerfer oder Standlicht (parking lights)"
+      }
     ],
     "answer": 0,
     "explain": "Bei dichtem Nebel oder Rauch (fog or heavy smoke) fährst du mit Abblendlicht, denn Fernlicht wird zurückgeworfen und blendet; fahre nie nur mit Standlicht oder Nebelscheinwerfern. Fahre langsam und mit mehr Abstand, und wird der Nebel zu dicht, fahr besser von der Straße ab, schalte die Warnblinkanlage (emergency flashers) ein und warte auf bessere Sicht.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Fog or Heavy Smoke" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Fog or Heavy Smoke"
+    }
   },
   {
     "id": "cnd-08",
@@ -119,13 +203,25 @@
       "de": "Nachts blenden dich die Scheinwerfer eines entgegenkommenden Fahrzeugs. Was tust du?"
     },
     "options": [
-      { "en": "Look directly at the headlights to judge how close the vehicle is", "de": "Direkt in die Scheinwerfer schauen, um die Entfernung einzuschätzen" },
-      { "en": "Look toward the right edge of your lane", "de": "Zum rechten Rand deiner Fahrspur schauen" },
-      { "en": "Keep your high beams on so the other driver dims theirs", "de": "Dein Fernlicht anlassen, damit der andere Fahrer abblendet" }
+      {
+        "en": "Look directly at the headlights to judge how close the vehicle is",
+        "de": "Direkt in die Scheinwerfer schauen, um die Entfernung einzuschätzen"
+      },
+      {
+        "en": "Look toward the right edge of your lane",
+        "de": "Zum rechten Rand deiner Fahrspur schauen"
+      },
+      {
+        "en": "Keep your high beams on so the other driver dims theirs",
+        "de": "Dein Fernlicht anlassen, damit der andere Fahrer abblendet"
+      }
     ],
     "answer": 1,
     "explain": "Schau nicht direkt in die Scheinwerfer, sondern zum rechten Rand deiner Spur (right edge of your lane), und behalte das andere Fahrzeug aus dem Augenwinkel im Blick. Mit deinem Fernlicht zu reagieren macht es für euch beide nur schwerer zu sehen. Kommst du aus einer hell beleuchteten Umgebung, fahre langsam, bis sich deine Augen an die Dunkelheit gewöhnt haben.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Darkness" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Darkness"
+    }
   },
   {
     "id": "cnd-09",
@@ -135,13 +231,25 @@
       "de": "Du fährst bei starkem, böigem Wind. Was tust du?"
     },
     "options": [
-      { "en": "Turn on cruise control to keep a steady speed", "de": "Den Tempomat (cruise control) einschalten, um gleichmäßig zu fahren" },
-      { "en": "Speed up to get through the windy area quickly", "de": "Schneller fahren, um rasch durch das windige Gebiet zu kommen" },
-      { "en": "Reduce your speed and keep a firm grip on the steering wheel", "de": "Langsamer fahren und das Lenkrad fest im Griff behalten" }
+      {
+        "en": "Turn on cruise control to keep a steady speed",
+        "de": "Den Tempomat (cruise control) einschalten, um gleichmäßig zu fahren"
+      },
+      {
+        "en": "Speed up to get through the windy area quickly",
+        "de": "Schneller fahren, um rasch durch das windige Gebiet zu kommen"
+      },
+      {
+        "en": "Reduce your speed and keep a firm grip on the steering wheel",
+        "de": "Langsamer fahren und das Lenkrad fest im Griff behalten"
+      }
     ],
     "answer": 2,
     "explain": "Bei starkem Wind (high winds) fährst du langsamer, hältst das Lenkrad fest und benutzt keinen Tempomat, damit du bei einer Böe das Gaspedal voll unter Kontrolle hast. Besonders gefährdet sind Lkw, Wohnmobile und Fahrzeuge mit Anhänger; manchmal ist es sicherer anzuhalten und das Unwetter abzuwarten.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "High Winds" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "High Winds"
+    }
   },
   {
     "id": "cnd-10",
@@ -151,13 +259,25 @@
       "de": "Während der Fahrt platzt einer deiner Reifen. Was tust du?"
     },
     "options": [
-      { "en": "Hold the steering wheel with both hands and gradually release the accelerator", "de": "Das Lenkrad mit beiden Händen halten und langsam vom Gas gehen" },
-      { "en": "Brake hard right away to stop as quickly as possible", "de": "Sofort kräftig bremsen, um so schnell wie möglich anzuhalten" },
-      { "en": "Take your foot off the accelerator at once and steer quickly onto the shoulder", "de": "Sofort den Fuß vom Gas nehmen und schnell auf den Seitenstreifen lenken" }
+      {
+        "en": "Hold the steering wheel with both hands and gradually release the accelerator",
+        "de": "Das Lenkrad mit beiden Händen halten und langsam vom Gas gehen"
+      },
+      {
+        "en": "Brake hard right away to stop as quickly as possible",
+        "de": "Sofort kräftig bremsen, um so schnell wie möglich anzuhalten"
+      },
+      {
+        "en": "Take your foot off the accelerator at once and steer quickly onto the shoulder",
+        "de": "Sofort den Fuß vom Gas nehmen und schnell auf den Seitenstreifen lenken"
+      }
     ],
     "answer": 0,
     "explain": "Bei einem Reifenplatzer (tire blowout) hältst du das Lenkrad mit beiden Händen, behältst das Tempo bei, wenn möglich und sicher, und gehst dann langsam vom Gas. Plötzliches Bremsen oder abruptes Gaswegnehmen kann zum Kontrollverlust führen; erst wenn das Fahrzeug stabil ist, bremst du weiter ab und fährst an sicherer Stelle von der Straße.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Tire Blowout" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Tire Blowout"
+    }
   },
   {
     "id": "cnd-11",
@@ -167,13 +287,25 @@
       "de": "Deine Räder kommen vom Rand der Fahrbahn ab. Was tust du?"
     },
     "options": [
-      { "en": "Turn the steering wheel sharply to get back on the pavement at once", "de": "Das Lenkrad kräftig herumreißen, um sofort zurück auf die Fahrbahn zu kommen" },
-      { "en": "Grip the wheel firmly, take your foot off the accelerator, brake gently, and steer back carefully", "de": "Lenkrad fest halten, Fuß vom Gas, sanft bremsen und vorsichtig zurücklenken" },
-      { "en": "Speed up and steer back quickly before you lose control", "de": "Beschleunigen und schnell zurücklenken, bevor du die Kontrolle verlierst" }
+      {
+        "en": "Turn the steering wheel sharply to get back on the pavement at once",
+        "de": "Das Lenkrad kräftig herumreißen, um sofort zurück auf die Fahrbahn zu kommen"
+      },
+      {
+        "en": "Grip the wheel firmly, take your foot off the accelerator, brake gently, and steer back carefully",
+        "de": "Lenkrad fest halten, Fuß vom Gas, sanft bremsen und vorsichtig zurücklenken"
+      },
+      {
+        "en": "Speed up and steer back quickly before you lose control",
+        "de": "Beschleunigen und schnell zurücklenken, bevor du die Kontrolle verlierst"
+      }
     ],
     "answer": 1,
     "explain": "Kommen deine Räder von der Fahrbahn ab (drift off the pavement): Lenkrad fest halten, Fuß vom Gas, sanft bremsen, auf den Verkehr hinter dir achten und vorsichtig zurück auf die Fahrbahn lenken. Reißt du das Lenkrad zu kräftig herum, kannst du in den Gegenverkehr geraten.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Driving Off the Pavement" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Driving Off the Pavement"
+    }
   },
   {
     "id": "cnd-12",
@@ -183,12 +315,108 @@
       "de": "Beim Fahren fühlst du dich oft müde und schwindelig, bekommst Kopfschmerzen und hast Ohrensausen. Was solltest du überprüfen lassen?"
     },
     "options": [
-      { "en": "Nothing, because you would smell carbon monoxide if it were leaking", "de": "Nichts, denn austretendes Kohlenmonoxid würdest du riechen" },
-      { "en": "Your tire pressure", "de": "Deinen Reifendruck" },
-      { "en": "Your exhaust system, because these can be signs of carbon monoxide poisoning", "de": "Deine Auspuffanlage (exhaust system), denn das können Anzeichen einer Kohlenmonoxidvergiftung sein" }
+      {
+        "en": "Nothing, because you would smell carbon monoxide if it were leaking",
+        "de": "Nichts, denn austretendes Kohlenmonoxid würdest du riechen"
+      },
+      {
+        "en": "Your tire pressure",
+        "de": "Deinen Reifendruck"
+      },
+      {
+        "en": "Your exhaust system, because these can be signs of carbon monoxide poisoning",
+        "de": "Deine Auspuffanlage (exhaust system), denn das können Anzeichen einer Kohlenmonoxidvergiftung sein"
+      }
     ],
     "answer": 2,
     "explain": "Müdigkeit, Gähnen, Schwindel, Übelkeit, Kopfschmerzen und Ohrensausen können Anzeichen einer Kohlenmonoxidvergiftung (carbon monoxide poisoning) sein; lass dann deine Auspuffanlage prüfen. Kohlenmonoxid ist ein tödliches Gas ohne Geruch (odorless), deshalb starte den Motor nie in einer Garage mit geschlossenem Tor.",
-    "ref": { "section": "Section 8: Safe Driving", "heading": "Be Aware of Carbon Monoxide" }
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Be Aware of Carbon Monoxide"
+    }
+  },
+  {
+    "id": "cnd-13",
+    "topic": "conditions",
+    "q": {
+      "en": "You are driving on a very hot day. Which of these helps keep your engine from overheating?",
+      "de": "Du fährst an einem sehr heißen Tag. Was hilft, damit der Motor nicht überhitzt?"
+    },
+    "options": [
+      {
+        "en": "Drive at high speed for long stretches so more air cools the engine",
+        "de": "Lange schnell fahren, damit mehr Luft den Motor kühlt"
+      },
+      {
+        "en": "Turn off the air conditioner and watch the temperature gauge",
+        "de": "Die Klimaanlage ausschalten und die Temperaturanzeige beobachten"
+      },
+      {
+        "en": "Keep the air conditioner on its highest setting",
+        "de": "Die Klimaanlage auf höchster Stufe laufen lassen"
+      }
+    ],
+    "answer": 1,
+    "explain": "Bei großer Hitze: Temperaturanzeige beobachten, nicht lange mit hoher Geschwindigkeit fahren und die Klimaanlage ausschalten (turn off the air conditioner).",
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Overheating Conditions"
+    }
+  },
+  {
+    "id": "cnd-14",
+    "topic": "conditions",
+    "q": {
+      "en": "Your vehicle is stuck in snow. What should you do first?",
+      "de": "Dein Auto steckt im Schnee fest. Was tust du zuerst?"
+    },
+    "options": [
+      {
+        "en": "Shift into a low gear and keep the front wheels straight",
+        "de": "In einen niedrigen Gang schalten und die Vorderräder geradeaus halten"
+      },
+      {
+        "en": "Press the accelerator hard so the wheels spin free",
+        "de": "Kräftig Gas geben, damit sich die Räder freidrehen"
+      },
+      {
+        "en": "Turn the steering wheel quickly from side to side while accelerating",
+        "de": "Beim Gasgeben schnell hin und her lenken"
+      }
+    ],
+    "answer": 0,
+    "explain": "Niedrigen Gang einlegen, Vorderräder geradeaus, sanft Gas geben und durchdrehende Räder vermeiden. Dann abwechselnd langsam vor und zurück fahren (forward-backward motion), bis das Auto freikommt.",
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Stuck in Snow or Mud"
+    }
+  },
+  {
+    "id": "cnd-15",
+    "topic": "conditions",
+    "q": {
+      "en": "Which of these helps you manage sun glare?",
+      "de": "Was hilft dir gegen Blendung durch die Sonne (sun glare)?"
+    },
+    "options": [
+      {
+        "en": "Follow the vehicle ahead more closely so it blocks the sun",
+        "de": "Dichter auffahren, damit das vordere Auto die Sonne verdeckt"
+      },
+      {
+        "en": "Switch on your high-beam headlights",
+        "de": "Das Fernlicht einschalten"
+      },
+      {
+        "en": "Keep the inside and outside of your windshield clean",
+        "de": "Die Windschutzscheibe innen und außen sauber halten"
+      }
+    ],
+    "answer": 2,
+    "explain": "Gegen Sonnenblendung helfen eine saubere Windschutzscheibe innen und außen, polarisierte Sonnenbrillen, eine funktionierende Sonnenblende und genug Abstand zu anderen Fahrzeugen. Dichter auffahren ist das Gegenteil davon.",
+    "ref": {
+      "section": "Section 8: Safe Driving",
+      "heading": "Sun Glare"
+    }
   }
 ]

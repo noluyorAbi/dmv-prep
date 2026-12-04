@@ -105,7 +105,8 @@ import '../styles/quiz.css';
     const de = (setup.elements.namedItem('de') as HTMLInputElement).checked;
     setSettings({ timer, de, examLen: format.questions === 46 ? 46 : 36 });
     const questions = draw(Math.min(format.questions, BANK.length));
-    const need = Math.ceil((format.pass / format.questions) * questions.length);
+    // exact threshold for the full format; scaled (rounded up) only if the bank were smaller
+    const need = questions.length === format.questions ? format.pass : Math.ceil((format.pass * questions.length) / format.questions - 1e-9);
     const stage = document.createElement('div');
     root.replaceChildren(stage);
     const quiz = new Quiz({

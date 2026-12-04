@@ -39,7 +39,9 @@ const ICON_BOOK =
   '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export function refLine(q: Question): string {
-  return `${esc(q.ref.section)}, <span lang="en">${esc(q.ref.heading)}</span>`;
+  const { section, heading } = q.ref;
+  if (!heading || heading === section) return esc(section);
+  return `${esc(section)}, <span lang="en">${esc(heading)}</span>`;
 }
 
 /** Static review block for a question (used on result screens and study lists). */

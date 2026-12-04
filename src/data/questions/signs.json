@@ -160,7 +160,7 @@
     },
     "options": [
       { "en": "A road where pedestrians are not allowed", "de": "Eine Straße, auf der Fußgänger verboten sind" },
-      { "en": "A pedestrian-only street that cars may not enter", "de": "Eine reine Fußgängerstraße, in die Autos nicht einfahren dürfen" },
+      { "en": "A railroad crossing", "de": "Einen Bahnübergang" },
       { "en": "Pedestrians who may be crossing the road", "de": "Fußgänger, die die Straße überqueren könnten" }
     ],
     "answer": 2,
@@ -193,7 +193,7 @@
       "de": "Ein Fahrzeug vor dir hat dieses orange-rote Dreieck am Heck. Was sagt es dir?"
     },
     "options": [
-      { "en": "It is a slow-moving vehicle, such as a road maintenance vehicle, that usually travels at 25 mph or less", "de": "Es ist ein langsames Fahrzeug, zum Beispiel der Straßenunterhaltung, das meist 25 mph oder langsamer fährt" },
+      { "en": "It is a slow-moving vehicle, such as a road maintenance vehicle, that usually travels at 25 mph or less", "de": "Es ist ein langsames Fahrzeug, zum Beispiel ein Fahrzeug der Straßenunterhaltung, das meist 25 mph oder langsamer fährt" },
       { "en": "It is carrying a dangerous load, such as gas or explosives", "de": "Es hat eine gefährliche Ladung, zum Beispiel Gas oder Sprengstoff" },
       { "en": "It is an emergency vehicle, so you must pull over to the right", "de": "Es ist ein Einsatzfahrzeug, also musst du rechts ranfahren" }
     ],

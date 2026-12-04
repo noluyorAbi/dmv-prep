@@ -7,6 +7,8 @@ const local = !process.env.BASE_URL;
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // keep Playwright's own artifacts separate so screenshot folders survive test runs
+  outputDir: './test-results/pw',
   timeout: 60_000,
   fullyParallel: true,
   workers: 4,
