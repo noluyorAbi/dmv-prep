@@ -1,0 +1,540 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { TOPICS } from '../data/topics';
+import { BANK } from '../data/bank';
+
+const ids = Object.fromEntries(TOPICS.map((t) => [t.id, BANK.filter((q) => q.topic === t.id).map((q) => q.id)]));
+const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
+---
+<Base
+  narrow
+  title="Fortschritt und Statistik"
+  description="Dein Lernstand für den California DMV Knowledge Test: Trefferquote pro Thema, Lernserie, Simulationen und Einstellungen. Alles bleibt lokal in deinem Browser."
+>
+  <header class="th">
+    <p class="eyebrow">Fortschritt</p>
+    <h1>Statistik und Einstellungen</h1>
+    <p class="lead">Alles wird nur in diesem Browser gespeichert. Wechselst du das Gerät, nimm deinen Stand per Export mit.</p>
+  </header>
+
+  <div data-stats data-ids={JSON.stringify(ids)} data-names={JSON.stringify(names)} data-total={BANK.length}>
+    <section aria-labelledby="ov-title">
+      <h2 id="ov-title" class="sr-only">Überblick</h2>
+      <div class="kpis">
+        <div class="kpi"><p class="kpi__v num" data-k="sure">0</p><p class="kpi__l">sicher <span class="muted">von {BANK.length}</span></p></div>
+        <div class="kpi"><p class="kpi__v num" data-k="acc">0%</p><p class="kpi__l">Trefferquote</p></div>
+        <div class="kpi"><p class="kpi__v num" data-k="streak">0</p><p class="kpi__l">Tage in Folge</p></div>
+        <div class="kpi"><p class="kpi__v num" data-k="exams">0</p><p class="kpi__l">Simulationen</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="topics-title">
+      <h2 id="topics-title">Nach Thema</h2>
+      <p class="small muted">Sortiert nach Handlungsbedarf. „Sicher“ heißt: zuletzt richtig beantwortet.</p>
+      <ul class="tstats" data-tstats></ul>
+    </section>
+
+    <section class="section" aria-labelledby="exams-title">
+      <h2 id="exams-title">Simulationen</h2>
+      <div data-exams>
+        <p class="muted">Noch keine Simulation. <a href="/pruefung/">Jetzt eine starten</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="settings-title">
+      <h2 id="settings-title">Einstellungen</h2>
+      <div class="card settings">
+        <div class="setting">
+          <p class="setting__label" id="theme-label">Design</p>
+          <div class="seg3" role="radiogroup" aria-labelledby="theme-label" data-theme-choice>
+            <button type="button" role="radio" aria-checked="true" data-v="system">System</button>
+            <button type="button" role="radio" aria-checked="false" data-v="light">Hell</button>
+            <button type="button" role="radio" aria-checked="false" data-v="dark">Dunkel</button>
+          </div>
+        </div>
+        <label class="setting setting--row">
+          <span><span class="setting__label">Deutsche Übersetzung</span><span class="setting__hint">unter jeder englischen Frage anzeigen</span></span>
+          <input type="checkbox" class="switch" data-set="de" />
+        </label>
+        <label class="setting setting--row">
+          <span><span class="setting__label">Stoppuhr in der Simulation</span><span class="setting__hint">vergangene Zeit anzeigen</span></span>
+          <input type="checkbox" class="switch" data-set="timer" />
+        </label>
+        <label class="setting setting--row">
+          <span><span class="setting__label">Langform als Standard</span><span class="setting__hint">46 statt 36 Fragen in der Simulation</span></span>
+          <input type="checkbox" class="switch" data-set="long" />
+        </label>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="data-title">
+      <h2 id="data-title">Deine Daten</h2>
+      <div class="card data">
+        <p class="small muted">Gespeichert unter dem Schlüssel <code>dmv-prep:v1</code> im localStorage dieses Browsers. Es gibt keinen Server und keine Konten.</p>
+        <div class="cluster">
+          <button type="button" class="btn btn--sm" data-export><Icon name="download" /> Exportieren</button>
+          <label class="btn btn--sm file-btn"><Icon name="upload" /> Importieren<input type="file" accept="application/json,.json" data-import /></label>
+          <button type="button" class="btn btn--sm btn--danger" data-reset><Icon name="reset" /> Lernstand zurücksetzen</button>
+        </div>
+        <p class="small" data-data-msg role="status"></p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { load, streak, setSettings, exportJson, importJson, resetProgress } from '../lib/storage';
+  import { getThemePref, setThemePref, type ThemePref } from '../lib/theme';
+  import { esc, formatDateTime, formatDuration, pct } from '../lib/util';
+
+  const root = document.querySelector<HTMLElement>('[data-stats]')!;
+  const ids = JSON.parse(root.dataset.ids!) as Record<string, string[]>;
+  const names = JSON.parse(root.dataset.names!) as Record<string, string>;
+  const total = Number(root.dataset.total) || 0;
+
+  function render() {
+    const s = load();
+    const all = Object.values(s.q);
+    const sure = all.filter((v) => v.last === 1).length;
+    const attempts = all.reduce((n, v) => n + v.a, 0);
+    const correct = all.reduce((n, v) => n + v.c, 0);
+    const set = (k: string, v: string) => (root.querySelector<HTMLElement>(`[data-k="${k}"]`)!.textContent = v);
+    set('sure', String(sure));
+    set('acc', `${pct(correct, attempts)}%`);
+    set('streak', String(streak(s)));
+    set('exams', String(s.exams.length));
+
+    const rows = Object.entries(ids).map(([t, list]) => {
+      let seen = 0, ok = 0, a = 0, c = 0;
+      for (const id of list) {
+        const st = s.q[id];
+        if (!st) continue;
+        seen += 1;
+        a += st.a;
+        c += st.c;
+        if (st.last === 1) ok += 1;
+      }
+      return { t, n: list.length, seen, ok, acc: a ? c / a : -1 };
+    });
+    rows.sort((x, y) => x.ok / (x.n || 1) - y.ok / (y.n || 1) || x.seen - y.seen);
+    root.querySelector<HTMLElement>('[data-tstats]')!.innerHTML = rows
+      .map(
+        (r) => `<li><a class="tstat" href="/lernen/${esc(r.t)}/">
+          <span class="tstat__name">${esc(names[r.t] ?? r.t)}</span>
+          <span class="tstat__val num">${r.ok}/${r.n} sicher${r.acc >= 0 ? ` · ${Math.round(r.acc * 100)}%` : ''}</span>
+          <span class="meter meter--ok" aria-hidden="true"><span style="--p:${r.n ? r.ok / r.n : 0}"></span></span>
+        </a></li>`,
+      )
+      .join('');
+
+    const exams = s.exams.slice().reverse();
+    const box = root.querySelector<HTMLElement>('[data-exams]')!;
+    if (exams.length) {
+      const last10 = s.exams.slice(-10);
+      const bars = last10
+        .map((e) => {
+          const ok = e.correct >= e.need;
+          return `<li class="bar ${ok ? 'bar--ok' : 'bar--bad'}" style="--h:${e.correct / e.n}" title="${e.correct}/${e.n}"><span class="sr-only">${esc(formatDateTime(e.at))}: ${e.correct} von ${e.n}, ${ok ? 'bestanden' : 'nicht bestanden'}</span></li>`;
+        })
+        .join('');
+      const needLine = last10.length ? last10[last10.length - 1]!.need / last10[last10.length - 1]!.n : 0.83;
+      box.innerHTML = `
+        <div class="chart card" role="group" aria-label="Die letzten ${last10.length} Simulationen">
+          <ol class="bars" style="--need:${needLine}">${bars}</ol>
+          <p class="small muted chart__legend"><span class="legend legend--line"></span>Bestehensgrenze</p>
+        </div>
+        <ol class="elist">${exams
+          .map((e) => {
+            const ok = e.correct >= e.need;
+            return `<li class="eitem"><span class="num eitem__score">${e.correct}/${e.n}</span><span class="chip ${ok ? 'chip--ok' : 'chip--bad'}">${ok ? 'bestanden' : 'nicht bestanden'}</span><span class="muted small">${esc(formatDateTime(e.at))}${e.ms ? ` · ${esc(formatDuration(e.ms))}` : ''}</span></li>`;
+          })
+          .join('')}</ol>`;
+    }
+
+    (root.querySelector('[data-set="de"]') as HTMLInputElement).checked = s.settings.de;
+    (root.querySelector('[data-set="timer"]') as HTMLInputElement).checked = s.settings.timer;
+    (root.querySelector('[data-set="long"]') as HTMLInputElement).checked = s.settings.examLen === 46;
+  }
+
+  // settings
+  root.querySelector('[data-set="de"]')!.addEventListener('change', (e) => setSettings({ de: (e.target as HTMLInputElement).checked }));
+  root.querySelector('[data-set="timer"]')!.addEventListener('change', (e) => setSettings({ timer: (e.target as HTMLInputElement).checked }));
+  root.querySelector('[data-set="long"]')!.addEventListener('change', (e) => setSettings({ examLen: (e.target as HTMLInputElement).checked ? 46 : 36 }));
+
+  const themeGroup = root.querySelector<HTMLElement>('[data-theme-choice]')!;
+  const syncTheme = () => {
+    const pref = getThemePref();
+    themeGroup.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) => {
+      const on = b.dataset.v === pref;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+  };
+  themeGroup.querySelectorAll<HTMLButtonElement>('[data-v]').forEach((b) =>
+    b.addEventListener('click', () => {
+      setThemePref(b.dataset.v as ThemePref);
+      syncTheme();
+    }),
+  );
+  themeGroup.addEventListener('keydown', (e) => {
+    const btns = [...themeGroup.querySelectorAll<HTMLButtonElement>('[data-v]')];
+    const cur = btns.findIndex((b) => b.getAttribute('aria-checked') === 'true');
+    let next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (cur + 1) % btns.length;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (cur - 1 + btns.length) % btns.length;
+    if (next >= 0) {
+      e.preventDefault();
+      btns[next]!.click();
+      btns[next]!.focus();
+    }
+  });
+  document.addEventListener('themechange', syncTheme);
+  syncTheme();
+
+  // data
+  const msg = root.querySelector<HTMLElement>('[data-data-msg]')!;
+  root.querySelector('[data-export]')!.addEventListener('click', () => {
+    const blob = new Blob([exportJson()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `dmv-prep-fortschritt-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    msg.textContent = 'Export erstellt.';
+  });
+  root.querySelector<HTMLInputElement>('[data-import]')!.addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      importJson(await file.text());
+      msg.textContent = 'Import erfolgreich. Dein Stand wurde übernommen.';
+      render();
+    } catch {
+      msg.textContent = 'Diese Datei konnte nicht gelesen werden. Bitte eine exportierte dmv-prep Datei wählen.';
+    }
+    input.value = '';
+  });
+  let armed: number | undefined;
+  const resetBtn = root.querySelector<HTMLButtonElement>('[data-reset]')!;
+  resetBtn.addEventListener('click', () => {
+    if (!armed) {
+      resetBtn.lastChild!.textContent = ' Wirklich zurücksetzen?';
+      armed = window.setTimeout(() => {
+        armed = undefined;
+        resetBtn.lastChild!.textContent = ' Lernstand zurücksetzen';
+      }, 4000);
+      return;
+    }
+    window.clearTimeout(armed);
+    armed = undefined;
+    resetProgress(false);
+    resetBtn.lastChild!.textContent = ' Lernstand zurücksetzen';
+    msg.textContent = 'Lernstand gelöscht. Checklisten und Einstellungen bleiben erhalten.';
+    render();
+  });
+
+  render();
+</script>
+
+<style>
+  .th {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  @media (min-width: 640px) {
+    .kpis {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .kpi {
+    padding: 16px;
+    border-radius: var(--r);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .kpi__v {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .kpi__l {
+    font-size: 0.875rem;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+
+  .tstats {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  :global(.tstat) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :global(.tstat:hover) {
+      border-color: var(--accent-line);
+      color: var(--text);
+    }
+  }
+
+  :global(.tstat .meter) {
+    grid-column: 1 / -1;
+    height: 6px;
+  }
+
+  :global(.tstat__name) {
+    font-weight: 700;
+  }
+
+  :global(.tstat__val) {
+    font-size: 0.8125rem;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+
+  :global(.chart) {
+    margin-bottom: 12px;
+  }
+
+  :global(.bars) {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 120px;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  :global(.bars::after) {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--need) * 100%);
+    border-top: 2px dashed var(--text-3);
+    pointer-events: none;
+  }
+
+  :global(.bar) {
+    flex: 1;
+    max-width: 40px;
+    height: calc(var(--h) * 100%);
+    min-height: 4px;
+    border-radius: 6px 6px 2px 2px;
+  }
+
+  :global(.bar--ok) {
+    background: var(--ok);
+  }
+
+  :global(.bar--bad) {
+    background: var(--bad);
+  }
+
+  :global(.chart__legend) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  :global(.legend--line) {
+    width: 20px;
+    border-top: 2px dashed var(--text-3);
+  }
+
+  :global(.elist) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  :global(.eitem) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+  }
+
+  :global(.eitem__score) {
+    font-weight: 800;
+    min-width: 3.5rem;
+  }
+
+  .settings {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 16px;
+  }
+
+  .setting {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .setting + .setting {
+    border-top: 1px solid var(--border);
+  }
+
+  .setting--row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+  }
+
+  .setting__label {
+    display: block;
+    font-weight: 700;
+  }
+
+  .setting__hint {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-3);
+  }
+
+  .seg3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--r);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .seg3 button {
+    min-height: 40px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .seg3 button[aria-checked='true'] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.08), 0 0 0 1px var(--border);
+  }
+
+  .switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: none;
+    width: 46px;
+    height: 28px;
+    margin: 0;
+    border-radius: 999px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    transition: background-color var(--t) var(--ease-out);
+  }
+
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.25);
+    transition: transform var(--t) var(--ease-out);
+  }
+
+  .switch:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .switch:checked::after {
+    transform: translateX(18px);
+  }
+
+  .data {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .data code {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: var(--surface-2);
+  }
+
+  .file-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .file-btn input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .file-btn:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .btn--danger {
+    color: var(--bad);
+  }
+</style>

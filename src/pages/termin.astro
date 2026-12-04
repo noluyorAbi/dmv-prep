@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Checklist, { type CheckItem } from '../components/Checklist.astro';
+
+const steps: CheckItem[] = [
+  {
+    id: 'study',
+    title: '1. Für den Wissenstest lernen',
+    body: 'Alle Fragen stammen aus dem California Driver’s Handbook. Übe die <a href="/lernen/">Themen</a>, dann die <a href="/pruefung/">Prüfungssimulation</a>, bis du sicher bestehst.',
+  },
+  {
+    id: 'docs',
+    title: '2. Dokumente zusammenstellen',
+    body: 'Pass mit Visum, I-94, SSN, zwei Wohnsitznachweise und mehr. Siehe <a href="/real-id/">REAL ID Checkliste</a>.',
+  },
+  {
+    id: 'account',
+    title: '3. DMV-Onlinekonto anlegen',
+    body: 'Auf dmv.ca.gov. Der DMV nutzt eine Zwei-Faktor-Bestätigung: Du brauchst eine E-Mail-Adresse und ein Telefon für Anruf oder SMS.',
+  },
+  {
+    id: 'application',
+    title: '4. Online-Antrag ausfüllen (Driver’s License & ID Card Application)',
+    body: 'Die Online-Version des früheren Papierformulars DL 44. REAL ID auswählen und Identitäts- sowie Wohnsitzdokumente hochladen. Dauert im Schnitt etwa 9 Minuten, nach 15 Minuten Inaktivität läuft die Sitzung ab, der Antrag bleibt bis zu einem Jahr gespeichert. Am Ende kommt eine Bestätigungsnummer per E-Mail.',
+  },
+  {
+    id: 'appointment',
+    title: '5. Termin im DMV-Büro buchen',
+    body: 'Online über „Make an Appointment“ auf dmv.ca.gov oder telefonisch unter 1-800-777-0133. Plane den Termin so, dass der Wissenstest <strong>vor 4:30 p.m.</strong> beginnen kann.',
+  },
+  {
+    id: 'office',
+    title: '6. Im Büro: Dokumente und Gebühr',
+    body: 'Bestätigungsnummer und Originale vorlegen. Gebühr $46 (Class C, Erstantrag) zahlen. Der Antrag gilt dann 12 Monate.',
+  },
+  {
+    id: 'biometrics',
+    title: '7. Im Büro: Daumenabdruck, Sehtest, Foto',
+    body: 'Dein Daumenabdruck wird gescannt, du machst einen Sehtest (Brille mitbringen, falls nötig), dann werden Foto und Unterschrift aufgenommen.',
+  },
+  {
+    id: 'knowledge',
+    title: '8. Im Büro: Wissenstest (Knowledge Test)',
+    body: 'Multiple Choice, meist am Touchscreen. Bestehensgrenze 80 %. Keine Hilfsmittel wie Handy oder Handbuch. Drei Versuche pro Antrag.',
+  },
+  {
+    id: 'permit',
+    title: '9. Instruction Permit erhalten',
+    body: 'Nach dem bestandenen Wissenstest bekommst du einen Lernführerschein. Damit übst du mit einem Fahrer, der einen kalifornischen Führerschein hat und mindestens 18 Jahre alt ist.',
+  },
+  {
+    id: 'drivebook',
+    title: '10. Fahrprüfung buchen',
+    body: 'Fahrprüfungen gibt es nur mit Termin. Buche sie auf dmv.ca.gov, wenn du dich sicher fühlst.',
+  },
+  {
+    id: 'drivetest',
+    title: '11. Fahrprüfung (Behind-the-Wheel)',
+    body: 'Eigenes, verkehrssicheres Auto mit Versicherung und Zulassung, Begleitperson für Hin- und Rückweg. Details in der <a href="/fahrpruefung/">Fahrprüfungs-Vorbereitung</a>.',
+  },
+  {
+    id: 'card',
+    title: '12. Führerschein kommt per Post',
+    body: 'Nach dem Bestehen bekommst du einen vorläufigen Führerschein aus Papier (bis zu 60 Tage gültig). Die Karte kommt per Post. Mit J-1 wird sie erst verschickt, wenn die Einwanderungsbehörde deinen Status bestätigt hat.',
+  },
+];
+---
+<Base
+  narrow
+  title="Ablauf und Termin beim DMV"
+  description="Schritt für Schritt zum kalifornischen Führerschein: Online-Antrag (DL 44), Termin, was im DMV-Büro passiert (Dokumente, Gebühr, Daumenabdruck, Sehtest, Foto, Wissenstest) und die Fahrprüfung. Mit abhakbarer Checkliste."
+>
+  <article class="prose">
+    <p class="eyebrow">Ratgeber</p>
+    <h1>Ablauf und Termin</h1>
+    <p class="lead">
+      Vom Online-Antrag bis zur Karte im Briefkasten. Hake jeden Schritt ab, sobald er erledigt ist. Dein Stand bleibt in diesem Browser gespeichert.
+    </p>
+
+    <Checklist group="termin" items={steps} label="Schritte zum Führerschein" />
+
+    <h2>Tipps für den Termin</h2>
+    <ul>
+      <li><strong>Früh kommen:</strong> Ab 4:30 p.m. beginnt kein Wissenstest mehr. Ein Termin am Vormittag lässt Luft für Wartezeit und einen zweiten Versuch.</li>
+      <li><strong>Alles im Original:</strong> Identitätsdokumente nur im Original oder beglaubigt. Für die Wohnsitznachweise reichen Kopien oder Ausdrucke.</li>
+      <li><strong>Englisch üben:</strong> Der Test wird in verschiedenen Sprachen angeboten. Übe trotzdem die englischen Formulierungen, die Begriffe aus dem Handbuch (zum Beispiel <span lang="en">right-of-way</span>, <span lang="en">limit line</span>) erkennst du dann sofort.</li>
+      <li><strong>Durchgefallen?</strong> Nicht schlimm: Mit einem Antrag hast du drei Versuche pro Test. Bei einer falschen Antwort kann dir der Mitarbeiter sagen, wo im Handbuch die Lösung steht.</li>
+      <li><strong>Auf das Auto für die Fahrprüfung achten:</strong> Bremslichter, Blinker, Hupe und Reifen vorher prüfen. Ein Defekt verschiebt den Test.</li>
+    </ul>
+
+    <p class="small muted">
+      Quellen: dmv.ca.gov Driver’s License / ID Card Application, Driver’s Licenses, Learner’s Permits, Licensing Fees, Knowledge and Drive Tests Preparation, Limited Term for Legal Presence, Fast Facts FFDL 5, California Driver’s Handbook Section 2 und 3.
+      <a href="/quellen/">Alle Quellen</a>
+    </p>
+  </article>
+</Base>

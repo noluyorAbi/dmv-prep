@@ -1,0 +1,114 @@
+[
+  {
+    "id": "sch-01",
+    "topic": "school",
+    "q": {
+      "en": "You are driving past a school while children are outside. Unless a lower limit is posted, what is the speed limit near the school?",
+      "de": "Du fährst an einer Schule vorbei, während draußen Kinder sind. Wie hoch ist die Höchstgeschwindigkeit in der Nähe der Schule, wenn kein niedrigeres Limit ausgeschildert ist?"
+    },
+    "options": [
+      { "en": "15 mph", "de": "15 mph" },
+      { "en": "25 mph", "de": "25 mph" },
+      { "en": "35 mph", "de": "35 mph" }
+    ],
+    "answer": 1,
+    "explain": "Innerhalb von 500 Fuß (ca. 150 m) um eine Schule gilt 25 mph (ca. 40 km/h), solange Kinder draußen sind oder die Straße überqueren. Manche Schulzonen (school zones) haben ein noch niedrigeres Limit, bis hinunter zu 15 mph (ca. 24 km/h).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Around Children" }
+  },
+  {
+    "id": "sch-02",
+    "topic": "school",
+    "q": {
+      "en": "Within how many feet of a school does the 25 mph limit apply while children are outside or crossing the street?",
+      "de": "Innerhalb welcher Entfernung von einer Schule gilt das Limit von 25 mph, solange Kinder draußen sind oder die Straße überqueren?"
+    },
+    "options": [
+      { "en": "100 feet", "de": "100 Fuß" },
+      { "en": "1,000 feet", "de": "1.000 Fuß" },
+      { "en": "500 feet", "de": "500 Fuß" }
+    ],
+    "answer": 2,
+    "explain": "Das Schul-Limit von 25 mph (ca. 40 km/h) gilt innerhalb von 500 Fuß (ca. 150 m) um eine Schule, solange Kinder draußen sind oder die Straße überqueren. 100 Fuß (ca. 30 m) gehört zur 15-mph-Regel an unübersichtlichen Bahnübergängen, nicht zur Schulzone.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Around Children" }
+  },
+  {
+    "id": "sch-03",
+    "topic": "school",
+    "q": {
+      "en": "Near a school, you approach a crosswalk with yellow lines. A crossing guard signals you to stop, but your traffic light is green. What should you do?",
+      "de": "In der Nähe einer Schule näherst du dich einem Fußgängerüberweg mit gelben Linien. Ein Schülerlotse (crossing guard) gibt dir ein Haltezeichen, aber deine Ampel zeigt Grün. Was tust du?"
+    },
+    "options": [
+      { "en": "Stop and obey the crossing guard's directions", "de": "Anhalten und den Anweisungen des Schülerlotsen folgen" },
+      { "en": "Continue, because the green light gives you the right-of-way", "de": "Weiterfahren, weil Grün dir die Vorfahrt (right-of-way) gibt" },
+      { "en": "Slow down and drive carefully around the crossing guard", "de": "Langsamer werden und vorsichtig um den Schülerlotsen herumfahren" }
+    ],
+    "answer": 0,
+    "explain": "Den Anweisungen von Schülerlotsen und Verkehrshelfern (crossing guards, school safety patrols) folgst du immer (obey their directions at all times), auch bei grüner Ampel. Schulübergänge (school crossings) können gelbe Linien haben (yellow crosswalk lines).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Around Children" }
+  },
+  {
+    "id": "sch-04",
+    "topic": "school",
+    "q": {
+      "en": "The school bus ahead of you starts flashing its yellow lights. What does this mean?",
+      "de": "Der Schulbus vor dir beginnt, gelb zu blinken. Was bedeutet das?"
+    },
+    "options": [
+      { "en": "Slow down and prepare to stop", "de": "Langsamer werden und dich aufs Anhalten vorbereiten" },
+      { "en": "The bus is about to pull away, so you may pass it quickly", "de": "Der Bus fährt gleich los, du darfst ihn zügig überholen" },
+      { "en": "Stop at once and stay stopped until the lights turn off", "de": "Sofort anhalten und stehen bleiben, bis die Lichter ausgehen" }
+    ],
+    "answer": 0,
+    "explain": "Gelbe Blinklichter (flashing yellow lights) zeigen, dass der Bus gleich hält, um Kinder aussteigen zu lassen: langsamer werden und bereit sein anzuhalten. Anhalten und stehen bleiben musst du erst bei roten Blinklichtern (flashing red lights).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Around Children" }
+  },
+  {
+    "id": "sch-05",
+    "topic": "school",
+    "q": {
+      "en": "You are on an undivided road with one lane in each direction. A school bus stopped in the opposite lane is flashing its red lights. What must you do?",
+      "de": "Du fährst auf einer Straße ohne Mitteltrennung mit einer Spur pro Richtung. Ein Schulbus steht auf der Gegenspur und hat rote Blinklichter an. Was musst du tun?"
+    },
+    "options": [
+      { "en": "Slow down and pass carefully, since the bus is on the other side", "de": "Langsamer werden und vorsichtig vorbeifahren, weil der Bus auf der anderen Seite steht" },
+      { "en": "Stop, then go as soon as no children are in your lane", "de": "Anhalten und weiterfahren, sobald keine Kinder mehr auf deiner Spur sind" },
+      { "en": "Stop and remain stopped while the red lights are flashing", "de": "Anhalten und stehen bleiben, solange die roten Lichter blinken" }
+    ],
+    "answer": 2,
+    "explain": "Bei roten Blinklichtern (flashing red lights) am Schulbus hältst du aus beiden Richtungen an (stop from either direction) und bleibst stehen, bis die Kinder sicher drüben sind und die Lichter nicht mehr blinken. Nur auf einer geteilten oder mehrspurigen Straße (divided or multilane highway) musst du für einen Bus auf der anderen Seite nicht anhalten.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Around Children" }
+  },
+  {
+    "id": "sch-06",
+    "topic": "school",
+    "q": {
+      "en": "You are on a highway with two lanes in each direction. A school bus on the other side of the highway is stopped with its red lights flashing. Must you stop?",
+      "de": "Du fährst auf einer Straße mit zwei Spuren in jeder Richtung. Auf der anderen Straßenseite steht ein Schulbus mit roten Blinklichtern. Musst du anhalten?"
+    },
+    "options": [
+      { "en": "No, you do not need to stop", "de": "Nein, du musst nicht anhalten" },
+      { "en": "Yes, until the red lights stop flashing", "de": "Ja, bis die roten Lichter aufhören zu blinken" },
+      { "en": "Yes, and then you may pass at no more than 10 mph", "de": "Ja, danach darfst du mit höchstens 10 mph vorbeifahren" }
+    ],
+    "answer": 0,
+    "explain": "Steht der Schulbus auf der anderen Seite einer geteilten oder mehrspurigen Straße (divided or multilane highway, also mit zwei oder mehr Spuren in jeder Richtung), musst du nicht anhalten. Auf einer ungeteilten Straße mit nur einer Spur pro Richtung hältst du dagegen aus beiden Richtungen an.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Around Children" }
+  },
+  {
+    "id": "sch-07",
+    "topic": "school",
+    "q": {
+      "en": "What can happen if you fail to stop for a school bus with flashing red lights?",
+      "de": "Was kann passieren, wenn du bei einem Schulbus mit roten Blinklichtern nicht anhältst?"
+    },
+    "options": [
+      { "en": "Only a warning, because no fine applies to this violation", "de": "Nur eine Verwarnung, weil für diesen Verstoß kein Bußgeld vorgesehen ist" },
+      { "en": "A fine of up to $1,000, and your driving privilege could be suspended for one year", "de": "Ein Bußgeld von bis zu 1.000 Dollar, und deine Fahrerlaubnis kann für ein Jahr ausgesetzt werden" },
+      { "en": "A fine of up to $100, but your license cannot be suspended", "de": "Ein Bußgeld von bis zu 100 Dollar, aber dein Führerschein kann nicht ausgesetzt werden" }
+    ],
+    "answer": 1,
+    "explain": "Wer bei roten Blinklichtern am Schulbus nicht anhält, riskiert ein Bußgeld von bis zu 1.000 Dollar, und die Fahrerlaubnis (driving privilege) kann für ein Jahr ausgesetzt werden (suspended).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Around Children" }
+  }
+]

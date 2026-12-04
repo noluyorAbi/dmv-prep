@@ -1,0 +1,162 @@
+[
+  {
+    "id": "sig-01",
+    "topic": "signals",
+    "q": {
+      "en": "What does a red arrow traffic signal mean?",
+      "de": "Was bedeutet ein roter Pfeil (red arrow) an der Ampel?"
+    },
+    "options": [
+      { "en": "Stop, and do not turn until a green light or green arrow appears", "de": "Anhalten und nicht abbiegen, bis eine grüne Ampel oder ein grüner Pfeil erscheint" },
+      { "en": "Stop, then turn when it is safe, as at a STOP sign", "de": "Anhalten und dann abbiegen, wenn es sicher ist, wie an einem STOP-Schild" },
+      { "en": "Turn with caution; oncoming traffic must yield to you", "de": "Vorsichtig abbiegen; der Gegenverkehr muss dich vorlassen" }
+    ],
+    "answer": 0,
+    "explain": "Ein roter Pfeil (red arrow) bedeutet STOP: In Pfeilrichtung nicht abbiegen und stehen bleiben, bis eine grüne Ampel oder ein grüner Pfeil erscheint. Anders als an einem STOP-Schild darfst du nach dem Anhalten nicht einfach abbiegen.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Red Arrow" }
+  },
+  {
+    "id": "sig-02",
+    "topic": "signals",
+    "q": {
+      "en": "You come to an intersection with a flashing red traffic light. What must you do?",
+      "de": "Du kommst an eine Kreuzung mit rot blinkender Ampel (flashing red light). Was musst du tun?"
+    },
+    "options": [
+      { "en": "Slow down and drive through without stopping if it is clear", "de": "Langsamer werden und ohne Anhalten durchfahren, wenn frei ist" },
+      { "en": "Stop only if cross traffic is coming", "de": "Nur anhalten, wenn Querverkehr kommt" },
+      { "en": "Stop completely, then go when it is safe", "de": "Vollständig anhalten und dann fahren, wenn es sicher ist" }
+    ],
+    "answer": 2,
+    "explain": "Rotes Blinklicht (flashing red light) bedeutet STOP. Nach dem Anhalten darfst du weiterfahren, sobald es sicher ist, also wie an einem STOP-Schild. Ohne Anhalten vorsichtig weiterfahren darfst du nur bei gelbem Blinklicht (flashing yellow).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Flashing Red Light" }
+  },
+  {
+    "id": "sig-03",
+    "topic": "signals",
+    "q": {
+      "en": "The traffic light turns yellow as you approach an intersection. What should you do?",
+      "de": "Die Ampel schaltet auf Gelb, während du dich einer Kreuzung näherst. Was tust du?"
+    },
+    "options": [
+      { "en": "Stop if you can do so safely; if not, cross the intersection with caution", "de": "Anhalten, wenn das sicher möglich ist; sonst vorsichtig über die Kreuzung fahren" },
+      { "en": "Speed up so you get through before the light turns red", "de": "Gas geben, um noch vor Rot durchzukommen" },
+      { "en": "Stop right away, even if you are already in the intersection", "de": "Sofort anhalten, auch wenn du schon auf der Kreuzung bist" }
+    ],
+    "answer": 0,
+    "explain": "Gelb (solid yellow light) bedeutet CAUTION: Die Ampel schaltet gleich auf Rot. Halte an, wenn das sicher möglich ist; kannst du nicht mehr sicher anhalten, fährst du vorsichtig über die Kreuzung. Gas geben, um noch durchzukommen, ist falsch.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Solid Yellow Light" }
+  },
+  {
+    "id": "sig-04",
+    "topic": "signals",
+    "q": {
+      "en": "You are turning left on a green arrow. While you are in the intersection, the arrow turns yellow. What should you do?",
+      "de": "Du biegst bei grünem Pfeil links ab. Während du auf der Kreuzung bist, wird der Pfeil gelb. Was tust du?"
+    },
+    "options": [
+      { "en": "Stop where you are and wait for the next green arrow", "de": "Dort anhalten, wo du bist, und auf den nächsten grünen Pfeil warten" },
+      { "en": "Cautiously complete your turn", "de": "Das Abbiegen vorsichtig zu Ende führen" },
+      { "en": "Back up behind the limit line", "de": "Hinter die Haltelinie (limit line) zurücksetzen" }
+    ],
+    "answer": 1,
+    "explain": "Ein gelber Pfeil (yellow arrow) bedeutet: Die geschützte Abbiegezeit (protected turning time) endet, das Signal wechselt gleich. Bist du schon auf der Kreuzung oder kannst du nicht sicher anhalten, biegst du vorsichtig zu Ende ab.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Yellow Arrow" }
+  },
+  {
+    "id": "sig-05",
+    "topic": "signals",
+    "q": {
+      "en": "What does a flashing yellow traffic light mean?",
+      "de": "Was bedeutet eine gelb blinkende Ampel (flashing yellow light)?"
+    },
+    "options": [
+      { "en": "Stop, then go when it is safe", "de": "Anhalten und dann fahren, wenn es sicher ist" },
+      { "en": "The light is about to turn red, so stop if you safely can", "de": "Die Ampel wird gleich rot, also anhalten, wenn es sicher geht" },
+      { "en": "Slow down and proceed with caution; you do not need to stop", "de": "Langsamer werden und vorsichtig weiterfahren; anhalten musst du nicht" }
+    ],
+    "answer": 2,
+    "explain": "Gelbes Blinklicht (flashing yellow light) ist eine Warnung: PROCEED WITH CAUTION. Werde langsamer und sei aufmerksam, anhalten musst du nicht. Anhalten musst du bei rotem Blinklicht (flashing red).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Flashing Yellow Light" }
+  },
+  {
+    "id": "sig-06",
+    "topic": "signals",
+    "q": {
+      "en": "You are in a left-turn lane and the signal shows a flashing yellow arrow. What does it mean?",
+      "de": "Du stehst auf der Linksabbiegespur, und die Ampel zeigt einen gelb blinkenden Pfeil (flashing yellow arrow). Was bedeutet das?"
+    },
+    "options": [
+      { "en": "You may turn left after yielding to oncoming traffic", "de": "Du darfst links abbiegen, nachdem du den Gegenverkehr durchgelassen hast" },
+      { "en": "You may turn left; oncoming traffic is stopped by a red light", "de": "Du darfst links abbiegen; der Gegenverkehr hat Rot" },
+      { "en": "You must stay stopped until the arrow turns green", "de": "Du musst stehen bleiben, bis der Pfeil grün wird" }
+    ],
+    "answer": 0,
+    "explain": "Der gelb blinkende Pfeil (flashing yellow arrow) erlaubt das Abbiegen, aber ungeschützt (not protected): Lass den Gegenverkehr durch und biege dann vorsichtig links ab. Nur beim grünen Pfeil (green arrow) hat der Gegenverkehr Rot.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Flashing Yellow Arrow" }
+  },
+  {
+    "id": "sig-07",
+    "topic": "signals",
+    "q": {
+      "en": "You are in a left-turn lane and the signal shows a green arrow. What does this mean?",
+      "de": "Du stehst auf der Linksabbiegespur, und die Ampel zeigt einen grünen Pfeil (green arrow). Was bedeutet das?"
+    },
+    "options": [
+      { "en": "Stop first, then turn when it is safe", "de": "Erst anhalten, dann abbiegen, wenn es sicher ist" },
+      { "en": "You may turn left, but you must yield to oncoming cars going straight", "de": "Du darfst links abbiegen, musst aber geradeaus fahrenden Gegenverkehr durchlassen" },
+      { "en": "You may make a protected left turn; oncoming traffic is stopped by a red light", "de": "Du darfst geschützt links abbiegen; der Gegenverkehr hat Rot" }
+    ],
+    "answer": 2,
+    "explain": "Ein grüner Pfeil (green arrow) bedeutet GO in Pfeilrichtung und erlaubt ein geschütztes Abbiegen (protected turn): Der Gegenverkehr wird durch Rot gestoppt. Vorher anhalten musst du nicht.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Green Arrow" }
+  },
+  {
+    "id": "sig-08",
+    "topic": "signals",
+    "q": {
+      "en": "Your light turns green, but a pedestrian is still crossing in front of your car. What should you do?",
+      "de": "Deine Ampel wird grün, aber vor deinem Auto überquert noch ein Fußgänger die Straße. Was tust du?"
+    },
+    "options": [
+      { "en": "Go, because the green light gives you the right-of-way", "de": "Fahren, weil Grün dir Vorfahrt gibt" },
+      { "en": "Wait until the pedestrian has finished crossing", "de": "Warten, bis der Fußgänger ganz hinüber ist" },
+      { "en": "Drive around the pedestrian if there is room", "de": "Um den Fußgänger herumfahren, wenn Platz ist" }
+    ],
+    "answer": 1,
+    "explain": "Grün (green light) bedeutet GO, aber du musst trotzdem für jedes Fahrzeug, jeden Radfahrer und jeden Fußgänger anhalten, die noch auf der Kreuzung sind. Auch bei Grün haben Fußgänger Vorrang (right-of-way).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Solid Green Light" }
+  },
+  {
+    "id": "sig-09",
+    "topic": "signals",
+    "q": {
+      "en": "You reach an intersection where the traffic lights are not working. What should you do?",
+      "de": "Du kommst an eine Kreuzung, an der die Ampeln ausgefallen sind (traffic light not working). Was tust du?"
+    },
+    "options": [
+      { "en": "Drive through without stopping if you are on the larger road", "de": "Ohne Anhalten durchfahren, wenn du auf der größeren Straße bist" },
+      { "en": "Stop as if there were STOP signs in all directions, then go when it is safe", "de": "Anhalten, als stünden in allen Richtungen STOP-Schilder, dann fahren, wenn es sicher ist" },
+      { "en": "Treat it like a flashing yellow light: slow down, but do not stop", "de": "Wie gelbes Blinklicht behandeln: langsamer werden, aber nicht anhalten" }
+    ],
+    "answer": 1,
+    "explain": "Fällt die Ampel aus, behandelst du die Kreuzung so, als stünden in allen Richtungen STOP-Schilder (STOP signs in all directions): anhalten und vorsichtig weiterfahren, wenn es sicher ist. Das gilt auch auf der größeren Straße.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Traffic Light Not Working" }
+  },
+  {
+    "id": "sig-10",
+    "topic": "signals",
+    "q": {
+      "en": "The pedestrian signal shows a flashing DON'T WALK (raised hand) with a countdown, and a pedestrian is still in the crosswalk. What must you do?",
+      "de": "Das Fußgängersignal zeigt ein blinkendes DON'T WALK (erhobene Hand) mit Countdown, und ein Fußgänger ist noch auf dem Überweg. Was musst du tun?"
+    },
+    "options": [
+      { "en": "Go, because pedestrians may not be in the crosswalk anymore", "de": "Fahren, weil Fußgänger jetzt nicht mehr auf dem Überweg sein dürfen" },
+      { "en": "Drive slowly past the pedestrian if there is room", "de": "Langsam am Fußgänger vorbeifahren, wenn Platz ist" },
+      { "en": "Yield to the pedestrian until they have finished crossing", "de": "Dem Fußgänger Vorrang lassen, bis er ganz hinüber ist" }
+    ],
+    "answer": 2,
+    "explain": "Bei blinkendem DON'T WALK (flashing raised hand) dürfen Fußgänger nicht mehr losgehen (do not start crossing). Du musst Fußgängern trotzdem Vorrang lassen (drivers must yield). Die Zahlen (numbers) zählen die Sekunden herunter, die zum Überqueren bleiben.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Flashing Don't Walk or Flashing Raised Hand" }
+  }
+]

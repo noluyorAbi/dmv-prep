@@ -1,0 +1,500 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { NUMBER_CARDS } from '../data/flashcards';
+import { SIGNS } from '../data/signs';
+import { signSvg } from '../lib/sign-svg';
+import '../styles/quiz.css';
+
+const signCards = SIGNS.map((s) => ({ id: s.id, svg: signSvg(s.id), en: s.en, de: s.de, meaning: s.meaning, ref: s.ref }));
+---
+<Base
+  narrow
+  title="Karteikarten: Schilder und Zahlen"
+  description={`Karteikarten für den California DMV Knowledge Test: ${NUMBER_CARDS.length} Zahlen (Fuß, mph, Tage, Promille, Punkte) und ${SIGNS.length} Verkehrszeichen mit Bedeutung, geprüft am Driver's Handbook.`}
+>
+  <header class="th">
+    <p class="eyebrow">Karteikarten</p>
+    <h1>Schilder und Zahlen</h1>
+    <p class="lead">Die Zahlen und Schilder, die im Test immer wieder vorkommen. Tippe auf eine Karte, um sie umzudrehen.</p>
+  </header>
+
+  <div class="fc" data-fc>
+    <div class="seg" role="tablist" aria-label="Kartenstapel">
+      <button type="button" role="tab" class="seg__btn" aria-selected="true" aria-controls="fc-stage" data-deck="numbers">Zahlen <span class="seg__n num">{NUMBER_CARDS.length}</span></button>
+      <button type="button" role="tab" class="seg__btn" aria-selected="false" aria-controls="fc-stage" data-deck="signs">Schilder <span class="seg__n num">{SIGNS.length}</span></button>
+    </div>
+
+    <div class="fc__stage" id="fc-stage" role="tabpanel">
+      <button type="button" class="card3d" data-card aria-describedby="fc-hint">
+        <span class="card3d__inner">
+          <span class="card3d__face card3d__front" data-front></span>
+          <span class="card3d__face card3d__back" data-back></span>
+        </span>
+      </button>
+      <p id="fc-hint" class="sr-only">Mit Leertaste oder Enter umdrehen, mit den Pfeiltasten blättern.</p>
+    </div>
+
+    <div class="fc__controls">
+      <button type="button" class="btn icon-only" data-prev aria-label="Vorherige Karte"><Icon name="left" /></button>
+      <p class="fc__pos num" aria-live="polite"><span data-pos>1</span> / <span data-len>{NUMBER_CARDS.length}</span></p>
+      <button type="button" class="btn icon-only" data-next aria-label="Nächste Karte"><Icon name="right" /></button>
+    </div>
+    <div class="fc__tools">
+      <button type="button" class="btn btn--ghost btn--sm" data-shuffle>Mischen</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-flip>Umdrehen</button>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="list-title">
+    <h2 id="list-title">Alle Karten auf einen Blick</h2>
+    <details class="disclosure">
+      <summary>Zahlen ({NUMBER_CARDS.length})</summary>
+      <div class="disclosure__body">
+        <dl class="numlist">
+          {NUMBER_CARDS.map((c) => (
+            <div class="numlist__row">
+              <dt class="numlist__a num">{c.a}</dt>
+              <dd>
+                <p class="numlist__q">{c.q}</p>
+                <p>{c.detail}</p>
+                <p class="numlist__en" lang="en">{c.en}</p>
+                <p class="numlist__ref">{c.ref}</p>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </details>
+    <details class="disclosure">
+      <summary>Schilder ({SIGNS.length})</summary>
+      <div class="disclosure__body">
+        <ul class="signlist">
+          {signCards.map((c) => (
+            <li class="signlist__row">
+              <div class="signlist__art" set:html={c.svg} />
+              <div>
+                <p class="signlist__en" lang="en">{c.en}</p>
+                <p class="signlist__de">{c.de}</p>
+                <p>{c.meaning}</p>
+                <p class="numlist__ref">{c.ref}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <script is:inline type="application/json" id="fc-data" set:html={JSON.stringify({ numbers: NUMBER_CARDS, signs: signCards })} />
+</Base>
+
+<script>
+  import { esc, shuffle, prefersReducedMotion } from '../lib/util';
+
+  interface NumberCard { id: string; q: string; a: string; detail: string; en: string; ref: string }
+  interface SignCard { id: string; svg: string; en: string; de: string; meaning: string; ref: string }
+
+  const data = JSON.parse(document.getElementById('fc-data')!.textContent || '{}') as { numbers: NumberCard[]; signs: SignCard[] };
+  const root = document.querySelector<HTMLElement>('[data-fc]')!;
+  const card = root.querySelector<HTMLButtonElement>('[data-card]')!;
+  const front = root.querySelector<HTMLElement>('[data-front]')!;
+  const back = root.querySelector<HTMLElement>('[data-back]')!;
+  const pos = root.querySelector<HTMLElement>('[data-pos]')!;
+  const len = root.querySelector<HTMLElement>('[data-len]')!;
+
+  let deck: 'numbers' | 'signs' = 'numbers';
+  let order: number[] = data.numbers.map((_, i) => i);
+  let i = 0;
+
+  function render(dir = 0) {
+    card.classList.remove('is-flipped');
+    card.setAttribute('aria-pressed', 'false');
+    if (deck === 'numbers') {
+      const c = data.numbers[order[i]!]!;
+      front.innerHTML = `<span class="fc-kicker">Frage</span><span class="fc-q">${esc(c.q)}</span><span class="fc-tap">Tippen zum Umdrehen</span>`;
+      back.innerHTML = `<span class="fc-a num">${esc(c.a)}</span><span class="fc-detail">${esc(c.detail)}</span><span class="fc-en" lang="en">${esc(c.en)}</span><span class="fc-ref">${esc(c.ref)}</span>`;
+      card.setAttribute('aria-label', `Karte ${i + 1}: ${c.q}`);
+    } else {
+      const c = data.signs[order[i]!]!;
+      front.innerHTML = `<span class="fc-kicker">Was bedeutet dieses Schild?</span><span class="fc-sign">${c.svg}</span><span class="fc-tap">Tippen zum Umdrehen</span>`;
+      back.innerHTML = `<span class="fc-a fc-a--sign" lang="en">${esc(c.en)}</span><span class="fc-de">${esc(c.de)}</span><span class="fc-detail">${esc(c.meaning)}</span><span class="fc-ref">${esc(c.ref)}</span>`;
+      card.setAttribute('aria-label', `Karte ${i + 1}: Was bedeutet dieses Schild?`);
+    }
+    pos.textContent = String(i + 1);
+    len.textContent = String(order.length);
+    if (dir && !prefersReducedMotion()) {
+      card.classList.remove('slide-l', 'slide-r');
+      void card.offsetWidth;
+      card.classList.add(dir > 0 ? 'slide-r' : 'slide-l');
+    }
+  }
+
+  function flip() {
+    const on = !card.classList.contains('is-flipped');
+    card.classList.toggle('is-flipped', on);
+    card.setAttribute('aria-pressed', String(on));
+  }
+
+  function go(d: number) {
+    i = (i + d + order.length) % order.length;
+    render(d);
+  }
+
+  function setDeck(next: 'numbers' | 'signs') {
+    deck = next;
+    order = (next === 'numbers' ? data.numbers : data.signs).map((_, k) => k);
+    i = 0;
+    root.querySelectorAll<HTMLButtonElement>('[data-deck]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.deck === next)));
+    render();
+  }
+
+  card.addEventListener('click', flip);
+  root.querySelector('[data-flip]')!.addEventListener('click', flip);
+  root.querySelector('[data-prev]')!.addEventListener('click', () => go(-1));
+  root.querySelector('[data-next]')!.addEventListener('click', () => go(1));
+  root.querySelector('[data-shuffle]')!.addEventListener('click', () => {
+    order = shuffle(order);
+    i = 0;
+    render(1);
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-deck]').forEach((b) =>
+    b.addEventListener('click', () => setDeck(b.dataset.deck as 'numbers' | 'signs')),
+  );
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+
+  // swipe left/right on touch screens
+  let x0: number | null = null;
+  card.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+  card.addEventListener('pointerup', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 60) {
+      e.preventDefault();
+      go(dx < 0 ? 1 : -1);
+      card.dataset.swiped = '1';
+    }
+  });
+  card.addEventListener('click', (e) => {
+    if (card.dataset.swiped) {
+      delete card.dataset.swiped;
+      e.stopImmediatePropagation();
+      card.classList.remove('is-flipped');
+    }
+  }, { capture: true });
+
+  render();
+</script>
+
+<style>
+  .th {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--r);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .seg__btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color var(--t-fast) var(--ease-out),
+      color var(--t-fast) var(--ease-out);
+  }
+
+  .seg__btn[aria-selected='true'] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.08), 0 0 0 1px var(--border);
+  }
+
+  .seg__n {
+    color: var(--text-3);
+    font-weight: 600;
+    margin-left: 2px;
+  }
+
+  .fc__stage {
+    perspective: 1200px;
+  }
+
+  .card3d {
+    display: block;
+    width: 100%;
+    min-height: 340px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 16px;
+    touch-action: pan-y;
+  }
+
+  .card3d__inner {
+    position: relative;
+    display: block;
+    min-height: 340px;
+    transform-style: preserve-3d;
+    transition: transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card3d.is-flipped .card3d__inner {
+    transform: rotateY(180deg);
+  }
+
+  .card3d__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .card3d__back {
+    transform: rotateY(180deg);
+    background: color-mix(in oklch, var(--accent-weak) 55%, var(--surface));
+    border-color: var(--accent-line);
+  }
+
+  .card3d:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  .card3d.slide-r .card3d__inner {
+    animation: card-in-r 260ms var(--ease-out);
+  }
+
+  .card3d.slide-l .card3d__inner {
+    animation: card-in-l 260ms var(--ease-out);
+  }
+
+  @keyframes card-in-r {
+    from { opacity: 0; transform: translateX(18px); }
+  }
+
+  @keyframes card-in-l {
+    from { opacity: 0; transform: translateX(-18px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card3d__inner {
+      transition: none;
+    }
+
+    .card3d.is-flipped .card3d__inner {
+      transform: none;
+    }
+
+    .card3d__face {
+      backface-visibility: visible;
+      transition: opacity 120ms linear;
+    }
+
+    .card3d__back {
+      transform: none;
+      opacity: 0;
+    }
+
+    .card3d.is-flipped .card3d__back {
+      opacity: 1;
+    }
+
+    .card3d.is-flipped .card3d__front {
+      opacity: 0;
+    }
+  }
+
+  :global(.fc-kicker) {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  :global(.fc-q) {
+    font-size: 1.3125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    max-width: 26rem;
+    text-wrap: balance;
+  }
+
+  :global(.fc-tap) {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+
+  :global(.fc-sign .sign) {
+    height: 150px;
+    width: auto;
+  }
+
+  :global(.fc-a) {
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  :global(.fc-a--sign) {
+    font-size: 1.5rem;
+    letter-spacing: 0;
+  }
+
+  :global(.fc-de) {
+    font-weight: 700;
+  }
+
+  :global(.fc-detail) {
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 28rem;
+  }
+
+  :global(.fc-en) {
+    font-size: 0.875rem;
+    color: var(--text-2);
+    font-style: italic;
+    max-width: 28rem;
+  }
+
+  :global(.fc-ref) {
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+
+  .fc__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .icon-only {
+    width: 56px;
+    padding: 0;
+  }
+
+  .fc__pos {
+    font-weight: 700;
+    color: var(--text-2);
+  }
+
+  .fc__tools {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .numlist {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .numlist__row {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .numlist__a {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 1.0625rem;
+  }
+
+  .numlist dd {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text);
+  }
+
+  .numlist__q {
+    font-weight: 700;
+  }
+
+  .numlist__en {
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--text-2);
+  }
+
+  .numlist__ref {
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+
+  .signlist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .signlist__row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .signlist__art :global(.sign) {
+    width: 72px;
+    height: 72px;
+  }
+
+  .signlist__en {
+    font-weight: 800;
+  }
+
+  .signlist__de {
+    font-weight: 600;
+    color: var(--text-2);
+  }
+</style>

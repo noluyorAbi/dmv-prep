@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Checklist, { type CheckItem } from '../components/Checklist.astro';
+
+const docs: CheckItem[] = [
+  {
+    id: 'passport',
+    title: 'Reisepass mit gültigem J-1 Visum',
+    body: 'Original, nicht abgelaufen. Der DMV führt für Nicht-US-Bürger ausdrücklich auf: „Unexpired foreign passport with valid U.S. Visa and approved I-94 form“.',
+    tag: 'Pflicht',
+  },
+  {
+    id: 'i94',
+    title: 'I-94 (Ausdruck)',
+    body: 'Dein aktuelles I-94 Record, ausgedruckt von <a href="https://i94.cbp.dhs.gov/" rel="noopener">i94.cbp.dhs.gov</a>. Gehört zum Identitätsnachweis mit dem Pass.',
+    tag: 'Pflicht',
+  },
+  {
+    id: 'ds2019',
+    title: 'DS-2019',
+    body: 'Steht nicht in der DMV-Liste der Identitätsdokumente, belegt aber deinen J-1 Status und dessen Dauer. Mitnehmen, damit eine Rückfrage nicht an einem fehlenden Papier scheitert.',
+    tag: 'Empfohlen',
+  },
+  {
+    id: 'ssn',
+    title: 'Social Security Number (SSN)',
+    body: 'Die Nummer gibst du im Antrag an, der DMV prüft sie elektronisch bei der Social Security Administration. Ein älteres DMV-Merkblatt (FFDL 5) verlangt für REAL ID einen Nachweis der SSN, also die Karte zur Sicherheit mitnehmen.',
+    tag: 'Pflicht',
+  },
+  {
+    id: 'residency',
+    title: 'Zwei Nachweise deines Wohnsitzes in Kalifornien',
+    body: 'Für REAL ID sind <strong>zwei verschiedene</strong> Dokumente nötig. Beide mit Vor- und Nachnamen und derselben Adresse wie im Antrag. Kopien und ausgedruckte Online-Dokumente sind für den Wohnsitz erlaubt. Beispiele: Mietvertrag mit Unterschrift von Vermieter und Mieter, Strom-, Gas-, Internet- oder Handyrechnung, Kontoauszug, Versicherungsunterlagen (Kranken-, Auto-, Hausratversicherung), Arbeitgeber-Unterlagen, Schreiben einer Schule oder Uni mit Geburtsdatum, Arztunterlagen, Steuerbescheid, Adressänderungs-Bestätigung der US-Post.',
+    tag: 'Pflicht',
+  },
+  {
+    id: 'confirmation',
+    title: 'Bestätigungscode des Online-Antrags',
+    body: 'Nach dem Online-Antrag (Driver’s License & ID Card Application) bekommst du eine Bestätigungsnummer per E-Mail. Damit findet der DMV-Mitarbeiter deinen Antrag.',
+    tag: 'Pflicht',
+  },
+  {
+    id: 'fee',
+    title: 'Gebühr: $46 (Class C, Erstantrag)',
+    body: 'Laut aktueller DMV-Gebührentabelle. Der Antrag ist 12 Monate gültig und enthält drei Versuche pro Test. Kartenzahlung kostet eine nicht erstattbare Servicegebühr des Zahlungsdienstleisters (der DMV nennt 2,1 % für Digital Wallets), bar zahlst du genau $46.',
+    tag: 'Pflicht',
+  },
+  {
+    id: 'license',
+    title: 'Deutscher Führerschein',
+    body: 'Mitbringen schadet nicht. Er ersetzt in Kalifornien aber weder den Wissenstest noch die Fahrprüfung.',
+    tag: 'Empfohlen',
+  },
+  {
+    id: 'glasses',
+    title: 'Brille oder Kontaktlinsen',
+    body: 'Falls du sie brauchst: Im Büro gibt es einen Sehtest. Mit Sehhilfe bestanden bedeutet einen Vermerk (corrective lenses) auf dem Führerschein.',
+    tag: 'Falls nötig',
+  },
+  {
+    id: 'namechange',
+    title: 'Nachweis einer Namensänderung',
+    body: 'Nur wenn der Name auf deinen Dokumenten nicht überall gleich ist, zum Beispiel nach einer Heirat.',
+    tag: 'Falls nötig',
+  },
+];
+---
+<Base
+  narrow
+  title="REAL ID mit J-1 Visum: Dokumente und Checkliste"
+  description="REAL ID Führerschein in Kalifornien mit J-1 Visum: welche Dokumente du brauchst (Pass, I-94, DS-2019, SSN, zwei Wohnsitznachweise), was es kostet und wie lange die Karte gilt. Mit abhakbarer Checkliste."
+>
+  <article class="prose">
+    <p class="eyebrow">Ratgeber</p>
+    <h1>REAL ID mit J-1 Visum</h1>
+    <p class="lead">
+      Was du für einen REAL ID Führerschein (Class C) als J-1 Austauschbesucher zum DMV mitbringen musst. Hake ab, was du schon in der Mappe hast. Der Haken bleibt nur auf diesem Gerät gespeichert.
+    </p>
+
+    <div class="callout callout--accent">
+      <strong>REAL ID</strong> erkennst du am goldenen Bären mit Stern oben rechts auf der Karte. Seit dem 7. Mai 2025 brauchst du sie (oder z. B. deinen Reisepass), um innerhalb der USA zu fliegen und gesicherte Bundesgebäude zu betreten. Karten ohne REAL ID tragen den Hinweis „Federal Limits Apply“.
+    </div>
+
+    <h2>Checkliste für den DMV-Termin</h2>
+    <Checklist group="realid" items={docs} label="Dokumente für REAL ID mit J-1" />
+
+    <h2>Gut zu wissen mit J-1</h2>
+    <ul>
+      <li><strong>Gültigkeit:</strong> Mit befristetem Aufenthaltsstatus läuft dein Führerschein am selben Tag ab wie dein Aufenthaltsdokument (<span lang="en">limited term</span>). Wird dein Status verlängert, bekommst du mit dem neuen Nachweis eine neue Karte.</li>
+      <li><strong>Fristen:</strong> Dein Aufenthaltsdokument muss beim Start des Antrags noch mindestens 30 Tage gültig sein. Damit dir die Karte ausgestellt wird, mindestens 60 Tage ab Antragsdatum.</li>
+      <li><strong>Prüfung durch die Einwanderungsbehörde:</strong> Der DMV gleicht deine Dokumente elektronisch mit der USCIS ab. Klappt das nicht automatisch, schickt er eine Kopie zur Prüfung. Dann bekommst du nach bestandenen Tests einen vorläufigen Führerschein. Dauert die Prüfung länger als 75 Tage, meldet sich der DMV per Brief.</li>
+      <li><strong>Erster REAL ID Antrag nur vor Ort:</strong> Beim ersten Mal musst du persönlich ins DMV-Büro. Lade die Dokumente aber schon im Online-Antrag hoch, das spart Zeit. Die Originale bringst du trotzdem mit.</li>
+      <li><strong>Identität:</strong> Identitätsdokumente nur im Original oder als beglaubigte Kopie. Für den Wohnsitz reichen Kopien oder Ausdrucke.</li>
+      <li><strong>Name überall gleich:</strong> Dein vollständiger Name muss auf Identitätsdokument und Antrag übereinstimmen. Die Wohnsitznachweise brauchen Vor- und Nachnamen und dieselbe Adresse wie der Antrag.</li>
+    </ul>
+
+    <h2>Typische Wohnsitznachweise für Austauschbesucher</h2>
+    <p>Wer neu in Kalifornien ist, hat oft noch keine Stromrechnung auf eigenen Namen. Diese Dokumente stehen ebenfalls auf der offiziellen Liste:</p>
+    <ul>
+      <li>Mietvertrag mit Unterschrift von Vermieter und Mieter</li>
+      <li>Handyrechnung (zählt als <span lang="en">home utility bill</span>)</li>
+      <li>Kontoauszug oder Schreiben deiner Bank oder Kreditkartenfirma</li>
+      <li>Versicherungsunterlagen: Kranken-, Zahn-, Auto- oder Mieterversicherung</li>
+      <li>Unterlagen des Arbeitgebers (<span lang="en">employment documents</span>)</li>
+      <li>Ein Schreiben auf Briefkopf von Arbeitgeber oder Behörde, das bestätigt, dass du in Kalifornien wohnst</li>
+    </ul>
+    <p class="small muted">Beide Dokumente müssen sich unterscheiden (zum Beispiel Mietvertrag und Kontoauszug), und beide nennen dieselbe Adresse.</p>
+
+    <p class="small muted">
+      Quellen: dmv.ca.gov REAL ID, What Is REAL ID?, REAL ID Info: Non-U.S. Citizens, Limited Term for Legal Presence, Licensing Fees, Payments and Refunds, REAL ID Checklist, Fast Facts FFDL 5 (REV. 6/2020), Residency Documents List.
+      Stand: 3. Dezember 2026. Anforderungen können sich ändern, prüfe vor dem Termin die <a href="https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/real-id/real-id-checklist/" rel="noopener">offizielle REAL ID Checkliste</a>. <a href="/quellen/">Alle Quellen</a>
+    </p>
+  </article>
+</Base>

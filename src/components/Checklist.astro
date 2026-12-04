@@ -1,0 +1,104 @@
+---
+// Checkable list. State persists in localStorage (state.check) under "<group>:<item id>".
+export interface CheckItem {
+  id: string;
+  title: string;
+  body?: string;
+  /** small tag after the title */
+  tag?: 'Pflicht' | 'Empfohlen' | 'Falls nötig';
+}
+
+interface Props {
+  group: string;
+  items: CheckItem[];
+  label: string;
+}
+
+const { group, items, label } = Astro.props;
+---
+<div class="cl" data-checklist={group}>
+  <div class="cl__head">
+    <p class="cl__progress small" aria-live="polite"><strong class="num" data-done>0</strong> von <span class="num">{items.length}</span> erledigt</p>
+    <button type="button" class="btn btn--ghost btn--sm" data-clear hidden>Zurücksetzen</button>
+  </div>
+  <div class="meter meter--ok cl__meter" aria-hidden="true"><span></span></div>
+  <ul class="checklist" aria-label={label}>
+    {items.map((item) => (
+      <li>
+        <label class="check">
+          <input type="checkbox" data-check={`${group}:${item.id}`} />
+          <span>
+            <span class="check__title">
+              {item.title}
+              {item.tag && <span class={item.tag === 'Pflicht' ? 'tag-required' : 'tag-optional'}>{item.tag}</span>}
+            </span>
+            {item.body && <span class="check__body" set:html={item.body} />}
+          </span>
+        </label>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import { load, setCheck, update } from '../lib/storage';
+
+  document.querySelectorAll<HTMLElement>('[data-checklist]').forEach((list) => {
+    const boxes = [...list.querySelectorAll<HTMLInputElement>('input[data-check]')];
+    const done = list.querySelector<HTMLElement>('[data-done]')!;
+    const bar = list.querySelector<HTMLElement>('.cl__meter > span')!;
+    const clear = list.querySelector<HTMLButtonElement>('[data-clear]')!;
+
+    const sync = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      done.textContent = String(n);
+      bar.style.setProperty('--p', String(boxes.length ? n / boxes.length : 0));
+      clear.hidden = n === 0;
+    };
+
+    const s = load();
+    for (const b of boxes) b.checked = !!s.check[b.dataset.check!];
+    sync();
+
+    for (const b of boxes) {
+      b.addEventListener('change', () => {
+        setCheck(b.dataset.check!, b.checked);
+        sync();
+      });
+    }
+    clear.addEventListener('click', () => {
+      update((st) => {
+        for (const b of boxes) delete st.check[b.dataset.check!];
+      });
+      for (const b of boxes) b.checked = false;
+      sync();
+    });
+  });
+</script>
+
+<style>
+  .cl {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cl__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+  }
+
+  .cl__progress {
+    color: var(--text-2);
+  }
+
+  .cl__meter {
+    margin-bottom: 8px;
+  }
+
+  .check__body :global(a) {
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Checklist, { type CheckItem } from '../components/Checklist.astro';
+
+const predrive: CheckItem[] = [
+  { id: 'window', title: '1. Fahrerfenster (Driver window)', body: 'Das Fenster auf der Fahrerseite muss sich öffnen lassen.', tag: 'Pflicht' },
+  { id: 'windshield', title: '2. Windschutzscheibe (Windshield)', body: 'Freie, ungehinderte Sicht für dich und den Prüfer. Risse können zur Verschiebung des Tests führen.', tag: 'Pflicht' },
+  { id: 'mirrors', title: '3. Rückspiegel (Rear-view mirrors)', body: 'Mindestens zwei Spiegel, einer davon außen links. Der zweite innen oder außen rechts. Fest, heil, klare Sicht.', tag: 'Pflicht' },
+  { id: 'signals', title: '4. Blinker (Turn signals)', body: 'Links und rechts, vorne und hinten funktionsfähig.', tag: 'Pflicht' },
+  { id: 'brakelights', title: '5. Bremslichter (Brake lights)', body: 'Linkes und rechtes Bremslicht funktionieren (das mittlere dritte Bremslicht zählt nicht).', tag: 'Pflicht' },
+  { id: 'tires', title: '6. Reifen (Tires)', body: 'Mindestens 1/32 Zoll Profiltiefe in zwei nebeneinanderliegenden Rillen, keine abgefahrenen Reifen. Kein Notrad (donut).', tag: 'Pflicht' },
+  { id: 'footbrake', title: '7. Fußbremse (Foot brake)', body: 'Durchgetreten mindestens 1 Zoll Abstand zwischen Pedal und Boden.', tag: 'Pflicht' },
+  { id: 'horn', title: '8. Hupe (Horn)', body: 'Original für das Fahrzeug, funktionsfähig und mindestens 200 Fuß weit hörbar. Keine Fahrradhupe.', tag: 'Pflicht' },
+  { id: 'parkingbrake', title: '9. Feststellbremse (Emergency / parking brake)', body: 'Zeigen, wie man sie anzieht und löst. Funktioniert sie nicht, wird der Test verschoben.', tag: 'Pflicht' },
+  { id: 'arm', title: '10. Handzeichen (Arm signals)', body: 'Links abbiegen: linken Arm gerade aus dem Fenster. Rechts abbiegen: Unterarm nach oben angewinkelt. Langsamer werden oder anhalten: Unterarm nach unten angewinkelt.', tag: 'Pflicht' },
+  { id: 'wipers', title: '11. Scheibenwischer (Windshield wipers)', body: 'Schalter finden und bedienen können.', tag: 'Pflicht' },
+  { id: 'defroster', title: '12. Gebläse für die Frontscheibe (Defroster)', body: 'Knopf für die Frontscheibenheizung bzw. das Gebläse finden.', tag: 'Pflicht' },
+  { id: 'flashers', title: '13. Warnblinker (Emergency flashers)', body: 'Schalter für die Warnblinkanlage finden.', tag: 'Pflicht' },
+  { id: 'headlights', title: '14. Scheinwerfer (Headlights)', body: 'Lichtschalter finden.', tag: 'Pflicht' },
+  { id: 'door', title: '15. Beifahrertür (Passenger door)', body: 'Die vordere Beifahrertür muss sich öffnen und schließen lassen.', tag: 'Pflicht' },
+  { id: 'glovebox', title: '16. Handschuhfach (Glove box)', body: 'Die Klappe muss sicher geschlossen sein.', tag: 'Pflicht' },
+  { id: 'belts', title: '17. Sicherheitsgurte (Seat belts)', body: 'Gurte für dich und den Prüfer funktionieren und werden angelegt.', tag: 'Pflicht' },
+];
+
+const bring: CheckItem[] = [
+  { id: 'permit', title: 'Instruction Permit bzw. Führerschein', body: 'Den Lernführerschein (instruction permit), den du nach dem Wissenstest bekommst.', tag: 'Pflicht' },
+  { id: 'escort', title: 'Begleitperson mit kalifornischem Führerschein', body: 'Mindestens 18 Jahre alt. Mit ausländischem Führerschein brauchst du laut DMV eine Begleitperson für die Fahrt zum Test und zurück.', tag: 'Pflicht' },
+  { id: 'car', title: 'Verkehrssicheres Auto', body: 'Es muss den Pre-Drive-Check oben bestehen.', tag: 'Pflicht' },
+  { id: 'insurance', title: 'Versicherungsnachweis und Fahrzeugschein (registration)', body: 'Gültiger Nachweis der Versicherung und der Zulassung, im Auto.', tag: 'Pflicht' },
+  { id: 'rental', title: 'Bei Mietwagen: dein Name im Mietvertrag', body: 'Der Vertrag darf Fahrprüfungen nicht ausschließen.', tag: 'Falls nötig' },
+  { id: 'glasses', title: 'Brille oder Kontaktlinsen', body: 'Falls du beim Sehtest mit Sehhilfe getestet wurdest.', tag: 'Falls nötig' },
+];
+---
+<Base
+  narrow
+  title="Fahrprüfung (Behind-the-Wheel Test)"
+  description="Behind-the-Wheel Drive Test in Kalifornien mit ausländischem Führerschein: Pre-Drive Checklist, Bewertung, Critical Driving Errors (sofort durchgefallen) und Tipps, geprüft an den offiziellen DMV-Kriterien."
+>
+  <article class="prose">
+    <p class="eyebrow">Ratgeber</p>
+    <h1>Fahrprüfung <span class="muted" lang="en">(Behind-the-Wheel Drive Test)</span></h1>
+    <p class="lead">
+      Mit einem Führerschein aus einem anderen Land musst du in Kalifornien neben dem Wissenstest auch die praktische Fahrprüfung bestehen.
+      Hier steht, was der Prüfer kontrolliert, wie bewertet wird und welche Fehler sofort zum Durchfallen führen.
+    </p>
+
+    <div class="callout callout--accent">
+      <strong>Kurz gesagt:</strong> Die Prüfung hat zwei Teile: den <span lang="en">Pre-Drive Safety Check</span> am stehenden Auto und die
+      <span lang="en">Driving Performance Evaluation (DPE)</span>, die eigentliche Fahrt. Bestanden hast du mit höchstens 15 Fehlern bei den
+      Fahrmanövern, keinem einzigen <span lang="en">Critical Driving Error</span> und höchstens 3 Fehlern bei den Punkten 9 bis 14 des Pre-Drive-Checks.
+    </div>
+
+    <h2>Vor dem Termin</h2>
+    <ul>
+      <li>Fahrprüfungen gibt es nur mit Termin. Buchen kannst du online auf dmv.ca.gov.</li>
+      <li>Nach bestandenem Wissenstest bekommst du einen Lernführerschein (<span lang="en">instruction permit</span>). Üben darfst du damit mit einem Fahrer mit kalifornischem Führerschein, der mindestens 18 Jahre alt ist und so nah sitzt, dass er eingreifen kann.</li>
+      <li>Fahrassistenten wie automatisches Einparken, Spurhalteassistent und Abstandstempomat (<span lang="en">adaptive cruise control</span>) sind in der Prüfung nicht erlaubt. Rückfahrkamera und Totwinkel-Warner sind erlaubt, ersetzen aber nicht den Blick über die Schulter.</li>
+      <li>Aufnahmegeräte (Dashcam mit Ton oder Bild) sind während der Prüfung verboten. Lassen sie sich nicht ausschalten, musst du sie abdecken.</li>
+      <li>Ein Dolmetscher darf nur beim Pre-Drive-Check helfen, nicht mitfahren. Im Auto sitzt nur der Prüfer.</li>
+    </ul>
+
+    <h2>Das bringst du mit</h2>
+    <Checklist group="btw-bring" items={bring} label="Mitbringen zur Fahrprüfung" />
+
+    <h2>Pre-Drive Safety Check</h2>
+    <p>
+      Bevor es losgeht, lässt dich der Prüfer diese 17 Punkte zeigen oder vorführen. Hake ab, was du an deinem Auto geprüft und geübt hast.
+    </p>
+    <div class="callout small">
+      <strong>Wichtig:</strong> Fällt einer der Punkte 1 bis 8 oder 15 bis 17 am Auto durch (<span lang="en">mechanical failure</span>), wird der Test verschoben.
+      Kannst du 4 oder mehr der Punkte 9 bis 14 nicht finden oder vorführen, gilt die Prüfung als nicht bestanden. Bei schlechtem Wetter musst du zeigen, dass Punkte 11 bis 14 funktionieren.
+    </div>
+    <Checklist group="btw-predrive" items={predrive} label="Pre-Drive Safety Check" />
+
+    <h2>So wird bewertet</h2>
+    <p>Der Prüfer bewertet nach festen DMV-Kriterien. Bei jeder Aktion zählt der <span lang="en">traffic check</span>: Verkehr beobachten und richtig reagieren.</p>
+    <div class="scoring">
+      <details class="disclosure">
+        <summary>Rückwärtsfahren (Backing)</summary>
+        <div class="disclosure__body">
+          <p>Rechts an den Bordstein fahren, dann <strong>3 Fahrzeuglängen gerade rückwärts</strong>, höchstens <strong>3 Fuß vom Bordstein</strong> entfernt. Höchstens 1 Korrektur (jede Vorwärtsbewegung zählt als Korrektur).</p>
+          <p>Über die rechte Schulter durch die Heckscheibe schauen, nicht nur auf Spiegel oder Kamera. Beim An- und Abfahren blinken und den toten Winkel prüfen.</p>
+        </div>
+      </details>
+      <details class="disclosure">
+        <summary>Anhalten an Kreuzungen (Stop)</summary>
+        <div class="disclosure__body">
+          <p>Vollständig anhalten, ohne zu rollen. Hinter der Haltelinie (<span lang="en">limit line</span>) innerhalb von etwa 6 Fuß, also einer halben Wagenlänge. Ohne Haltelinie: vor dem Überweg, sonst vor der Kreuzung.</p>
+          <p>Hinter einem anderen Auto so halten, dass du dessen Hinterreifen siehst.</p>
+        </div>
+      </details>
+      <details class="disclosure">
+        <summary>Abbiegen (Turns)</summary>
+        <div class="disclosure__body">
+          <p>Mindestens <strong>100 Fuß vorher blinken</strong>. Für Rechtsabbieger mit Radweg: innerhalb von 200 Fuß vor der Kurve in den Radweg, vorher Schulterblick. Mittlere Linksabbiegespur höchstens 200 Fuß nutzen.</p>
+          <p>Beim Warten aufs Linksabbiegen die <strong>Räder geradeaus</strong> lassen. In der richtigen Spur enden, nicht zu weit oder zu eng abbiegen. Blinker danach ausschalten.</p>
+        </div>
+      </details>
+      <details class="disclosure">
+        <summary>Spurwechsel (Lane change)</summary>
+        <div class="disclosure__body">
+          <p>Blinken, Spiegel, <strong>Schulterblick</strong> in die Richtung des Wechsels, auf eine ausreichende Lücke warten, gleichmäßig lenken, Blinker aus. Vorher abbremsen ist nicht nötig.</p>
+        </div>
+      </details>
+      <details class="disclosure">
+        <summary>Fahren in Wohn- und Geschäftsvierteln</summary>
+        <div class="disclosure__body">
+          <p>Tempolimit einhalten, bei Hindernissen langsamer, in der Mitte der Spur bleiben, Abstand nach vorne und zur Seite halten. Auf Einfahrten, Fußgänger, Radfahrer und einparkende Autos achten.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2>Critical Driving Errors: sofort durchgefallen</h2>
+    <p>Schon <strong>ein</strong> kritischer Fehler beendet die Prüfung mit „nicht bestanden“:</p>
+    <ul class="cde">
+      <li><strong>Eingreifen des Prüfers:</strong> Der Prüfer muss körperlich oder mit Worten eingreifen (zum Beispiel laut „Stop“). Auch: 3 Versuche beim Rückwärtsfahren.</li>
+      <li><strong>Etwas berühren:</strong> ein Auto, Gegenstand, Radfahrer, Fußgänger oder Tier, obwohl es vermeidbar war. Über den Bordstein oder auf den Gehweg fahren.</li>
+      <li><strong>Zeichen oder Ampeln missachten:</strong> schneller als Schrittgeschwindigkeit (4 mph) über ein Stoppschild, ein rotes Blinklicht oder beim Rechtsabbiegen bei Rot. Bei Rot nicht anhalten und warten. Unnötiger Halt bei Grün. Fahrbahnmarkierungen, Pfeile, Sperrflächen, Bordsteinfarben oder Pylonen missachten.</li>
+      <li><strong>Sicherheitspersonal missachten:</strong> an einem Schulbus mit roten Blinklichtern vorbeifahren, für ein Einsatzfahrzeug nicht rechts ranfahren, Anweisungen von Polizei oder Feuerwehr nicht befolgen.</li>
+      <li><strong>Gefährliche Manöver:</strong> andere zum Ausweichen zwingen. An einer Kreuzung ohne Schilder bei Gefahr nicht nach links und rechts schauen. Die Kreuzung blockieren. Kein Spiegel- oder Schulterblick beim Spurwechsel, Einfädeln, Rückwärtsfahren, Rechtsabbiegen mit Radweg oder Losfahren vom Bordstein.</li>
+      <li><strong>Geschwindigkeit:</strong> 10 mph über dem Limit, oder 10 mph darunter ohne Grund. Zu schnell oder zu langsam für die Situation.</li>
+      <li><strong>Hilfsausrüstung:</strong> Scheibenwischer, Gebläse oder Licht nicht einschalten, obwohl Wetter oder Dunkelheit es verlangen.</li>
+      <li><strong>Spurfehler:</strong> mehr als 200 Fuß im Radweg oder in der mittleren Linksabbiegespur, geradeaus aus einer Abbiegespur, aus der falschen Spur abbiegen, unnötig auf der Gegenfahrbahn.</li>
+    </ul>
+
+    <h2>Die häufigsten Stolperfallen</h2>
+    <p>Abgeleitet aus den offiziellen Bewertungskriterien, darauf achten Prüfer bei jeder Fahrt:</p>
+    <ol>
+      <li><strong>Rollender Stopp.</strong> Mit mehr als Schrittgeschwindigkeit (4 mph) über ein Stoppschild zu rollen ist ein kritischer Fehler. Komplett zum Stillstand kommen, dann in alle Richtungen schauen.</li>
+      <li><strong>Fehlender Schulterblick.</strong> Vor jedem Spurwechsel, beim Losfahren vom Bordstein, beim Rückwärtsfahren und vor dem Rechtsabbiegen über einen Radweg den Kopf drehen, deutlich sichtbar.</li>
+      <li><strong>Rechts bei Rot ohne vollständigen Halt.</strong> Erst ganz anhalten, Fußgänger durchlassen, dann abbiegen. Bei NO TURN ON RED oder rotem Pfeil gar nicht.</li>
+      <li><strong>Zu weit über die Haltelinie.</strong> Die Fahrzeugfront bleibt hinter der Linie, nicht im Überweg.</li>
+      <li><strong>Räder eingeschlagen beim Warten.</strong> Beim Warten aufs Linksabbiegen Räder geradeaus, sonst schiebt ein Auffahrunfall dich in den Gegenverkehr.</li>
+      <li><strong>Blinker vergessen oder nicht ausgeschaltet.</strong> 100 Fuß vor dem Abbiegen setzen, danach zurücknehmen.</li>
+      <li><strong>Unsicheres Tempo.</strong> In Schulzonen 25 mph, wenn Kinder da sind. Nicht 10 mph zu langsam schleichen.</li>
+    </ol>
+
+    <h2>Wenn es nicht klappt</h2>
+    <p>
+      Du buchst einen neuen Termin an einem anderen Tag und zahlst eine Wiederholungsgebühr (laut aktueller DMV-Gebührentabelle $9, eine ältere DMV-Seite nennt noch $7).
+      Mit einem Antrag hast du <strong>drei Versuche</strong>, danach musst du neu beantragen.
+    </p>
+    <p class="small muted">
+      Quellen: California Driver's Handbook Section 3, DMV Driving Test Criteria (Pre-Drive Checklist, DPE Scoring Criteria), DPE Score Sheet (DL 32), dmv.ca.gov Driver's Licenses und Licensing Fees. <a href="/quellen/">Alle Quellen</a>
+    </p>
+  </article>
+</Base>
+
+<style>
+  .prose h1 .muted {
+    font-weight: 600;
+    font-size: 0.6em;
+    display: block;
+    margin-top: 4px;
+    letter-spacing: 0;
+  }
+
+  .scoring {
+    margin-top: 12px;
+  }
+
+  .cde li {
+    padding-left: 2px;
+  }
+
+  .cde li::marker {
+    color: var(--bad);
+  }
+</style>

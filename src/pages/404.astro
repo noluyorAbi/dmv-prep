@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { signSvg } from '../lib/sign-svg';
+---
+<Base narrow noindex title="Seite nicht gefunden" description="Diese Seite gibt es nicht.">
+  <section class="nf">
+    <div class="nf__sign" set:html={signSvg('wrong-way', { decorative: true })} />
+    <p class="eyebrow">Fehler 404</p>
+    <h1>Falsche Richtung.</h1>
+    <p class="lead">Diese Seite gibt es nicht. Wenden ist hier ausnahmsweise erlaubt.</p>
+    <div class="cluster">
+      <a class="btn btn--primary" href="/">Zur Startseite</a>
+      <a class="btn" href="/lernen/">Zum Lernen</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px 0;
+  }
+
+  .nf__sign :global(.sign) {
+    width: 132px;
+    height: auto;
+    margin-bottom: 8px;
+  }
+
+  .nf__sign :global(text) {
+    font-family: var(--font);
+    font-weight: 800;
+  }
+</style>

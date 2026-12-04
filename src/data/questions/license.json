@@ -1,0 +1,146 @@
+[
+  {
+    "id": "lic-01",
+    "topic": "license",
+    "q": {
+      "en": "As an adult, your license may be suspended if your driver's record shows which of these point totals?",
+      "de": "Du bist erwachsen. Bei welchem dieser Punktestände in deiner Fahrerakte (driver's record) kann dir der Führerschein vorübergehend entzogen werden (suspended)?"
+    },
+    "options": [
+      { "en": "4 points in 12 months", "de": "4 Punkte in 12 Monaten" },
+      { "en": "2 points in 12 months", "de": "2 Punkte in 12 Monaten" },
+      { "en": "3 points in 24 months", "de": "3 Punkte in 24 Monaten" }
+    ],
+    "answer": 0,
+    "explain": "Als Erwachsener kann dir der Führerschein vorübergehend entzogen werden (suspended) bei 4 Punkten in 12 Monaten, 6 Punkten in 24 Monaten oder 8 Punkten in 36 Monaten. Verurteilungen (convictions) und Unfälle bleiben 36 Monate oder länger in deiner Fahrerakte.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Points on Your Driver's Record" }
+  },
+  {
+    "id": "lic-02",
+    "topic": "license",
+    "q": {
+      "en": "A judge offers you traffic violator school for a one-point violation. How often can you choose this option?",
+      "de": "Ein Richter bietet dir wegen eines Ein-Punkt-Verstoßes (one-point violation) die Verkehrsschule (traffic violator school) an. Wie oft kannst du diese Möglichkeit wählen?"
+    },
+    "options": [
+      { "en": "Once in any 12-month period", "de": "Einmal innerhalb von 12 Monaten" },
+      { "en": "Once in any 18-month period", "de": "Einmal innerhalb von 18 Monaten" },
+      { "en": "As often as the judge offers it", "de": "So oft, wie der Richter es anbietet" }
+    ],
+    "answer": 1,
+    "explain": "Die Verkehrsschule (traffic violator school) kannst du nur einmal innerhalb von 18 Monaten wählen. Der Verstoß wird dann nicht an deine Versicherung gemeldet, bleibt aber in deiner Fahrerakte (driving record).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Traffic Violator School" }
+  },
+  {
+    "id": "lic-03",
+    "topic": "license",
+    "q": {
+      "en": "You get a traffic ticket and then fail to appear in court. What can happen?",
+      "de": "Du bekommst einen Strafzettel (traffic ticket) und erscheinst dann nicht vor Gericht. Was kann passieren?"
+    },
+    "options": [
+      { "en": "Nothing happens if you are 18 or older", "de": "Nichts, wenn du 18 oder älter bist" },
+      { "en": "The ticket is dropped and nothing goes on your driver's record", "de": "Der Strafzettel verfällt, und nichts wird in deine Fahrerakte eingetragen" },
+      { "en": "DMV may suspend your driving privilege until you appear", "de": "Die DMV kann dir die Fahrerlaubnis entziehen, bis du vor Gericht erscheinst" }
+    ],
+    "answer": 2,
+    "explain": "Mit deiner Unterschrift auf dem Strafzettel versprichst du, vor Gericht zu erscheinen. Erscheinst du nicht (failure to appear, FTA), kommt das in deine Fahrerakte, und die DMV kann Erwachsenen wie Minderjährigen die Fahrerlaubnis entziehen (suspend), bis sie erscheinen.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Points on Your Driver's Record" }
+  },
+  {
+    "id": "lic-04",
+    "topic": "license",
+    "q": {
+      "en": "You move to a new address. How soon must you notify DMV?",
+      "de": "Du ziehst an eine neue Adresse. Bis wann musst du das der DMV melden?"
+    },
+    "options": [
+      { "en": "Within 10 days", "de": "Innerhalb von 10 Tagen" },
+      { "en": "Within 20 days", "de": "Innerhalb von 20 Tagen" },
+      { "en": "When you next renew your license", "de": "Erst bei der nächsten Verlängerung deines Führerscheins" }
+    ],
+    "answer": 0,
+    "explain": "Nach einem Umzug musst du der DMV deine neue Adresse innerhalb von 10 Tagen melden, online unter dmv.ca.gov/addresschange oder per Post; einen neuen Führerschein bekommst du dadurch nicht automatisch. Die 20 Tage gelten für etwas anderes: So lange hast du Zeit, ein Fahrzeug aus einem anderen Bundesstaat anzumelden, nachdem du in Kalifornien ansässig wirst oder hier eine Arbeit annimmst.",
+    "ref": { "section": "Section 4: Changing, Replacing, and Renewing Your Driver's License", "heading": "Change Your Address" }
+  },
+  {
+    "id": "lic-05",
+    "topic": "license",
+    "q": {
+      "en": "A vehicle is sold in California. Which deadlines apply to the buyer and the seller?",
+      "de": "Ein Fahrzeug wird in Kalifornien verkauft. Welche Fristen gelten für Käufer und Verkäufer?"
+    },
+    "options": [
+      { "en": "Buyer: 5 days to transfer ownership; seller: 10 days to notify DMV", "de": "Käufer: 5 Tage für die Umschreibung; Verkäufer: 10 Tage für die Meldung an die DMV" },
+      { "en": "Buyer: 10 days to transfer ownership; seller: 5 days to notify DMV", "de": "Käufer: 10 Tage für die Umschreibung; Verkäufer: 5 Tage für die Meldung an die DMV" },
+      { "en": "Buyer and seller each have 30 days", "de": "Käufer und Verkäufer haben jeweils 30 Tage" }
+    ],
+    "answer": 1,
+    "explain": "Der Käufer hat 10 Tage, um das Fahrzeug auf seinen Namen umzuschreiben (transfer ownership). Der Verkäufer muss den Verkauf innerhalb von 5 Tagen mit der Notice of Transfer and Release of Liability melden (dmv.ca.gov/nrl).",
+    "ref": { "section": "Section 11: Vehicle Registration Requirements", "heading": "Buying or Selling a Vehicle" }
+  },
+  {
+    "id": "lic-06",
+    "topic": "license",
+    "q": {
+      "en": "You become a California resident and bring a car registered in another state. How long do you have to register it in California?",
+      "de": "Du wirst in Kalifornien ansässig (resident) und bringst ein Auto mit, das in einem anderen Bundesstaat zugelassen ist. Wie lange hast du Zeit, es in Kalifornien anzumelden?"
+    },
+    "options": [
+      { "en": "10 days", "de": "10 Tage" },
+      { "en": "60 days", "de": "60 Tage" },
+      { "en": "20 days", "de": "20 Tage" }
+    ],
+    "answer": 2,
+    "explain": "Nachdem du in Kalifornien ansässig wirst oder hier eine Arbeit annimmst, hast du 20 Tage, um dein Fahrzeug anzumelden. Es muss die kalifornischen Anforderungen erfüllen, auch die Abgasvorschriften (emission controls), sonst kann die DMV es nicht zulassen.",
+    "ref": { "section": "Section 11: Vehicle Registration Requirements", "heading": "Out-of-State Vehicles" }
+  },
+  {
+    "id": "lic-07",
+    "topic": "license",
+    "q": {
+      "en": "An unlicensed person is caught driving your vehicle. What can happen to your vehicle?",
+      "de": "Eine Person ohne Führerschein wird am Steuer deines Fahrzeugs erwischt. Was kann mit deinem Fahrzeug passieren?"
+    },
+    "options": [
+      { "en": "It may be impounded for 30 days", "de": "Es kann für 30 Tage beschlagnahmt werden (impounded)" },
+      { "en": "Nothing, because you were not the one driving", "de": "Nichts, weil du nicht selbst gefahren bist" },
+      { "en": "It may be impounded for one year", "de": "Es kann für ein Jahr beschlagnahmt werden" }
+    ],
+    "answer": 0,
+    "explain": "Wird eine Person ohne Führerschein (unlicensed person) am Steuer deines Fahrzeugs erwischt, kann es für 30 Tage beschlagnahmt werden (impounded), auch wenn du selbst nicht gefahren bist. Überlass dein Auto deshalb nur Personen mit gültigem Führerschein.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Evading Law Enforcement" }
+  },
+  {
+    "id": "lic-08",
+    "topic": "license",
+    "q": {
+      "en": "Your cargo extends more than 4 feet beyond the rear bumper. How must it be marked?",
+      "de": "Deine Ladung ragt mehr als 4 Fuß über die hintere Stoßstange hinaus. Wie muss sie gekennzeichnet sein?"
+    },
+    "options": [
+      { "en": "It needs no marking if it is tied down securely", "de": "Gar nicht, wenn sie sicher festgezurrt ist" },
+      { "en": "With a 12-inch red or fluorescent orange square flag, and two red lights at night", "de": "Mit einer quadratischen roten oder fluoreszierend orangen Flagge von 12 Zoll, nachts mit zwei roten Lichtern" },
+      { "en": "With a small white flag by day and one white light at night", "de": "Mit einer kleinen weißen Flagge am Tag und einem weißen Licht in der Nacht" }
+    ],
+    "answer": 1,
+    "explain": "Ragt Ladung mehr als 4 Fuß (ca. 1,2 m) über die hintere Stoßstange hinaus, braucht sie eine quadratische rote oder fluoreszierend orange Flagge von 12 Zoll (ca. 30 cm), nachts zwei rote Lichter. Zur Seite darf bei einem Pkw nichts über die linken Kotflügel (fenders) und höchstens 6 Zoll (ca. 15 cm) über die rechten Kotflügel hinausragen.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Other Important Roadway Information" }
+  },
+  {
+    "id": "lic-09",
+    "topic": "license",
+    "q": {
+      "en": "Which of these is against the law in a passenger vehicle?",
+      "de": "Was davon ist in einem Pkw verboten?"
+    },
+    "options": [
+      { "en": "Carrying cargo that extends 3 inches beyond the right fenders", "de": "Ladung transportieren, die 3 Zoll über die rechten Kotflügel hinausragt" },
+      { "en": "Placing a 5-inch square toll device at the top center of the windshield", "de": "Ein 5 Zoll großes, quadratisches Mautgerät (toll device) oben in der Mitte der Windschutzscheibe anbringen" },
+      { "en": "Smoking while a minor is in the vehicle", "de": "Rauchen, während eine minderjährige Person (minor) im Fahrzeug ist" }
+    ],
+    "answer": 2,
+    "explain": "Rauchen ist verboten, wenn eine minderjährige Person im Fahrzeug ist, und kann ein Bußgeld kosten. Erlaubt sind dagegen Ladung bis 6 Zoll (ca. 15 cm) über die rechten Kotflügel und ein 5 Zoll (ca. 13 cm) großes Mautgerät oben in der Mitte der Windschutzscheibe. Ebenfalls verboten sind Gegenstände, die am Rückspiegel hängen, und unleserliche oder veränderte Kennzeichen (license plates).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Other Important Roadway Information" }
+  }
+]

@@ -1,0 +1,36 @@
+---
+// Server-rendered question with its answer, for the "all questions" study list.
+import type { Question } from '../lib/types';
+import { signSvg } from '../lib/sign-svg';
+
+interface Props {
+  q: Question;
+}
+const { q } = Astro.props;
+---
+<article class="rv" id={q.id}>
+  {q.sign && <div class="rv__sign" set:html={signSvg(q.sign)} />}
+  <h3 class="rv__q" lang="en">{q.q.en}</h3>
+  <p class="rv__de">{q.q.de}</p>
+  <ul class="rv__opts">
+    {q.options.map((o, i) => (
+      <li class:list={['rv-opt', { 'rv-opt--right': i === q.answer }]}>
+        {i === q.answer ? (
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        ) : (
+          <span class="rv-dot" aria-hidden="true"></span>
+        )}
+        <span>
+          {i === q.answer && <span class="sr-only">Richtige Antwort: </span>}
+          <span lang="en">{o.en}</span>
+          <span class="rv-de">{o.de}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+  <p class="rv__explain">{q.explain}</p>
+  <p class="rv__ref">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    <span>{q.ref.section}, <span lang="en">{q.ref.heading}</span></span>
+  </p>
+</article>

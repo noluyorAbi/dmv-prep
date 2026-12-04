@@ -1,0 +1,579 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { EXAM } from '../data/exam';
+import { BANK } from '../data/bank';
+import '../styles/quiz.css';
+---
+<Base
+  narrow
+  title="Prüfungssimulation"
+  description={`Simuliere den California DMV Knowledge Test: ${EXAM.adult.questions} Fragen aus allen Themen, keine Lösungen während der Prüfung, Auswertung pro Thema und alle Fehler mit Erklärung.`}
+>
+  <div data-exam data-total={BANK.length}>
+    <header class="th">
+      <p class="eyebrow">Prüfung</p>
+      <h1>Prüfungssimulation</h1>
+      <p class="lead">Wie im DMV-Büro: Fragen aus allen Themen, keine Lösungen zwischendurch. Am Ende siehst du dein Ergebnis, deine Schwächen und jede falsche Antwort mit Erklärung.</p>
+    </header>
+
+    <form class="setup card card--pad-lg" data-setup>
+      <fieldset class="formats">
+        <legend class="setup__legend">Format</legend>
+        <label class="format">
+          <input type="radio" name="format" value="adult" checked />
+          <span class="format__body">
+            <span class="format__title">Erwachsene (18+)</span>
+            <span class="format__text num">{EXAM.adult.questions} Fragen, bestanden ab {EXAM.adult.pass} richtigen (max. {EXAM.adult.questions - EXAM.adult.pass} Fehler)</span>
+          </span>
+        </label>
+        <label class="format">
+          <input type="radio" name="format" value="minor" />
+          <span class="format__body">
+            <span class="format__title">Langform</span>
+            <span class="format__text num">{EXAM.minor.questions} Fragen, bestanden ab {EXAM.minor.pass} richtigen. Format für Antragsteller unter 18, gut als Härtetest.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <div class="toggles">
+        <label class="toggle">
+          <input type="checkbox" name="timer" />
+          <span class="toggle__track" aria-hidden="true"><span></span></span>
+          <span>Stoppuhr anzeigen</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" name="de" />
+          <span class="toggle__track" aria-hidden="true"><span></span></span>
+          <span>Deutsche Übersetzung anzeigen</span>
+        </label>
+      </div>
+
+      <p class="callout small">
+        Offiziell gilt eine Bestehensgrenze von <strong>{EXAM.passPercent} %</strong>. Die Simulation ist mit {EXAM.adult.pass} von {EXAM.adult.questions} etwas strenger.
+        Tipp: Übe am Ende ohne Übersetzung, der echte Test ist auf Englisch.
+      </p>
+
+      <button type="submit" class="btn btn--primary btn--block">Simulation starten <Icon name="right" /></button>
+    </form>
+
+    <section class="section history" data-history hidden aria-labelledby="history-title">
+      <h2 id="history-title">Bisherige Simulationen</h2>
+      <ol class="history__list" data-history-list></ol>
+      <p class="small"><a href="/fortschritt/">Alle Ergebnisse und Statistik</a></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { BANK, BY_ID } from '../data/bank';
+  import { EXAM } from '../data/exam';
+  import { TOPICS, TOPIC_BY_ID } from '../data/topics';
+  import type { Question } from '../lib/types';
+  import { Quiz, reviewItemHtml, type AnswerLog } from '../lib/quiz';
+  import { addExam, load, setSettings, type ExamRecord } from '../lib/storage';
+  import { countUp, esc, formatDateTime, formatDuration, prefersReducedMotion, shuffle } from '../lib/util';
+
+  const root = document.querySelector<HTMLElement>('[data-exam]')!;
+  const setup = root.querySelector<HTMLFormElement>('[data-setup]')!;
+  const s0 = load();
+
+  (setup.elements.namedItem('timer') as HTMLInputElement).checked = s0.settings.timer;
+  (setup.elements.namedItem('de') as HTMLInputElement).checked = s0.settings.de;
+  if (s0.settings.examLen === 46) (setup.querySelector('input[value="minor"]') as HTMLInputElement).checked = true;
+
+  renderHistory();
+
+  /** Round-robin across topics in random order, so every topic is represented. */
+  function draw(n: number): Question[] {
+    const pools = shuffle(TOPICS.map((t) => shuffle(BANK.filter((q) => q.topic === t.id))));
+    const out: Question[] = [];
+    while (out.length < n && pools.some((p) => p.length)) {
+      for (const pool of pools) {
+        if (out.length >= n) break;
+        const q = pool.pop();
+        if (q) out.push(q);
+      }
+    }
+    return shuffle(out);
+  }
+
+  setup.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const format = (setup.elements.namedItem('format') as RadioNodeList).value === 'minor' ? EXAM.minor : EXAM.adult;
+    const timer = (setup.elements.namedItem('timer') as HTMLInputElement).checked;
+    const de = (setup.elements.namedItem('de') as HTMLInputElement).checked;
+    setSettings({ timer, de, examLen: format.questions === 46 ? 46 : 36 });
+    const questions = draw(Math.min(format.questions, BANK.length));
+    const need = Math.ceil((format.pass / format.questions) * questions.length);
+    const stage = document.createElement('div');
+    root.replaceChildren(stage);
+    const quiz = new Quiz({
+      root: stage,
+      questions,
+      mode: 'exam',
+      timer,
+      quitLabel: 'Abbrechen',
+      onFinish: (log, ms) => finish(stage, questions, log, ms, need),
+      onQuit: () => window.location.reload(),
+    });
+    quiz.start();
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  });
+
+  function finish(stage: HTMLElement, questions: Question[], log: AnswerLog[], ms: number, need: number) {
+    const n = questions.length;
+    const correct = log.filter((l) => l.correct).length;
+    const passed = correct >= need;
+    const topics: ExamRecord['topics'] = {};
+    for (const l of log) {
+      const q = BY_ID.get(l.id);
+      if (!q) continue;
+      const t = (topics[q.topic] ??= [0, 0]);
+      t[1] += 1;
+      if (l.correct) t[0] += 1;
+    }
+    const wrong = log.filter((l) => !l.correct);
+    addExam({ at: Date.now(), n, need, correct, ms, wrong: wrong.map((w) => w.id), topics });
+
+    const showDe = load().settings.de;
+    const rows = Object.entries(topics)
+      .map(([id, [c, t]]) => ({ id, c, t, p: c / t }))
+      .sort((a, b) => a.p - b.p || b.t - a.t);
+    const missing = need - correct;
+
+    stage.innerHTML = `
+      <section class="result card card--pad-lg ${passed ? 'result--pass' : 'result--fail'}" aria-labelledby="result-title" tabindex="-1">
+        <div class="result__badge" data-badge>${passed ? 'Bestanden' : 'Nicht bestanden'}</div>
+        <h1 id="result-title" class="result__title">${passed ? 'Du hättest bestanden.' : 'Diesmal noch nicht.'}</h1>
+        <div class="summary__score"><span class="summary__big" data-big>0</span><span class="summary__of">von ${n} richtig</span></div>
+        <div class="result__scale" aria-hidden="true">
+          <div class="meter ${passed ? 'meter--ok' : ''}"><span style="--p:${correct / n}"></span></div>
+          <span class="result__mark" style="--at:${need / n}"><span>${need}</span></span>
+        </div>
+        <p class="result__text">${
+          passed
+            ? `Bestehensgrenze ${need} von ${n}, du hattest ${correct}. ${wrong.length ? 'Schau dir trotzdem deine Fehler an.' : 'Fehlerfrei, sehr stark.'}`
+            : `Dir ${missing === 1 ? 'fehlte 1 richtige Antwort' : `fehlten ${missing} richtige Antworten`} (Grenze ${need} von ${n}). Deine Fehler liegen jetzt im Fehlertraining.`
+        }</p>
+        <p class="muted small">Dauer: ${formatDuration(ms)}</p>
+        <div class="cluster">
+          ${wrong.length ? '<a class="btn btn--primary" href="/wiederholen/">Fehler wiederholen</a>' : ''}
+          <a class="btn${wrong.length ? '' : ' btn--primary'}" href="/pruefung/">Neue Simulation</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="bytopic-title">
+        <h2 id="bytopic-title">Ergebnis nach Thema</h2>
+        <ul class="bytopic">
+          ${rows
+            .map((r) => {
+              const t = TOPIC_BY_ID[r.id as keyof typeof TOPIC_BY_ID];
+              return `<li class="bytopic__row">
+                <a href="/lernen/${esc(r.id)}/" class="bytopic__name">${esc(t?.de ?? r.id)}</a>
+                <span class="bytopic__val num ${r.c === r.t ? 'is-ok' : r.c === 0 ? 'is-bad' : ''}">${r.c}/${r.t}</span>
+                <span class="meter ${r.c === r.t ? 'meter--ok' : ''}" aria-hidden="true"><span style="--p:${r.p}"></span></span>
+              </li>`;
+            })
+            .join('')}
+        </ul>
+      </section>
+
+      ${
+        wrong.length
+          ? `<section class="section" aria-labelledby="wrong-title"><h2 id="wrong-title">Deine Fehler (${wrong.length})</h2><div class="stack" style="--gap:8px">${wrong
+              .map((l) => {
+                const q = BY_ID.get(l.id);
+                return q ? reviewItemHtml(q, l.chosen, showDe) : '';
+              })
+              .join('')}</div></section>`
+          : ''
+      }`;
+
+    const big = stage.querySelector<HTMLElement>('[data-big]')!;
+    countUp(big, correct, 800);
+    const card = stage.querySelector<HTMLElement>('.result')!;
+    card.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    if (passed && !prefersReducedMotion()) celebrate(stage.querySelector<HTMLElement>('[data-badge]')!);
+  }
+
+  /** A short burst of sign-colored confetti from the badge. Rare event, so it may be playful. */
+  function celebrate(anchor: HTMLElement) {
+    const colors = ['#FFCD00', '#C1272D', '#1F5AA6', '#1E9E4A', '#F58220', '#C8D400'];
+    const burst = document.createElement('div');
+    burst.className = 'burst';
+    burst.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('i');
+      const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.3;
+      const dist = 70 + Math.random() * 70;
+      p.style.setProperty('--x', `${Math.cos(angle) * dist}px`);
+      p.style.setProperty('--y', `${Math.sin(angle) * dist - 30}px`);
+      p.style.setProperty('--r', `${Math.random() * 540 - 270}deg`);
+      p.style.setProperty('--c', colors[i % colors.length]!);
+      p.style.setProperty('--d', `${Math.random() * 80}ms`);
+      burst.appendChild(p);
+    }
+    anchor.appendChild(burst);
+    window.setTimeout(() => burst.remove(), 1400);
+  }
+
+  function renderHistory() {
+    const exams = load().exams.slice(-5).reverse();
+    const wrap = root.querySelector<HTMLElement>('[data-history]');
+    const list = root.querySelector<HTMLElement>('[data-history-list]');
+    if (!wrap || !list || !exams.length) return;
+    wrap.hidden = false;
+    list.innerHTML = exams
+      .map((e) => {
+        const ok = e.correct >= e.need;
+        return `<li class="history__item"><span class="num history__score">${e.correct}/${e.n}</span><span class="chip ${ok ? 'chip--ok' : 'chip--bad'}">${ok ? 'bestanden' : 'nicht bestanden'}</span><span class="muted small">${esc(formatDateTime(e.at))}${e.ms ? ` · ${esc(formatDuration(e.ms))}` : ''}</span></li>`;
+      })
+      .join('');
+  }
+</script>
+
+<style>
+  .th {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .setup {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .formats {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .setup__legend {
+    font-weight: 800;
+    margin-bottom: 8px;
+    padding: 0;
+  }
+
+  .format {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r);
+    cursor: pointer;
+    transition:
+      border-color var(--t-fast) var(--ease-out),
+      background-color var(--t-fast) var(--ease-out);
+  }
+
+  .format:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-weak);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .format:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .format input {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 2px 0 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .format input::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: scale(0);
+    transition: transform var(--t) var(--ease-out);
+  }
+
+  .format input:checked {
+    border-color: var(--accent);
+  }
+
+  .format input:checked::after {
+    transform: scale(1);
+  }
+
+  .format input:focus-visible {
+    outline: none;
+  }
+
+  .format__title {
+    display: block;
+    font-weight: 800;
+  }
+
+  .format__text {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--text-2);
+  }
+
+  .toggles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .toggle__track {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    transition: background-color var(--t) var(--ease-out);
+  }
+
+  .toggle__track span {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.2);
+    transition: transform var(--t) var(--ease-out);
+  }
+
+  .toggle input:checked + .toggle__track {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .toggle input:checked + .toggle__track span {
+    transform: translateX(18px);
+  }
+
+  .toggle input:focus-visible + .toggle__track {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .history__list {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  :global(.history__item) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+  }
+
+  :global(.history__score) {
+    font-weight: 800;
+    min-width: 3.5rem;
+  }
+
+  /* Result (rendered by script) */
+  :global(.result) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    outline: none;
+  }
+
+  :global(.result__badge) {
+    position: relative;
+    align-self: flex-start;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: badge-in 360ms var(--ease-out) both;
+  }
+
+  :global(.result--pass .result__badge) {
+    background: var(--ok-weak);
+    color: var(--ok);
+    border: 1px solid var(--ok-line);
+  }
+
+  :global(.result--fail .result__badge) {
+    background: var(--bad-weak);
+    color: var(--bad);
+    border: 1px solid var(--bad-line);
+  }
+
+  @keyframes badge-in {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  :global(.result__title) {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  }
+
+  :global(.result__scale) {
+    position: relative;
+    padding-top: 4px;
+    padding-bottom: 20px;
+  }
+
+  :global(.result__mark) {
+    position: absolute;
+    top: 0;
+    left: calc(var(--at) * 100%);
+    width: 2px;
+    height: 16px;
+    background: var(--text);
+    transform: translateX(-1px);
+  }
+
+  :global(.result__mark span) {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-2);
+  }
+
+  :global(.result__text) {
+    font-size: 1.0625rem;
+  }
+
+  :global(.bytopic) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  :global(.bytopic__row) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  :global(.bytopic__row .meter) {
+    grid-column: 1 / -1;
+    height: 6px;
+  }
+
+  :global(.bytopic__name) {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  :global(.bytopic__val) {
+    font-weight: 800;
+    color: var(--text-2);
+  }
+
+  :global(.bytopic__val.is-ok) {
+    color: var(--ok);
+  }
+
+  :global(.bytopic__val.is-bad) {
+    color: var(--bad);
+  }
+
+  :global(.burst) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+  }
+
+  :global(.burst i) {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--c);
+    opacity: 0;
+    animation: burst 1100ms cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+  }
+
+  @keyframes burst {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg) scale(0.9);
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--x), calc(var(--y) + 40px)) rotate(var(--r)) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.result__badge) {
+      animation: none;
+    }
+  }
+</style>

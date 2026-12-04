@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { EXAM } from '../data/exam';
+
+const faqs: { q: string; a: string }[] = [
+  {
+    q: 'Wie viele Fragen hat der Wissenstest und wie viele muss ich richtig haben?',
+    a: `Der DMV gibt als Bestehensgrenze <strong>${EXAM.passPercent} %</strong> an. Laut DMV-Forschungsberichten zum Class-C-Test bekommen Erstantragsteller ab 18 Jahren <strong>${EXAM.adult.questions} Fragen</strong>, unter 18 sind es ${EXAM.minor.questions}. Die Simulation hier verlangt ${EXAM.adult.pass} von ${EXAM.adult.questions} richtig, etwas mehr als 80 %, damit du sicher über der Grenze liegst.`,
+  },
+  {
+    q: 'Brauche ich mit meinem deutschen Führerschein wirklich beide Tests?',
+    a: 'Ja. Wer einen Führerschein aus einem anderen Land hat, durchläuft laut DMV denselben Antrag wie Inhaber eines anderen US-Bundesstaats (inklusive Wissenstest) und muss zusätzlich die Fahrprüfung bestehen.',
+  },
+  {
+    q: 'Darf ich bis dahin mit dem deutschen Führerschein fahren?',
+    a: 'Laut DMV-Merkblatt FFDL 5 dürfen Besucher ab 18 Jahren mit gültigem Führerschein ihres Heimatlandes in Kalifornien fahren. Wer zum Einwohner (resident) wird, muss innerhalb von 10 Tagen einen kalifornischen Führerschein beantragen. Ob das auf dich zutrifft, hängt von deiner Situation ab. Im Zweifel beim DMV nachfragen.',
+  },
+  {
+    q: 'In welcher Sprache wird getestet?',
+    a: 'Der DMV bietet den Wissenstest in verschiedenen Sprachen an. Diese Seite zeigt jede Frage auf Englisch wie im Handbuch, mit deutscher Übersetzung darunter. Schalte die Übersetzung gegen Ende aus, um die englischen Begriffe sicher zu erkennen.',
+  },
+  {
+    q: 'Was passiert, wenn ich durchfalle?',
+    a: 'Mit einem Antrag hast du drei Versuche pro Test. Fällst du dreimal durch, ist der Antrag ungültig und du musst neu beantragen. Für eine weitere Fahrprüfung brauchst du einen neuen Termin an einem anderen Tag und zahlst eine Wiederholungsgebühr.',
+  },
+  {
+    q: 'Was kostet der Führerschein?',
+    a: 'Der Antrag für einen Class-C-Führerschein (Erstantrag) kostet laut DMV-Gebührentabelle <strong>$46</strong>. Er ist 12 Monate gültig. Eine wiederholte Fahrprüfung kostet laut Gebührentabelle $9 (eine ältere DMV-Seite nennt $7). Kartenzahlung kostet eine kleine, nicht erstattbare Servicegebühr.',
+  },
+  {
+    q: 'Wie lange gilt mein Führerschein mit J-1 Visum?',
+    a: 'Mit befristetem Aufenthaltsstatus endet der Führerschein am selben Tag wie dein Aufenthaltsdokument (limited term). Wird dein Status verlängert, bekommst du mit dem neuen Nachweis eine neue Karte.',
+  },
+  {
+    q: 'Brauche ich überhaupt eine REAL ID?',
+    a: 'Nur, wenn du die Karte statt des Reisepasses für Inlandsflüge oder für gesicherte Bundesgebäude und Militärbasen nutzen willst. Das gilt seit dem 7. Mai 2025. Für das Autofahren selbst reicht auch ein Führerschein ohne REAL ID.',
+  },
+  {
+    q: 'Bis wann kann ich im Büro den Test machen?',
+    a: 'Wissenstests beginnen nur bis 4:30 p.m. Komm also nicht zu spät am Tag.',
+  },
+  {
+    q: 'Wie aktuell sind die Fragen?',
+    a: 'Alle Fragen, Zahlen und Checklisten wurden gegen das California Driver’s Handbook (DL 600, REV. 6/2025) und die Seiten auf dmv.ca.gov geprüft (Stand 3. Dezember 2026). Zu jeder Frage steht der Abschnitt im Handbuch. Es sind eigene Übungsfragen, keine echten Prüfungsfragen.',
+  },
+  {
+    q: 'Wo wird mein Fortschritt gespeichert?',
+    a: 'Nur in deinem Browser (localStorage). Es gibt keine Konten, keinen Server und kein Tracking. Unter <a href="/fortschritt/">Fortschritt</a> kannst du deinen Stand exportieren, auf einem anderen Gerät importieren oder löschen.',
+  },
+];
+---
+<Base
+  narrow
+  title="FAQ: Häufige Fragen zum DMV in Kalifornien"
+  description="Antworten auf häufige Fragen zum kalifornischen Führerschein mit deutschem Führerschein und J-1 Visum: Testlänge, Bestehensgrenze, Kosten, Fahrprüfung, REAL ID und Gültigkeit."
+>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'de',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
+  })),
+})} />
+  <article class="prose">
+    <p class="eyebrow">Ratgeber</p>
+    <h1>Häufige Fragen</h1>
+    <p class="lead">Kurze Antworten, geprüft an den offiziellen DMV-Quellen.</p>
+    <div class="faq">
+      {faqs.map((f) => (
+        <details class="disclosure">
+          <summary>{f.q}</summary>
+          <div class="disclosure__body"><p set:html={f.a} /></div>
+        </details>
+      ))}
+    </div>
+    <p class="small muted"><a href="/quellen/">Quellen ansehen</a></p>
+  </article>
+</Base>
+
+
+
+<style>
+  .faq {
+    margin-top: 16px;
+  }
+</style>

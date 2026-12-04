@@ -1,0 +1,114 @@
+[
+  {
+    "id": "rr-01",
+    "topic": "railroad",
+    "q": {
+      "en": "You are within 100 feet of a railroad crossing that has no gates, warning signal, or flagman. You cannot see the tracks for 400 feet in both directions. What is the speed limit?",
+      "de": "Du bist weniger als 100 Fuß von einem Bahnübergang ohne Schranken, Warnsignal oder Streckenposten (flagman) entfernt. Du kannst die Gleise nicht 400 Fuß weit in beide Richtungen einsehen. Wie hoch ist die Höchstgeschwindigkeit?"
+    },
+    "options": [
+      { "en": "10 mph", "de": "10 mph" },
+      { "en": "15 mph", "de": "15 mph" },
+      { "en": "25 mph", "de": "25 mph" }
+    ],
+    "answer": 1,
+    "explain": "Innerhalb von 100 Fuß (ca. 30 m) vor einem Bahnübergang gilt 15 mph (ca. 24 km/h), wenn du die Gleise nicht 400 Fuß (ca. 120 m) weit in beide Richtungen sehen kannst. Ist der Übergang durch Schranken (gates), ein Warnsignal oder einen Streckenposten (flagman) gesichert, darfst du schneller fahren.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Near Railroad or Light Rail Tracks" }
+  },
+  {
+    "id": "rr-02",
+    "topic": "railroad",
+    "q": {
+      "en": "The crossing signals warn you that a train is coming. How close to the nearest track may you stop?",
+      "de": "Die Signale am Bahnübergang warnen dich, dass ein Zug kommt. Wie nah am nächsten Gleis darfst du anhalten?"
+    },
+    "options": [
+      { "en": "No closer than 15 feet", "de": "Nicht näher als 15 Fuß" },
+      { "en": "No closer than 5 feet", "de": "Nicht näher als 5 Fuß" },
+      { "en": "No closer than 30 feet", "de": "Nicht näher als 30 Fuß" }
+    ],
+    "answer": 0,
+    "explain": "Warnen dich die Signale oder eine Person vor einem Zug, hältst du mindestens 15 Fuß (ca. 4,5 m) vor dem nächsten Gleis (nearest track) an. Rechne an jedem Gleis jederzeit mit einem Zug aus beiden Richtungen.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Near Railroad or Light Rail Tracks" }
+  },
+  {
+    "id": "rr-03",
+    "topic": "railroad",
+    "q": {
+      "en": "A train has passed. The crossing gate starts to rise, but the red lights are still flashing. What should you do?",
+      "de": "Ein Zug ist vorbeigefahren. Die Schranke geht hoch, aber die roten Lichter blinken noch. Was tust du?"
+    },
+    "options": [
+      { "en": "Cross now, because the rising gate means it is safe", "de": "Jetzt fahren, weil die sich öffnende Schranke bedeutet, dass es sicher ist" },
+      { "en": "Wait until the red lights stop flashing", "de": "Warten, bis die roten Lichter aufhören zu blinken" },
+      { "en": "Cross carefully at no more than 15 mph", "de": "Vorsichtig mit höchstens 15 mph über die Gleise fahren" }
+    ],
+    "answer": 1,
+    "explain": "Fahre nicht über die Gleise, solange die roten Warnlichter blinken, auch wenn sich die Schranke (gate) schon hebt. Viele Übergänge haben mehrere Gleise, und auf jedem Gleis kann jederzeit ein Zug aus beiden Richtungen kommen.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Near Railroad or Light Rail Tracks" }
+  },
+  {
+    "id": "rr-04",
+    "topic": "railroad",
+    "q": {
+      "en": "The crossing gates are down, but you do not see a train coming. What should you do?",
+      "de": "Die Schranken am Bahnübergang sind unten, aber du siehst keinen Zug kommen. Was tust du?"
+    },
+    "options": [
+      { "en": "Drive around the gates if you can see far down the tracks", "de": "Um die Schranken herumfahren, wenn du weit die Gleise entlang sehen kannst" },
+      { "en": "Wait one minute, then drive around the gates", "de": "Eine Minute warten und dann um die Schranken herumfahren" },
+      { "en": "Stay behind the gates and call the posted railroad emergency number or 911", "de": "Hinter den Schranken bleiben und die angeschriebene Notrufnummer der Bahn oder 911 anrufen" }
+    ],
+    "answer": 2,
+    "explain": "Fahre nie unter sich senkenden oder um geschlossene Schranken (lowered gates) herum. Sind die Schranken unten und kein Zug in Sicht, rufst du die am Übergang angeschriebene gebührenfreie Notrufnummer der Bahn (railroad emergency toll-free number) oder 911 an.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Near Railroad or Light Rail Tracks" }
+  },
+  {
+    "id": "rr-05",
+    "topic": "railroad",
+    "q": {
+      "en": "Traffic is backed up past a railroad crossing, and there is no room for your car on the other side of the tracks. What should you do?",
+      "de": "Der Verkehr staut sich hinter einem Bahnübergang, und auf der anderen Seite der Gleise ist kein Platz für dein Auto. Was tust du?"
+    },
+    "options": [
+      { "en": "Wait before the crossing until there is enough room to cross the tracks completely", "de": "Vor dem Übergang warten, bis genug Platz ist, um die Gleise vollständig zu überqueren" },
+      { "en": "Pull onto the tracks and wait there, since no train is in sight", "de": "Auf die Gleise fahren und dort warten, weil kein Zug zu sehen ist" },
+      { "en": "Cross and stop with only your rear bumper over the last rail", "de": "Überqueren und so anhalten, dass nur noch die hintere Stoßstange über der letzten Schiene steht" }
+    ],
+    "answer": 0,
+    "explain": "Halte nie auf den Gleisen an (never stop on the railroad tracks). Fahre erst los, wenn du genug Platz hast, um die Gleise vollständig zu überqueren, denn auf den Gleisen riskierst du Verletzungen oder den Tod.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Near Railroad or Light Rail Tracks" }
+  },
+  {
+    "id": "rr-06",
+    "topic": "railroad",
+    "q": {
+      "en": "You are following a bus toward a railroad crossing. No warning lights are flashing. What should you expect the bus to do?",
+      "de": "Du fährst hinter einem Bus auf einen Bahnübergang zu. Es blinken keine Warnlichter. Womit musst du rechnen?"
+    },
+    "options": [
+      { "en": "Cross without stopping, because the lights are not flashing", "de": "Der Bus fährt ohne anzuhalten weiter, weil keine Lichter blinken" },
+      { "en": "Slow to 15 mph but keep moving across the tracks", "de": "Der Bus bremst auf 15 mph ab, fährt aber ohne Halt über die Gleise" },
+      { "en": "Stop before it crosses the tracks", "de": "Der Bus hält vor den Gleisen an" }
+    ],
+    "answer": 2,
+    "explain": "Busse, Schulbusse (school buses) und Fahrzeuge mit Gefahrgut-Kennzeichnung (hazardous materials placard) müssen vor dem Überqueren von Gleisen anhalten. Achte auf diese Fahrzeuge und sei bereit, hinter ihnen zu halten.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Near Railroad or Light Rail Tracks" }
+  },
+  {
+    "id": "rr-07",
+    "topic": "railroad",
+    "q": {
+      "en": "Your vehicle stalls on the railroad tracks. A train is coming and the warning lights are flashing. What should you do?",
+      "de": "Dein Fahrzeug bleibt auf den Gleisen liegen. Ein Zug kommt, und die Warnlichter blinken. Was tust du?"
+    },
+    "options": [
+      { "en": "Stay in your vehicle with your seat belt on and call 911", "de": "Angeschnallt im Fahrzeug bleiben und 911 anrufen" },
+      { "en": "Get out at once and run away from the tracks diagonally, toward the direction the train is coming from, then call 911", "de": "Sofort aussteigen und schräg von den Gleisen weglaufen, in die Richtung, aus der der Zug kommt, dann 911 anrufen" },
+      { "en": "Get out and run away from the tracks in the same direction the train is traveling", "de": "Aussteigen und von den Gleisen weg in die Richtung laufen, in die der Zug fährt" }
+    ],
+    "answer": 1,
+    "explain": "Sofort aussteigen und schräg von den Gleisen weglaufen, in die Richtung, aus der der Zug kommt (diagonally in the direction the train is coming from), dann 911 anrufen; der Gefahrenbereich (crash area) liegt in Fahrtrichtung des Zuges. Kommt kein Zug und blinkt nichts, steigst du aus, rufst die Nummer an den Pfosten oder am Schaltkasten des Übergangs an und meldest das Fahrzeug auf den Gleisen, dann 911.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Disabled Vehicles on Railroad Tracks" }
+  }
+]

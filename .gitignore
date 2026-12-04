@@ -1,0 +1,28 @@
+# private overnight run state and tooling caches
+.night/
+.remember/
+graphify-out/
+.vercel/
+.launch/
+.domain/
+
+# build output and dependencies
+node_modules/
+dist/
+.astro/
+
+# local env
+.env
+.env.*
+!.env.example
+
+# test artifacts
+test-results/
+playwright-report/
+blob-report/
+lighthouse-*.html
+lighthouse-*.json
+
+# os / editor
+.DS_Store
+*.log

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "prk-01",
+    "topic": "parking",
+    "q": {
+      "en": "What do white and green curbs mean?",
+      "de": "Was bedeuten weiße und grüne Bordsteine (curbs)?"
+    },
+    "options": [
+      { "en": "White: stop only to pick up or drop off passengers. Green: park for a limited time", "de": "Weiß: nur halten, um Fahrgäste ein- oder aussteigen zu lassen. Grün: Parken für begrenzte Zeit" },
+      { "en": "White: park for a limited time. Green: stop only to pick up or drop off passengers", "de": "Weiß: Parken für begrenzte Zeit. Grün: nur halten, um Fahrgäste ein- oder aussteigen zu lassen" },
+      { "en": "White: no stopping at any time. Green: parking only with a disabled person placard", "de": "Weiß: Halten jederzeit verboten. Grün: Parken nur mit Behindertenausweis (placard)" }
+    ],
+    "answer": 0,
+    "explain": "Weißer Bordstein (white curb): nur so lange halten, wie das Ein- oder Aussteigen von Fahrgästen dauert. Grüner Bordstein (green curb): Parken für begrenzte Zeit; die Dauer steht auf einem Schild oder ist auf den Bordstein gemalt.",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Parking at Colored Curbs" }
+  },
+  {
+    "id": "prk-02",
+    "topic": "parking",
+    "q": {
+      "en": "You drive a noncommercial vehicle. What may you do at a yellow curb?",
+      "de": "Du fährst ein nicht gewerbliches Fahrzeug (noncommercial vehicle). Was darfst du an einem gelben Bordstein tun?"
+    },
+    "options": [
+      { "en": "Park for as long as you like, as long as you stay inside the vehicle", "de": "So lange parken, wie du willst, solange du im Fahrzeug sitzt" },
+      { "en": "Stop to load or unload passengers or freight, usually staying with your vehicle", "de": "Zum Be- und Entladen von Fahrgästen oder Fracht halten und dabei in der Regel beim Fahrzeug bleiben" },
+      { "en": "Nothing, because yellow curbs are only for commercial trucks", "de": "Gar nichts, weil gelbe Bordsteine nur für gewerbliche Lkw sind" }
+    ],
+    "answer": 1,
+    "explain": "Gelber Bordstein (yellow curb): Halten zum Be- und Entladen von Fahrgästen und Fracht (load and unload passengers and freight), aber nicht länger als die angegebene Zeit. Mit einem nicht gewerblichen Fahrzeug musst du in der Regel bei deinem Fahrzeug bleiben.",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Parking at Colored Curbs" }
+  },
+  {
+    "id": "prk-03",
+    "topic": "parking",
+    "q": {
+      "en": "What do red and blue curbs mean?",
+      "de": "Was bedeuten rote und blaue Bordsteine?"
+    },
+    "options": [
+      { "en": "Red: parking for disabled persons only. Blue: no stopping, standing, or parking", "de": "Rot: Parken nur für Menschen mit Behinderung. Blau: Halten, Stehen und Parken verboten" },
+      { "en": "Red: no stopping, standing, or parking. Blue: disabled parking with a special placard or license plate", "de": "Rot: Halten, Stehen und Parken verboten. Blau: Behindertenparkplatz, nur mit Sonderausweis (placard) oder Sonderkennzeichen" },
+      { "en": "Red: stop only to load freight. Blue: parking for zero-emission vehicles", "de": "Rot: Halten nur zum Laden von Fracht. Blau: Parken für emissionsfreie Fahrzeuge" }
+    ],
+    "answer": 1,
+    "explain": "Roter Bordstein (red curb): Halten, Stehen und Parken verboten (no stopping, standing, or parking); nur Busse dürfen in einer für Busse markierten roten Zone halten. Blauer Bordstein (blue curb): Parken nur für Menschen mit Behinderung oder ihre Fahrer, mit Sonderausweis (placard) oder Sonderkennzeichen (special license plate).",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Parking at Colored Curbs" }
+  },
+  {
+    "id": "prk-04",
+    "topic": "parking",
+    "q": {
+      "en": "Where is it illegal to park your vehicle?",
+      "de": "Wo ist es verboten, dein Fahrzeug zu parken?"
+    },
+    "options": [
+      { "en": "At a blue curb, if you are disabled and display your placard", "de": "An einem blauen Bordstein, wenn du eine Behinderung hast und deinen Ausweis (placard) zeigst" },
+      { "en": "In a tunnel where signs say parking is permitted", "de": "In einem Tunnel, in dem Schilder das Parken erlauben" },
+      { "en": "In the crosshatched (diagonal lines) area next to a disabled parking space", "de": "Im schraffierten Bereich (crosshatched area, diagonale Linien) neben einem Behindertenparkplatz" }
+    ],
+    "answer": 2,
+    "explain": "Im schraffierten Bereich (crosshatched area) neben einem Behindertenparkplatz darfst du nie parken. Ebenso verboten: in zweiter Reihe (double parked), zwischen Sicherheitszone und Bordstein (between a safety zone and curb), auf der falschen Straßenseite und auf Plätzen für emissionsfreie Fahrzeuge (zero-emission vehicles), wenn du keins fährst. In Tunneln und auf Brücken nur, wenn Schilder es erlauben.",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Illegal Parking" }
+  },
+  {
+    "id": "prk-05",
+    "topic": "parking",
+    "q": {
+      "en": "After parallel parking, your vehicle should be parallel to the curb and no more than how far from it?",
+      "de": "Nach dem Längsparken (parallel parking) sollte dein Fahrzeug parallel zum Bordstein stehen. Wie weit darf es höchstens vom Bordstein entfernt sein?"
+    },
+    "options": [
+      { "en": "18 inches", "de": "18 Zoll (inches)" },
+      { "en": "2 feet", "de": "2 Fuß" },
+      { "en": "3 feet", "de": "3 Fuß" }
+    ],
+    "answer": 0,
+    "explain": "Beim Längsparken (parallel parking) stehst du am Ende parallel und höchstens 18 Zoll (ca. 45 cm) vom Bordstein entfernt. Die Lücke sollte mindestens 3 Fuß (ca. 0,9 m) länger als dein Fahrzeug sein, und neben dem Auto vor der Lücke lässt du etwa 2 Fuß (ca. 60 cm) Abstand, bevor du im Winkel von etwa 45 Grad zurücksetzt.",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Parallel Parking" }
+  },
+  {
+    "id": "prk-06",
+    "topic": "parking",
+    "q": {
+      "en": "You have parked on the street and want to get out on the traffic side. What should you do before you open your door?",
+      "de": "Du hast am Straßenrand geparkt und willst auf der Verkehrsseite aussteigen. Was tust du, bevor du die Tür öffnest?"
+    },
+    "options": [
+      { "en": "Open the door a little so drivers behind you can see it", "de": "Die Tür einen Spalt öffnen, damit Fahrer hinter dir sie sehen" },
+      { "en": "Turn on your emergency flashers and get out quickly", "de": "Die Warnblinkanlage einschalten und schnell aussteigen" },
+      { "en": "Look carefully for passing vehicles, bicycles, and motorcycles", "de": "Sorgfältig nach vorbeifahrenden Fahrzeugen, Fahrrädern und Motorrädern schauen" }
+    ],
+    "answer": 2,
+    "explain": "Bevor du aussteigst, schaust du sorgfältig nach vorbeifahrenden Fahrzeugen, Fahrrädern und Motorrädern (bicycles and motorcycles) und steigst erst aus, wenn es sicher ist. Dazu gehört vor dem Türöffnen auch der Blick in den toten Winkel (blind spot).",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Parallel Parking" }
+  },
+  {
+    "id": "prk-07",
+    "topic": "parking",
+    "q": {
+      "en": "You park headed downhill on a street with a curb. Which way should you turn your front wheels?",
+      "de": "Du parkst bergab an einer Straße mit Bordstein. Wohin drehst du die Vorderräder?"
+    },
+    "options": [
+      { "en": "Into the curb, toward the right side of the road", "de": "Zum Bordstein hin, also nach rechts zum Straßenrand" },
+      { "en": "Away from the curb, toward the center of the road", "de": "Vom Bordstein weg, zur Straßenmitte hin" },
+      { "en": "Straight ahead, with the parking brake set", "de": "Geradeaus, mit angezogener Feststellbremse" }
+    ],
+    "answer": 0,
+    "explain": "Bergab (headed downhill) drehst du die Vorderräder zum Bordstein (into the curb), also nach rechts zum Straßenrand. Zusätzlich ziehst du immer die Feststellbremse (parking brake) an und lässt das Auto in P (bei Schaltgetriebe im Gang).",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Parking on a Hill" }
+  },
+  {
+    "id": "prk-08",
+    "topic": "parking",
+    "q": {
+      "en": "You park headed uphill on a street with a curb. What should you do with your front wheels?",
+      "de": "Du parkst bergauf an einer Straße mit Bordstein. Was machst du mit den Vorderrädern?"
+    },
+    "options": [
+      { "en": "Turn them toward the curb and leave a gap of a few inches", "de": "Zum Bordstein drehen und ein paar Zoll Abstand lassen" },
+      { "en": "Keep them straight and rely on the parking brake", "de": "Geradeaus lassen und dich auf die Feststellbremse verlassen" },
+      { "en": "Turn them away from the curb and let the vehicle roll back until a wheel gently touches the curb", "de": "Vom Bordstein weg drehen und das Auto zurückrollen lassen, bis ein Rad sanft den Bordstein berührt" }
+    ],
+    "answer": 2,
+    "explain": "Bergauf mit Bordstein (headed uphill) drehst du die Vorderräder vom Bordstein weg (away from the curb), also nach links zur Straßenmitte. Dann lässt du das Auto ein paar Zoll zurückrollen, bis das Rad sanft den Bordstein berührt (gently touch the curb).",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Parking on a Hill" }
+  },
+  {
+    "id": "prk-09",
+    "topic": "parking",
+    "q": {
+      "en": "You park on a hill on a road with no curb. Which way should you turn your front wheels, whether you face uphill or downhill?",
+      "de": "Du parkst an einem Hang auf einer Straße ohne Bordstein. Wohin drehst du die Vorderräder, egal ob bergauf oder bergab?"
+    },
+    "options": [
+      { "en": "To the left, toward the center of the road", "de": "Nach links, zur Straßenmitte" },
+      { "en": "To the right, so the vehicle would roll away from the center of the road", "de": "Nach rechts, damit das Auto von der Straßenmitte weg rollen würde" },
+      { "en": "To the left when facing uphill and to the right when facing downhill", "de": "Bergauf nach links und bergab nach rechts" }
+    ],
+    "answer": 1,
+    "explain": "Ohne Bordstein (no curb) drehst du die Räder bergauf wie bergab nach rechts, damit das Auto bei versagenden Bremsen von der Straßenmitte weg rollt (away from the center of the road). In einer abschüssigen Einfahrt (sloping driveway) drehst du die Räder so, dass das Auto nicht auf die Straße rollen kann.",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Parking on a Hill" }
+  },
+  {
+    "id": "prk-10",
+    "topic": "parking",
+    "q": {
+      "en": "How close to a fire hydrant may you park?",
+      "de": "Wie nah darfst du an einem Hydranten (fire hydrant) parken?"
+    },
+    "options": [
+      { "en": "No closer than 3 feet", "de": "Nicht näher als 3 Fuß" },
+      { "en": "No closer than 15 feet", "de": "Nicht näher als 15 Fuß" },
+      { "en": "No closer than 20 feet", "de": "Nicht näher als 20 Fuß" }
+    ],
+    "answer": 1,
+    "explain": "Du darfst nicht innerhalb von 15 Fuß (ca. 4,5 m) vor einem Hydranten (fire hydrant) oder einer Feuerwehrausfahrt (fire station driveway) parken. 20 Fuß (ca. 6 m) gilt für Fußgängerüberwege, 3 Fuß (ca. 0,9 m) für Rampen für Menschen mit Behinderung (sidewalk ramp).",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Illegal Parking" }
+  },
+  {
+    "id": "prk-11",
+    "topic": "parking",
+    "q": {
+      "en": "How close to a crosswalk may you park when there is no curb extension?",
+      "de": "Wie nah darfst du an einem Fußgängerüberweg (crosswalk) parken, wenn keine Gehwegvorstreckung (curb extension) vorhanden ist?"
+    },
+    "options": [
+      { "en": "No closer than 20 feet", "de": "Nicht näher als 20 Fuß" },
+      { "en": "No closer than 15 feet", "de": "Nicht näher als 15 Fuß" },
+      { "en": "No closer than 10 feet", "de": "Nicht näher als 10 Fuß" }
+    ],
+    "answer": 0,
+    "explain": "Zu einem markierten oder unmarkierten Fußgängerüberweg (crosswalk) hältst du beim Parken mindestens 20 Fuß (ca. 6 m) Abstand. Nur wenn dort eine Gehwegvorstreckung (curb extension) ist, reichen 15 Fuß (ca. 4,5 m).",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Illegal Parking" }
+  },
+  {
+    "id": "prk-12",
+    "topic": "parking",
+    "q": {
+      "en": "You must stop on a freeway because of an emergency. What should you do?",
+      "de": "Du musst wegen eines Notfalls auf einem Freeway anhalten. Was tust du?"
+    },
+    "options": [
+      { "en": "Stop in the right lane, turn on your emergency flashers, and wait inside", "de": "Auf der rechten Spur halten, die Warnblinkanlage einschalten und im Auto warten" },
+      { "en": "Park with two wheels on the pavement so others can see you, and wait inside", "de": "Mit zwei Rädern auf der Fahrbahn parken, damit andere dich sehen, und im Auto warten" },
+      { "en": "Park completely off the pavement and stay inside with the doors locked until help arrives", "de": "Vollständig neben der Fahrbahn parken und mit verriegelten Türen im Auto bleiben, bis Hilfe kommt" }
+    ],
+    "answer": 2,
+    "explain": "Auf dem Freeway hältst du nur im Notfall, auf Anweisung der Polizei oder wo es ausdrücklich erlaubt ist. Dann parkst du vollständig neben der Fahrbahn (completely off the pavement) und bleibst mit verriegelten Türen (doors locked) im Fahrzeug, bis Hilfe kommt. Ein Fahrzeug, das länger als vier Stunden auf dem Freeway steht, kann entfernt werden.",
+    "ref": { "section": "Section 6: Navigating the Roads", "heading": "Illegal Parking" }
+  }
+]

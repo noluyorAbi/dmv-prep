@@ -1,0 +1,470 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { BANK } from '../data/bank';
+import { TOPICS } from '../data/topics';
+import { EXAM } from '../data/exam';
+
+const total = BANK.length;
+---
+<Base
+  rawTitle
+  title="DMV Prep Kalifornien: Knowledge Test und Fahrprüfung auf Deutsch üben"
+  description={`Kostenlos für den California DMV Knowledge Test üben: ${total} Fragen auf Englisch wie beim DMV, mit deutscher Übersetzung, Erklärung und Handbuch-Verweis. Prüfungssimulation, Fehlertraining, Karteikarten, REAL ID und Fahrprüfung.`}
+>
+  <section class="hero">
+    <p class="eyebrow">California DMV · Class C · Erstantrag</p>
+    <h1>Den Knowledge Test beim <span class="hl">ersten Versuch</span> bestehen.</h1>
+    <p class="lead">
+      {total} Prüfungsfragen auf Englisch, so wie sie im DMV-Büro gestellt werden, mit deutscher Übersetzung,
+      Erklärung und Verweis auf das offizielle California Driver's Handbook.
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="/lernen/" data-cta-primary>
+        <span data-cta-label>Jetzt lernen</span>
+        <Icon name="right" />
+      </a>
+      <a class="btn" href="/pruefung/">Prüfung simulieren</a>
+    </div>
+  </section>
+
+  <section class="status card card--pad-lg" aria-labelledby="status-title" data-status data-total={total}>
+    <div class="status__head">
+      <h2 id="status-title" class="h3">Dein Stand</h2>
+      <a class="small" href="/fortschritt/">Details</a>
+    </div>
+    <div class="status__grid">
+      <div class="stat stat--wide">
+        <p class="stat__label">Prüfungsreife</p>
+        <p class="stat__value num"><span data-ready>0</span>%</p>
+        <div class="meter meter--ok" aria-hidden="true"><span data-ready-bar></span></div>
+        <p class="stat__hint" data-ready-hint>Noch keine Fragen beantwortet. Starte mit einem Thema.</p>
+      </div>
+      <a class="stat stat--link" href="/wiederholen/">
+        <p class="stat__label">Fehler fällig</p>
+        <p class="stat__value num" data-due>0</p>
+        <p class="stat__hint">Leitner-Wiederholung</p>
+      </a>
+      <div class="stat">
+        <p class="stat__label">Lernserie</p>
+        <p class="stat__value num"><span data-streak>0</span> <span class="stat__unit" data-streak-unit>Tage</span></p>
+        <p class="stat__hint">Tage in Folge geübt</p>
+      </div>
+      <a class="stat stat--link" href="/pruefung/">
+        <p class="stat__label">Letzte Simulation</p>
+        <p class="stat__value num" data-last-exam>Los</p>
+        <p class="stat__hint" data-last-exam-hint>Noch keine Simulation</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="modes-title">
+    <h2 id="modes-title">So bereitest du dich vor</h2>
+    <div class="modes">
+      <a class="card mode" href="/lernen/">
+        <span class="mode__icon"><Icon name="learn" /></span>
+        <span class="mode__body">
+          <span class="mode__title">Lernen nach Thema</span>
+          <span class="mode__text">{TOPICS.length} Themen von Vorfahrt bis Alkohol. Sofort Feedback mit Erklärung.</span>
+        </span>
+      </a>
+      <a class="card mode" href="/pruefung/">
+        <span class="mode__icon"><Icon name="exam" /></span>
+        <span class="mode__body">
+          <span class="mode__title">Prüfungssimulation</span>
+          <span class="mode__text">{EXAM.adult.questions} Fragen wie im Test für Erwachsene, Auswertung pro Thema.</span>
+        </span>
+      </a>
+      <a class="card mode" href="/wiederholen/">
+        <span class="mode__icon"><Icon name="repeat" /></span>
+        <span class="mode__body">
+          <span class="mode__title">Fehler wiederholen</span>
+          <span class="mode__text">Falsche Antworten kommen in Leitner-Boxen und kehren zurück, bis sie sitzen.</span>
+        </span>
+      </a>
+      <a class="card mode" href="/karteikarten/">
+        <span class="mode__icon"><Icon name="cards" /></span>
+        <span class="mode__body">
+          <span class="mode__title">Karteikarten</span>
+          <span class="mode__text">Schilder und die Zahlen, die im Test vorkommen: Fuß, mph, Tage, Promille.</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="facts-title">
+    <h2 id="facts-title">Der Wissenstest in Zahlen</h2>
+    <div class="facts">
+      <div class="fact card">
+        <p class="fact__num num">{EXAM.adult.questions}</p>
+        <p class="fact__text">Fragen im Test für Erwachsene (18+) beim Erstantrag. Unter 18: {EXAM.minor.questions}.</p>
+      </div>
+      <div class="fact card">
+        <p class="fact__num num">{EXAM.passPercent}%</p>
+        <p class="fact__text">Bestehensgrenze laut DMV. Die Simulation verlangt {EXAM.adult.pass} von {EXAM.adult.questions} richtig, also etwas mehr.</p>
+      </div>
+      <div class="fact card">
+        <p class="fact__num num">3</p>
+        <p class="fact__text">Versuche pro Test, danach musst du neu beantragen. Hilfsmittel wie Handy oder Handbuch sind verboten.</p>
+      </div>
+      <div class="fact card">
+        <p class="fact__num num">4:30</p>
+        <p class="fact__text">p.m.: Danach beginnt im DMV-Büro kein Wissenstest mehr. Komm früh genug.</p>
+      </div>
+    </div>
+    <p class="small muted facts__note">
+      Quellen: DMV-Seite Learner's Permits (80 %), DMV-Forschungsberichte zum Class-C-Test (36 bzw. 46 Fragen), Handbuch Section 3. Details unter <a href="/quellen/">Quellen</a>.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="path-title">
+    <h2 id="path-title">Dein Weg zum kalifornischen Führerschein</h2>
+    <ol class="path">
+      <li class="path__step">
+        <span class="path__num" aria-hidden="true">1</span>
+        <div>
+          <h3>Online-Antrag ausfüllen</h3>
+          <p>Driver's License & ID Card Application auf dmv.ca.gov, REAL ID auswählen, Dokumente hochladen.</p>
+        </div>
+      </li>
+      <li class="path__step">
+        <span class="path__num" aria-hidden="true">2</span>
+        <div>
+          <h3>Termin im DMV-Büro</h3>
+          <p>Dokumente, Gebühr, Daumenabdruck, Foto, Sehtest und der Wissenstest (Knowledge Test).</p>
+        </div>
+      </li>
+      <li class="path__step">
+        <span class="path__num" aria-hidden="true">3</span>
+        <div>
+          <h3>Fahrprüfung (Behind-the-Wheel)</h3>
+          <p>Mit ausländischem Führerschein Pflicht. Eigener Termin, eigenes Auto, Begleitperson für Hin- und Rückweg.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="guide-links">
+      <a class="card guide" href="/termin/"><Icon name="calendar" /><span>Ablauf und Termin, Schritt für Schritt</span><Icon name="right" class="icon guide__arrow" /></a>
+      <a class="card guide" href="/real-id/"><Icon name="id" /><span>REAL ID mit J-1 Visum: Dokumente</span><Icon name="right" class="icon guide__arrow" /></a>
+      <a class="card guide" href="/fahrpruefung/"><Icon name="car" /><span>Fahrprüfung: was der Prüfer prüft</span><Icon name="right" class="icon guide__arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { load, dueIds, streak, readiness } from '../lib/storage';
+  import { countUp } from '../lib/util';
+
+  const root = document.querySelector<HTMLElement>('[data-status]');
+  if (root) {
+    const s = load();
+    const total = Number(root.dataset.total) || 0;
+    const ready = Math.round(readiness(total, s) * 100);
+    const answered = Object.keys(s.q).length;
+    const sure = Object.values(s.q).filter((v) => v.last === 1).length;
+
+    const readyEl = root.querySelector<HTMLElement>('[data-ready]')!;
+    countUp(readyEl, ready);
+    root.querySelector<HTMLElement>('[data-ready-bar]')!.style.setProperty('--p', String(ready / 100));
+    if (answered > 0) {
+      root.querySelector<HTMLElement>('[data-ready-hint]')!.textContent =
+        `${sure} von ${total} Fragen zuletzt richtig beantwortet.`;
+      const label = document.querySelector<HTMLElement>('[data-cta-label]');
+      if (label) label.textContent = 'Weiterlernen';
+    }
+
+    const due = dueIds(s).length;
+    root.querySelector<HTMLElement>('[data-due]')!.textContent = String(due);
+
+    const st = streak(s);
+    root.querySelector<HTMLElement>('[data-streak]')!.textContent = String(st);
+    root.querySelector<HTMLElement>('[data-streak-unit]')!.textContent = st === 1 ? 'Tag' : 'Tage';
+
+    const last = s.exams[s.exams.length - 1];
+    if (last) {
+      const passed = last.correct >= last.need;
+      root.querySelector<HTMLElement>('[data-last-exam]')!.textContent = `${last.correct}/${last.n}`;
+      root.querySelector<HTMLElement>('[data-last-exam-hint]')!.textContent = passed ? 'Bestanden' : 'Nicht bestanden';
+    }
+  }
+</script>
+
+<style>
+  .hero {
+    padding: 8px 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 46rem;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      padding: 24px 0 40px;
+      gap: 16px;
+    }
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 1.45rem + 2.6vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .hl {
+    background: linear-gradient(transparent 62%, color-mix(in oklch, var(--warn) 55%, transparent) 62%);
+    padding: 0 2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 479px) {
+    .hero__cta .btn {
+      flex: 1 1 100%;
+    }
+  }
+
+  .h3 {
+    font-size: 1.125rem;
+  }
+
+  .status__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+
+  .status__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  @media (min-width: 760px) {
+    .status__grid {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .stat--wide {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 760px) {
+    .stat--wide {
+      grid-column: auto;
+    }
+  }
+
+  .stat--link {
+    transition: background-color var(--t-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .stat--link:hover {
+      background: var(--surface-3);
+      color: inherit;
+    }
+  }
+
+  .stat__label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--text-2);
+  }
+
+  .stat__value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat__unit {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-2);
+  }
+
+  .stat__hint {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+    line-height: 1.35;
+  }
+
+  .stat .meter {
+    margin: 4px 0 2px;
+  }
+
+  .modes {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .mode {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .mode__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-weak);
+    color: var(--accent);
+  }
+
+  .mode__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mode__title {
+    font-weight: 800;
+    font-size: 1.0625rem;
+  }
+
+  .mode__text {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .facts {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 900px) {
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fact__num {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  .fact__text {
+    font-size: 0.875rem;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+
+  .facts__note {
+    margin-top: 12px;
+  }
+
+  .path {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  @media (min-width: 900px) {
+    .path {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .path__step {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--surface);
+  }
+
+  .path__num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 800;
+  }
+
+  .path__step h3 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .path__step p {
+    font-size: 0.9375rem;
+    color: var(--text-2);
+  }
+
+  .guide-links {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  @media (min-width: 900px) {
+    .guide-links {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .guide {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    min-height: 56px;
+  }
+
+  .guide :global(.icon) {
+    color: var(--accent);
+  }
+
+  .guide span {
+    flex: 1;
+  }
+
+  .guide :global(.guide__arrow) {
+    color: var(--text-3);
+  }
+</style>

@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/quiz.css';
+---
+<Base
+  narrow
+  title="Fehler wiederholen"
+  description="Spaced Repetition für den California DMV Knowledge Test: Falsch beantwortete Fragen kommen in Leitner-Boxen und kehren in wachsenden Abständen zurück, bis sie sitzen."
+>
+  <div data-review>
+    <header class="th">
+      <p class="eyebrow">Fehlertraining</p>
+      <h1>Fehler wiederholen</h1>
+      <p class="lead">Jede falsche Antwort landet in Box 1. Richtig beantwortet wandert sie eine Box weiter und kommt später wieder: nach 1, 2, 4 und 7 Tagen. Aus Box 5 richtig beantwortet gilt sie als gelernt.</p>
+    </header>
+
+    <ol class="boxes" aria-label="Leitner-Boxen">
+      {[1, 2, 3, 4, 5].map((b) => (
+        <li class="box" data-box={b}>
+          <span class="box__count num" data-box-count>0</span>
+          <span class="box__label">Box {b}</span>
+          <span class="box__when">{['sofort', '1 Tag', '2 Tage', '4 Tage', '7 Tage'][b - 1]}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="small muted mastered" data-mastered></p>
+
+    <div class="panel card card--pad-lg" data-panel>
+      <p class="muted">Lade deinen Stand …</p>
+    </div>
+    <div data-session></div>
+  </div>
+</Base>
+
+<script>
+  import { BY_ID } from '../data/bank';
+  import { load, dueIds, allLeitnerIds, boxCounts, nextDue } from '../lib/storage';
+  import { runSession } from '../lib/session';
+  import { formatDateTime } from '../lib/util';
+
+  const root = document.querySelector<HTMLElement>('[data-review]')!;
+  const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+  const MAX = 25;
+
+  function refreshBoxes() {
+    const s = load();
+    const counts = boxCounts(s);
+    root.querySelectorAll<HTMLElement>('[data-box]').forEach((el) => {
+      const b = Number(el.dataset.box) as 1 | 2 | 3 | 4 | 5;
+      el.querySelector('[data-box-count]')!.textContent = String(counts[b]);
+      el.classList.toggle('is-empty', counts[b] === 0);
+    });
+    const mastered = Object.keys(s.mastered).length;
+    root.querySelector<HTMLElement>('[data-mastered]')!.textContent = mastered
+      ? `${mastered} ${mastered === 1 ? 'Frage' : 'Fragen'} aus dem Fehlertraining gelernt.`
+      : '';
+  }
+
+  function questionsFor(ids: string[]) {
+    return ids.map((id) => BY_ID.get(id)).filter((q): q is NonNullable<typeof q> => !!q);
+  }
+
+  function start(ids: string[]) {
+    const qs = questionsFor(ids).slice(0, MAX);
+    if (!qs.length) return;
+    root.querySelector('.boxes')?.setAttribute('hidden', '');
+    root.querySelector('.th')?.setAttribute('hidden', '');
+    root.querySelector('[data-mastered]')?.setAttribute('hidden', '');
+    panel.hidden = true;
+    runSession({
+      root: root.querySelector<HTMLElement>('[data-session]')!,
+      questions: qs,
+      mode: 'review',
+      doneTitle: (right, total) => (right === total ? 'Alle richtig, ab in die nächste Box.' : 'Runde geschafft.'),
+      doneText: (log) => {
+        const up = log.filter((l) => l.correct).length;
+        const back = log.length - up;
+        return `${up} eine Box weiter, ${back} zurück in Box 1.`;
+      },
+      actions: () => {
+        const due = dueIds(load()).length;
+        return [
+          ...(due ? [{ label: `Weiter (${due} fällig)`, primary: true, run: () => questionsFor(dueIds(load())).slice(0, MAX) }] : []),
+          { label: 'Zur Übersicht', href: '/wiederholen/', primary: !due },
+        ];
+      },
+      onEnd: refreshBoxes,
+    });
+  }
+
+  function renderPanel() {
+    const s = load();
+    const due = dueIds(s);
+    const all = allLeitnerIds(s);
+    if (due.length) {
+      panel.innerHTML = `
+        <p class="panel__big num">${due.length}</p>
+        <p class="panel__text">${due.length === 1 ? 'Frage ist' : 'Fragen sind'} jetzt fällig.${due.length > MAX ? ` Eine Runde hat höchstens ${MAX}.` : ''}</p>
+        <button type="button" class="btn btn--primary btn--block" data-go>Wiederholung starten</button>`;
+      panel.querySelector('[data-go]')!.addEventListener('click', () => start(dueIds(load())));
+    } else if (all.length) {
+      const next = nextDue(s);
+      panel.innerHTML = `
+        <p class="panel__title">Gerade ist nichts fällig.</p>
+        <p class="panel__text">${next ? `Nächste Wiederholung: ${formatDateTime(next)}.` : ''} Du kannst trotzdem schon jetzt üben.</p>
+        <button type="button" class="btn btn--block" data-go>Alle ${all.length} vorziehen</button>`;
+      panel.querySelector('[data-go]')!.addEventListener('click', () => start(allLeitnerIds(load())));
+    } else {
+      panel.innerHTML = `
+        <div class="empty">
+          <svg class="empty__art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+            <rect x="8" y="30" width="104" height="42" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="2"/>
+            <path d="M8 38h104" stroke="var(--border-strong)" stroke-width="2"/>
+            <path d="M60 6 74 20 60 34 46 20Z" fill="#FFCD00" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M54 20.5l4 4 8-8" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="panel__title">Noch keine Fehler gesammelt.</p>
+          <p class="panel__text">Sobald du in einer Übung oder Simulation falsch antwortest, landet die Frage hier in Box 1.</p>
+          <a class="btn btn--primary" href="/lernen/">Zum Lernen</a>
+        </div>`;
+    }
+  }
+
+  refreshBoxes();
+  renderPanel();
+</script>
+
+<style>
+  .th {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .boxes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 12px 4px;
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-align: center;
+    min-width: 0;
+  }
+
+  .box__count {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .box[data-box='1']:not(.is-empty) .box__count {
+    color: var(--bad);
+  }
+
+  .box.is-empty .box__count {
+    color: var(--text-3);
+  }
+
+  .box__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-2);
+  }
+
+  .box__when {
+    font-size: 0.6875rem;
+    color: var(--text-3);
+  }
+
+  .mastered {
+    margin: 8px 0 16px;
+    min-height: 1.2em;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  :global(.panel__big) {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  :global(.panel__title) {
+    font-weight: 800;
+    font-size: 1.125rem;
+  }
+
+  :global(.panel__text) {
+    color: var(--text-2);
+  }
+
+  :global(.empty) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  :global(.empty__art) {
+    width: 120px;
+    height: 80px;
+    margin-bottom: 4px;
+  }
+
+  :global(.empty .btn) {
+    margin-top: 8px;
+  }
+</style>

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "alc-01",
+    "topic": "alcohol",
+    "q": { "en": "Your doctor prescribed a medicine that makes you drowsy. What is true about driving after you take it?", "de": "Dein Arzt hat dir ein Medikament verschrieben, das dich schläfrig macht. Was gilt, wenn du danach Auto fährst?" },
+    "options": [
+      { "en": "It is legal because a doctor prescribed it", "de": "Es ist erlaubt, weil ein Arzt es verschrieben hat" },
+      { "en": "It is illegal if the medicine affects your ability to drive safely", "de": "Es ist verboten, wenn das Medikament deine Fähigkeit beeinträchtigt, sicher zu fahren" },
+      { "en": "It is only illegal if you also drank alcohol", "de": "Es ist nur verboten, wenn du zusätzlich Alkohol getrunken hast" }
+    ],
+    "answer": 1,
+    "explain": "Die DUI-Gesetze (driving under the influence) gelten für Alkohol und für jede Droge, die deine Fahrtüchtigkeit beeinträchtigt, auch für verschriebene und rezeptfreie Medikamente (prescription and over-the-counter medications). Das Gesetz unterscheidet nicht zwischen illegalen Drogen und Medikamenten vom Arzt oder aus der Apotheke, und auch Alkohol in Medikamenten wie Hustensaft (cough syrup) zählt.",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Section 9: Alcohol and Drugs" }
+  },
+  {
+    "id": "alc-02",
+    "topic": "alcohol",
+    "q": { "en": "You are 30 years old and drive your own car for personal use. What is your legal blood alcohol concentration (BAC) limit?", "de": "Du bist 30 Jahre alt und fährst dein eigenes Auto privat. Wo liegt dein gesetzlicher Grenzwert für die Blutalkoholkonzentration (BAC)?" },
+    "options": [
+      { "en": "0.05%", "de": "0,05 %" },
+      { "en": "0.08%", "de": "0,08 %" },
+      { "en": "0.10%", "de": "0,10 %" }
+    ],
+    "answer": 1,
+    "explain": "Wer über 21 Jahre alt ist, darf ab einer BAC von 0,08 % nicht mehr fahren. Strengere Grenzen gelten unter 21 und auf DUI-Bewährung (0,01 %) sowie in Fahrzeugen, die einen gewerblichen Führerschein (commercial driver's license) erfordern, oder bei Fahrgästen gegen Bezahlung (0,04 %).",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Blood Alcohol Concentration (BAC) Limits" }
+  },
+  {
+    "id": "alc-03",
+    "topic": "alcohol",
+    "q": { "en": "You are 19 years old. What is your legal BAC limit for driving?", "de": "Du bist 19 Jahre alt. Wo liegt dein gesetzlicher BAC-Grenzwert (Blutalkoholkonzentration) beim Fahren?" },
+    "options": [
+      { "en": "0.01%", "de": "0,01 %" },
+      { "en": "0.05%", "de": "0,05 %" },
+      { "en": "0.08%", "de": "0,08 %" }
+    ],
+    "answer": 0,
+    "explain": "Unter 21 Jahren ist Fahren schon ab einer BAC von 0,01 % verboten. Zeigt ein Alkohol-Vortest (preliminary alcohol screening, PAS) 0,05 % oder mehr, kann der Beamte zusätzlich einen Atem- oder Bluttest verlangen; 0,08 % ist die Grenze für Fahrer über 21.",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Blood Alcohol Concentration (BAC) Limits" }
+  },
+  {
+    "id": "alc-04",
+    "topic": "alcohol",
+    "q": { "en": "You drive a vehicle that requires a commercial driver's license, or you are driving a passenger for hire. What is your legal BAC limit?", "de": "Du fährst ein Fahrzeug, für das ein gewerblicher Führerschein (commercial driver's license) nötig ist, oder du beförderst einen Fahrgast gegen Bezahlung (passenger for hire). Wo liegt dein gesetzlicher BAC-Grenzwert?" },
+    "options": [
+      { "en": "0.04%", "de": "0,04 %" },
+      { "en": "0.08%", "de": "0,08 %" },
+      { "en": "0.10%", "de": "0,10 %" }
+    ],
+    "answer": 0,
+    "explain": "Mit einem Fahrzeug, das einen gewerblichen Führerschein (commercial driver's license) erfordert, und beim Befördern von Fahrgästen gegen Bezahlung (passenger for hire) ist Fahren ab 0,04 % BAC verboten. 0,08 % ist die allgemeine Grenze für Fahrer über 21.",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Blood Alcohol Concentration (BAC) Limits" }
+  },
+  {
+    "id": "alc-05",
+    "topic": "alcohol",
+    "q": { "en": "You are 40 years old and on DUI probation. What is your legal BAC limit?", "de": "Du bist 40 Jahre alt und stehst wegen DUI unter Bewährung (DUI probation). Wo liegt dein gesetzlicher BAC-Grenzwert?" },
+    "options": [
+      { "en": "0.08%", "de": "0,08 %" },
+      { "en": "0.04%", "de": "0,04 %" },
+      { "en": "0.01%", "de": "0,01 %" }
+    ],
+    "answer": 2,
+    "explain": "Wer wegen DUI unter Bewährung steht (DUI probation), darf in jedem Alter ab einer BAC von 0,01 % nicht mehr fahren. Die allgemeine Grenze von 0,08 % für Fahrer über 21 gilt dann nicht.",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Blood Alcohol Concentration (BAC) Limits" }
+  },
+  {
+    "id": "alc-06",
+    "topic": "alcohol",
+    "q": { "en": "Your blood alcohol concentration (BAC) is below the legal limit. Which statement is true?", "de": "Deine Blutalkoholkonzentration (BAC) liegt unter dem gesetzlichen Grenzwert. Welche Aussage stimmt?" },
+    "options": [
+      { "en": "You cannot be arrested for DUI", "de": "Du kannst nicht wegen DUI festgenommen werden" },
+      { "en": "Alcohol does not affect your driving at that level", "de": "Bei diesem Wert beeinträchtigt Alkohol dein Fahren nicht" },
+      { "en": "That does not mean it is safe for you to drive", "de": "Das bedeutet nicht, dass du sicher fahren kannst" }
+    ],
+    "answer": 2,
+    "explain": "Ein Wert unter dem Grenzwert (legal limit) heißt nicht, dass Fahren sicher ist: Fast jeder spürt negative Wirkungen von Alkohol schon unterhalb des Grenzwerts. Je nach Beeinträchtigung kannst du sogar ohne BAC-Messung wegen DUI festgenommen und verurteilt werden.",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Blood Alcohol Concentration (BAC) Limits" }
+  },
+  {
+    "id": "alc-07",
+    "topic": "alcohol",
+    "q": { "en": "A law enforcement officer thinks you are driving under the influence and asks you to take a blood or urine test. If you refuse, what will DMV do?", "de": "Ein Polizeibeamter glaubt, dass du unter Alkohol- oder Drogeneinfluss fährst, und verlangt einen Blut- oder Urintest. Was macht das DMV, wenn du dich weigerst?" },
+    "options": [
+      { "en": "Nothing, because the test is voluntary", "de": "Nichts, weil der Test freiwillig ist" },
+      { "en": "Suspend your driving privilege for 30 days", "de": "Deine Fahrerlaubnis für 30 Tage aussetzen" },
+      { "en": "Suspend or revoke your driving privilege for one year", "de": "Deine Fahrerlaubnis für ein Jahr aussetzen oder entziehen" }
+    ],
+    "answer": 2,
+    "explain": "Wer in Kalifornien fährt, willigt in einen Atem-, Blut- oder Urintest ein, wenn ein Beamter DUI vermutet (implied consent). Verweigerst du den Test, wird das DMV deine Fahrerlaubnis für ein Jahr aussetzen oder entziehen (suspend or revoke).",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Section 9: Alcohol and Drugs" }
+  },
+  {
+    "id": "alc-08",
+    "topic": "alcohol",
+    "q": { "en": "You are driving with an opened bottle of wine in your car. Which of these is legal?", "de": "Du fährst mit einer geöffneten Flasche Wein im Auto. Was davon ist erlaubt?" },
+    "options": [
+      { "en": "Keeping the bottle in the glove box", "de": "Die Flasche im Handschuhfach aufbewahren" },
+      { "en": "Keeping the bottle in the trunk", "de": "Die Flasche im Kofferraum (trunk) aufbewahren" },
+      { "en": "Letting your adult passenger drink from it", "de": "Deinen erwachsenen Mitfahrer daraus trinken lassen" }
+    ],
+    "answer": 1,
+    "explain": "Alkohol und Cannabis im Auto müssen versiegelt und ungeöffnet sein (sealed and unopened); ist der Behälter offen, gehört er in den Kofferraum (trunk) oder an einen Platz, wo keine Fahrgäste sitzen. Offener Alkohol im Handschuhfach (glove box) ist ausdrücklich verboten. Auch Mitfahrer dürfen im Auto keinen Alkohol trinken, außer in Bus, Taxi, Camper oder Wohnmobil (motorhome).",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Use or Possession of Alcohol or Cannabis Products in a Vehicle" }
+  },
+  {
+    "id": "alc-09",
+    "topic": "alcohol",
+    "q": { "en": "If you are arrested for DUI, the officer may take your driver's license and give you a temporary license. How long is it valid?", "de": "Wirst du wegen DUI festgenommen, kann der Beamte deinen Führerschein einziehen und dir einen vorläufigen Führerschein geben. Wie lange gilt dieser?" },
+    "options": [
+      { "en": "10 days", "de": "10 Tage" },
+      { "en": "30 days", "de": "30 Tage" },
+      { "en": "One year", "de": "Ein Jahr" }
+    ],
+    "answer": 1,
+    "explain": "Nach einer DUI-Festnahme muss das DMV deine Fahrerlaubnis nach dem Administrative-Per-Se-Gesetz aussetzen; der Beamte kann deinen Führerschein einziehen und dir einen vorläufigen Führerschein (temporary driver's license) für 30 Tage geben. Eine Anhörung beim DMV (administrative hearing) kannst du innerhalb von 10 Tagen nach der Festnahme beantragen.",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "DUI Arrests" }
+  },
+  {
+    "id": "alc-10",
+    "topic": "alcohol",
+    "q": { "en": "How long does a DUI conviction stay on your driver's record?", "de": "Wie lange bleibt eine DUI-Verurteilung in deinem Fahrerregister (driver's record)?" },
+    "options": [
+      { "en": "10 years", "de": "10 Jahre" },
+      { "en": "36 months", "de": "36 Monate" },
+      { "en": "Until you finish a DUI program", "de": "Bis du ein DUI-Programm abgeschlossen hast" }
+    ],
+    "answer": 0,
+    "explain": "Alle DUI-Verurteilungen (DUI convictions) bleiben 10 Jahre im Fahrerregister, und für weitere DUIs in dieser Zeit können Gericht oder DMV zusätzliche Strafen verhängen. Dazu kommen ein Pflicht-DUI-Programm und der Versicherungsnachweis SR 22/SR 1P, möglicherweise auch ein Alkohol-Interlock (ignition interlock device) und bis zu sechs Monate Haft. 36 Monate oder länger gelten für andere Verkehrsverstöße.",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "DUI Convictions" }
+  },
+  {
+    "id": "alc-11",
+    "topic": "alcohol",
+    "q": { "en": "You are 19 and want to take a sealed bottle of wine to a party in your car. What does the law require?", "de": "Du bist 19 und willst eine versiegelte Flasche Wein im Auto zu einer Party mitnehmen. Was verlangt das Gesetz?" },
+    "options": [
+      { "en": "Nothing, because the bottle is sealed", "de": "Nichts, weil die Flasche versiegelt ist" },
+      { "en": "You may not carry alcohol in a vehicle at all until you turn 21", "de": "Du darfst bis zu deinem 21. Geburtstag überhaupt keinen Alkohol im Auto mitnehmen" },
+      { "en": "A person who is 21 or older must be with you", "de": "Eine Person, die mindestens 21 Jahre alt ist, muss dabei sein" }
+    ],
+    "answer": 2,
+    "explain": "Unter 21 darfst du keinen Alkohol im Auto mitnehmen, außer eine Person ab 21 Jahren ist dabei; der Behälter muss voll, versiegelt und ungeöffnet sein (full, sealed, and unopened). Sonst kann die Polizei dein Fahrzeug bis zu 30 Tage beschlagnahmen (impound), und das Gericht kann deinen Führerschein für ein Jahr aussetzen.",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Drivers Under 21" }
+  },
+  {
+    "id": "alc-12",
+    "topic": "alcohol",
+    "q": { "en": "You are 17 and are convicted of riding a bicycle under the influence of alcohol. What can happen to your driving privilege?", "de": "Du bist 17 und wirst verurteilt, weil du unter Alkoholeinfluss Fahrrad gefahren bist. Was kann mit deiner Fahrerlaubnis passieren?" },
+    "options": [
+      { "en": "It may be suspended or delayed for one year", "de": "Sie kann für ein Jahr ausgesetzt oder aufgeschoben werden" },
+      { "en": "Nothing, because a bicycle is not a motor vehicle", "de": "Nichts, weil ein Fahrrad kein Kraftfahrzeug ist" },
+      { "en": "It is revoked for 10 years", "de": "Sie wird für 10 Jahre entzogen" }
+    ],
+    "answer": 0,
+    "explain": "Wirst du mit 13 bis 20 Jahren verurteilt, weil du unter Alkohol- oder Drogeneinfluss Fahrrad gefahren bist, kann deine Fahrerlaubnis für ein Jahr ausgesetzt oder aufgeschoben werden (suspended or delayed), sobald du fahren darfst. Dass ein Fahrrad kein Auto ist, schützt dich also nicht.",
+    "ref": { "section": "Section 9: Alcohol and Drugs", "heading": "Section 9: Alcohol and Drugs" }
+  }
+]

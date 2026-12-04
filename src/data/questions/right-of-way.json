@@ -1,0 +1,194 @@
+[
+  {
+    "id": "row-01",
+    "topic": "right-of-way",
+    "q": {
+      "en": "You reach an intersection that has no STOP or YIELD signs. A car coming from your left got there before you. Who has the right-of-way?",
+      "de": "Du erreichst eine Kreuzung ohne STOP- oder YIELD-Schilder. Ein Auto von links war vor dir dort. Wer hat Vorfahrt (right-of-way)?"
+    },
+    "options": [
+      { "en": "You, because the driver on the right always goes first", "de": "Du, weil der Fahrer von rechts immer zuerst fährt" },
+      { "en": "The car that arrived first", "de": "Das Auto, das zuerst angekommen ist" },
+      { "en": "The car on the wider street", "de": "Das Auto auf der breiteren Straße" }
+    ],
+    "answer": 1,
+    "explain": "Ohne STOP- oder YIELD-Schilder hat das Fahrzeug Vorfahrt (right-of-way), das zuerst an der Kreuzung ankommt. Die gewohnte Regel „rechts vor links“ gilt hier nicht: Rechts hat nur Vorfahrt, wenn ihr gleichzeitig ankommt.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Intersections" }
+  },
+  {
+    "id": "row-02",
+    "topic": "right-of-way",
+    "q": {
+      "en": "At an intersection with STOP signs on all four corners, you and a bicyclist on your right come to a stop at the same time. Who should go first?",
+      "de": "An einer Kreuzung mit STOP-Schildern an allen vier Ecken haltet ihr gleichzeitig an: du und ein Radfahrer rechts von dir. Wer fährt zuerst?"
+    },
+    "options": [
+      { "en": "The bicyclist", "de": "Der Radfahrer" },
+      { "en": "You, because cars go before bicycles", "de": "Du, weil Autos vor Fahrrädern fahren" },
+      { "en": "Whoever starts moving first", "de": "Wer zuerst losfährt" }
+    ],
+    "answer": 0,
+    "explain": "An einer Kreuzung mit STOP-Schildern an allen vier Ecken (4-way stop) hältst du zuerst an. Dann fährt zuerst, wer zuerst angekommen ist; kommt ihr gleichzeitig an, hat das Fahrzeug, der Radfahrer oder Fußgänger rechts von dir Vorfahrt (right-of-way).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Intersections" }
+  },
+  {
+    "id": "row-03",
+    "topic": "right-of-way",
+    "q": {
+      "en": "You are on a road that ends at a T intersection without STOP or YIELD signs. A car is coming from your left on the through road. Who has the right-of-way?",
+      "de": "Du fährst auf einer Straße, die an einer T-Kreuzung ohne STOP- oder YIELD-Schilder endet. Von links kommt ein Auto auf der durchgehenden Straße. Wer hat Vorfahrt (right-of-way)?"
+    },
+    "options": [
+      { "en": "You, because the car is coming from your left", "de": "Du, weil das Auto von links kommt" },
+      { "en": "You, because turning vehicles go first", "de": "Du, weil abbiegende Fahrzeuge zuerst fahren" },
+      { "en": "The car on the through road", "de": "Das Auto auf der durchgehenden Straße (through road)" }
+    ],
+    "answer": 2,
+    "explain": "An einer T-Kreuzung ohne STOP- oder YIELD-Schilder haben Fahrzeuge, Radfahrer und Fußgänger auf der durchgehenden Straße (through road) Vorfahrt. Du kommst aus der endenden Straße und wartest, auch wenn das Auto von links kommt: „rechts vor links“ gilt hier nicht.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Intersections" }
+  },
+  {
+    "id": "row-04",
+    "topic": "right-of-way",
+    "q": {
+      "en": "You are waiting to turn left at an intersection. An oncoming car is close enough to be dangerous. What should you do?",
+      "de": "Du wartest an einer Kreuzung, um links abzubiegen. Ein entgegenkommendes Auto ist so nah, dass es gefährlich werden kann. Was tust du?"
+    },
+    "options": [
+      { "en": "Turn quickly before the car reaches the intersection", "de": "Schnell abbiegen, bevor das Auto die Kreuzung erreicht" },
+      { "en": "Let the oncoming car go first, then turn when it is safe", "de": "Das entgegenkommende Auto zuerst fahren lassen und abbiegen, wenn es sicher ist" },
+      { "en": "Turn, because a car waiting to turn has the right-of-way", "de": "Abbiegen, weil ein wartender Abbieger Vorfahrt hat" }
+    ],
+    "answer": 1,
+    "explain": "Beim Linksabbiegen (turning left) gibst du jedem Fußgänger und jedem entgegenkommenden Fahrzeug Vorfahrt (right-of-way), das so nah ist, dass es gefährlich werden kann. Achte vor dem Abbiegen auch auf Fußgänger.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Intersections" }
+  },
+  {
+    "id": "row-05",
+    "topic": "right-of-way",
+    "q": {
+      "en": "Your light is green, but traffic is backed up on the far side of the intersection. There is not enough room for your car to get completely across. What should you do?",
+      "de": "Deine Ampel ist grün, aber hinter der Kreuzung staut sich der Verkehr. Es ist nicht genug Platz, damit dein Auto ganz über die Kreuzung kommt. Was tust du?"
+    },
+    "options": [
+      { "en": "Wait before the intersection until there is room to cross completely", "de": "Vor der Kreuzung warten, bis genug Platz ist, um ganz hinüberzukommen" },
+      { "en": "Drive into the intersection, because your light is green", "de": "In die Kreuzung fahren, weil deine Ampel grün ist" },
+      { "en": "Drive in and wait in the crosswalk until traffic moves", "de": "Hineinfahren und auf dem Fußgängerüberweg warten, bis der Verkehr weiterfließt" }
+    ],
+    "answer": 0,
+    "explain": "Es ist verboten, eine Kreuzung zu blockieren (block an intersection), wenn nicht genug Platz ist, um sie vor dem Umschalten auf Rot ganz zu überqueren. Grün allein reicht also nicht: Fahr erst, wenn hinter der Kreuzung Platz für dein Auto ist.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Intersections" }
+  },
+  {
+    "id": "row-06",
+    "topic": "right-of-way",
+    "q": {
+      "en": "You are about to enter a roundabout, and other cars are already driving in it. Who has the right-of-way?",
+      "de": "Du willst in einen Kreisverkehr (roundabout) einfahren, in dem schon andere Autos fahren. Wer hat Vorfahrt (right-of-way)?"
+    },
+    "options": [
+      { "en": "You, because entering traffic comes from their right", "de": "Du, weil der einfahrende Verkehr von rechts kommt" },
+      { "en": "The traffic already in the roundabout", "de": "Der Verkehr, der schon im Kreisverkehr fährt" },
+      { "en": "The driver who signals first", "de": "Wer zuerst blinkt" }
+    ],
+    "answer": 1,
+    "explain": "Vor dem Kreisverkehr (roundabout) wirst du langsamer und lässt allen Fahrzeugen Vorfahrt, die schon im Kreis fahren (yield to all traffic already in the roundabout). Dann fährst du bei einer ausreichend großen Lücke nach rechts ein und fährst gegen den Uhrzeigersinn (counter-clockwise).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Roundabouts" }
+  },
+  {
+    "id": "row-07",
+    "topic": "right-of-way",
+    "q": {
+      "en": "You are driving in a roundabout and miss your exit. What should you do?",
+      "de": "Du fährst im Kreisverkehr und verpasst deine Ausfahrt. Was tust du?"
+    },
+    "options": [
+      { "en": "Stop and back up to the exit when traffic clears", "de": "Anhalten und zur Ausfahrt zurücksetzen, sobald frei ist" },
+      { "en": "Turn around and drive clockwise back to the exit", "de": "Wenden und im Uhrzeigersinn zur Ausfahrt zurückfahren" },
+      { "en": "Continue around until you return to your exit", "de": "Weiter im Kreis fahren, bis du wieder an deiner Ausfahrt bist" }
+    ],
+    "answer": 2,
+    "explain": "Im Kreisverkehr fährst du gegen den Uhrzeigersinn (counter-clockwise), hältst nicht an und überholst nicht. Hast du deine Ausfahrt verpasst, fährst du einfach weiter im Kreis, bis du wieder zu deiner Ausfahrt kommst (continue around).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Roundabouts" }
+  },
+  {
+    "id": "row-08",
+    "topic": "right-of-way",
+    "q": {
+      "en": "A pedestrian is crossing the street in an unmarked crosswalk (no painted lines). Who has the right-of-way?",
+      "de": "Ein Fußgänger überquert die Straße an einem unmarkierten Fußgängerüberweg (unmarked crosswalk, ohne aufgemalte Linien). Wer hat Vorrang (right-of-way)?"
+    },
+    "options": [
+      { "en": "The pedestrian", "de": "Der Fußgänger" },
+      { "en": "You, because only marked crosswalks give pedestrians the right-of-way", "de": "Du, weil Fußgänger nur an markierten Überwegen Vorrang haben" },
+      { "en": "Whoever reached the crosswalk first", "de": "Wer zuerst am Überweg war" }
+    ],
+    "answer": 0,
+    "explain": "Fußgänger haben Vorrang (right-of-way) an markierten und unmarkierten Fußgängerüberwegen (marked or unmarked crosswalks). Nicht alle Crosswalks sind markiert, weiße Linien sind also keine Voraussetzung. Gibt es vor dem Überweg eine Haltelinie (limit line), hältst du dort an.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Crosswalks" }
+  },
+  {
+    "id": "row-09",
+    "topic": "right-of-way",
+    "q": {
+      "en": "On a street with two lanes in your direction, the car in the lane next to you stops at a crosswalk. You do not see anyone crossing. What should you do?",
+      "de": "Auf einer Straße mit zwei Spuren in deiner Richtung hält das Auto auf der Nebenspur an einem Fußgängerüberweg (crosswalk). Du siehst niemanden queren. Was tust du?"
+    },
+    "options": [
+      { "en": "Pass it slowly, since you do not see anyone", "de": "Langsam vorbeifahren, da du niemanden siehst" },
+      { "en": "Honk, then pass it carefully", "de": "Hupen und dann vorsichtig vorbeifahren" },
+      { "en": "Do not pass it, because it may hide a pedestrian who is crossing", "de": "Nicht vorbeifahren, weil es einen querenden Fußgänger verdecken kann" }
+    ],
+    "answer": 2,
+    "explain": "Überhole nie ein Fahrzeug, das an einem Fußgängerüberweg hält (do not pass a vehicle stopped at a crosswalk). Es kann einen Fußgänger verdecken, der gerade die Straße überquert.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Pedestrians" }
+  },
+  {
+    "id": "row-10",
+    "topic": "right-of-way",
+    "q": {
+      "en": "A pedestrian standing at the curb near a crosswalk makes eye contact with you. What does this mean?",
+      "de": "Ein Fußgänger steht am Bordstein neben einem Fußgängerüberweg und sucht Blickkontakt mit dir. Was bedeutet das?"
+    },
+    "options": [
+      { "en": "The pedestrian wants you to drive past first", "de": "Der Fußgänger will, dass du zuerst vorbeifährst" },
+      { "en": "The pedestrian is ready to cross, so you should yield", "de": "Der Fußgänger ist bereit zu queren, also lässt du ihn gehen" },
+      { "en": "Nothing; only a WALK signal shows that someone will cross", "de": "Nichts; nur ein WALK-Signal zeigt, dass jemand queren will" }
+    ],
+    "answer": 1,
+    "explain": "Sucht ein Fußgänger Blickkontakt (eye contact), ist er bereit, die Straße zu überqueren: Lass ihn gehen (yield to the pedestrian). Gib Fußgängern genug Zeit, denn Senioren, Menschen mit kleinen Kindern und Menschen mit Behinderung brauchen eventuell länger.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Pedestrians" }
+  },
+  {
+    "id": "row-11",
+    "topic": "right-of-way",
+    "q": {
+      "en": "You are stopped at a corner. A blind pedestrian with a white cane pulls in the cane and steps away from the intersection. What does this usually mean?",
+      "de": "Du stehst an einer Ecke. Ein blinder Fußgänger mit weißem Stock (white cane) zieht den Stock ein und tritt von der Kreuzung zurück. Was bedeutet das meistens?"
+    },
+    "options": [
+      { "en": "You may go", "de": "Du darfst fahren" },
+      { "en": "The pedestrian is about to step into the street", "de": "Der Fußgänger tritt gleich auf die Straße" },
+      { "en": "The pedestrian wants you to honk so they can hear where your car is", "de": "Der Fußgänger möchte, dass du hupst, damit er hört, wo dein Auto ist" }
+    ],
+    "answer": 0,
+    "explain": "Fußgänger mit Blindenhund oder weißem Stock (guide dog or white cane) haben immer Vorrang (right-of-way at all times). Zieht die Person den Stock ein und tritt von der Kreuzung zurück, heißt das meistens: Du darfst fahren. Hupe einen blinden Menschen nie an (do not honk).",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Pedestrians who are Blind" }
+  },
+  {
+    "id": "row-12",
+    "topic": "right-of-way",
+    "q": {
+      "en": "On a steep, narrow road, you meet a vehicle coming the other way, and neither vehicle can pass. Which vehicle has the right-of-way?",
+      "de": "Auf einer steilen, engen Straße triffst du auf ein entgegenkommendes Fahrzeug, und keiner kommt am anderen vorbei. Welches Fahrzeug hat Vorfahrt (right-of-way)?"
+    },
+    "options": [
+      { "en": "The vehicle facing downhill", "de": "Das Fahrzeug, das bergab fährt" },
+      { "en": "The larger of the two vehicles", "de": "Das größere der beiden Fahrzeuge" },
+      { "en": "The vehicle facing uphill", "de": "Das Fahrzeug, das bergauf fährt" }
+    ],
+    "answer": 2,
+    "explain": "Auf einer steilen, engen Straße (steep narrow road) hat das bergauf fahrende Fahrzeug Vorfahrt (vehicle facing uphill). Das bergab fahrende Fahrzeug setzt zurück, bis das andere vorbeikommt, weil es beim Rückwärtsfahren bergauf mehr Kontrolle hat.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Mountain Roads" }
+  }
+]

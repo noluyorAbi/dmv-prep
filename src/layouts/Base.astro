@@ -1,0 +1,639 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { PRIMARY, PRACTICE, GUIDES } from '../data/nav';
+
+interface Props {
+  title: string;
+  description: string;
+  /** set on the home page to use the title as is */
+  rawTitle?: boolean;
+  noindex?: boolean;
+  /** narrow single column (quiz pages, guides) */
+  narrow?: boolean;
+}
+
+const { title, description, rawTitle = false, noindex = false, narrow = false } = Astro.props;
+const SITE_NAME = 'DMV Prep Kalifornien';
+const fullTitle = rawTitle ? title : `${title} | ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
+---
+<!doctype html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('dmv-prep:theme');
+          var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DMV Prep Kalifornien: Knowledge Test und Fahrprüfung auf Deutsch üben" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <Font cssVariable="--font-overpass" preload />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="/" aria-label="DMV Prep Kalifornien, zur Startseite">
+          <Logo />
+          <span class="brand__text"><span class="brand__name">DMV Prep</span><span class="brand__sub">Kalifornien</span></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Hauptnavigation">
+          {PRIMARY.slice(1).map((item) => (
+            <a href={item.href} class="desktop-nav__link" aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+              {item.href === '/wiederholen/' && <span class="due-badge" data-due-badge hidden></span>}
+            </a>
+          ))}
+          {PRACTICE.map((item) => (
+            <a href={item.href} class="desktop-nav__link" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          ))}
+          <button class="desktop-nav__link desktop-nav__more" type="button" popovertarget="more-menu" aria-haspopup="true">
+            Ratgeber
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </nav>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Dunkles Design einschalten">
+          <Icon name="moon" class="icon icon--moon" />
+          <Icon name="sun" class="icon icon--sun" />
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class:list={['page', { 'page--narrow': narrow }]}>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p>
+          <strong>Inoffizielle Lernhilfe.</strong> Keine Verbindung zum California Department of Motor Vehicles (DMV).
+          Maßgeblich sind das offizielle <a href="https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/" rel="noopener">California Driver's Handbook</a> und dmv.ca.gov.
+          Inhalte geprüft gegen die Handbuch-Ausgabe DL 600 (REV. 6/2025).
+        </p>
+        <p class="muted">Dein Lernfortschritt bleibt nur in diesem Browser (localStorage). Keine Konten, kein Tracking, keine Cookies.</p>
+        <nav class="footer-links" aria-label="Weitere Seiten">
+          {GUIDES.map((g) => <a href={g.href}>{g.label}</a>)}
+          <a href={repoUrl} rel="noopener">Quellcode auf GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="Schnellnavigation">
+      {PRIMARY.map((item) => (
+        <a href={item.href} class="tabbar__item" aria-current={isActive(item.href) ? 'page' : undefined}>
+          <span class="tabbar__icon">
+            <Icon name={item.icon} />
+            {item.href === '/wiederholen/' && <span class="due-dot" data-due-badge hidden></span>}
+          </span>
+          <span class="tabbar__label">{item.short ?? item.label}</span>
+        </a>
+      ))}
+      <button class="tabbar__item" type="button" popovertarget="more-menu" aria-haspopup="true">
+        <span class="tabbar__icon"><Icon name="menu" /></span>
+        <span class="tabbar__label">Mehr</span>
+      </button>
+    </nav>
+
+    <div id="more-menu" popover class="more-menu" aria-label="Weitere Bereiche">
+      <div class="more-menu__head">
+        <p class="eyebrow">Mehr</p>
+        <button class="icon-btn" type="button" popovertarget="more-menu" popovertargetaction="hide" aria-label="Menü schließen">
+          <Icon name="x" />
+        </button>
+      </div>
+      <p class="more-menu__group">Üben</p>
+      <ul class="more-menu__list">
+        {PRACTICE.map((item) => (
+          <li>
+            <a href={item.href} class="more-menu__link" aria-current={isActive(item.href) ? 'page' : undefined}>
+              <span class="more-menu__icon"><Icon name={item.icon} /></span>
+              <span><span class="more-menu__label">{item.label}</span><span class="more-menu__hint">{item.hint}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="more-menu__group">Ratgeber</p>
+      <ul class="more-menu__list">
+        {GUIDES.map((item) => (
+          <li>
+            <a href={item.href} class="more-menu__link" aria-current={isActive(item.href) ? 'page' : undefined}>
+              <span class="more-menu__icon"><Icon name={item.icon} /></span>
+              <span><span class="more-menu__label">{item.label}</span><span class="more-menu__hint">{item.hint}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <script>
+      import { load, dueIds } from '../lib/storage';
+      import { applyTheme, effectiveTheme, getThemePref, setThemePref, watchSystemTheme } from '../lib/theme';
+
+      applyTheme();
+      watchSystemTheme();
+
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const syncToggle = () => {
+        const dark = effectiveTheme() === 'dark';
+        toggle?.setAttribute('aria-label', dark ? 'Helles Design einschalten' : 'Dunkles Design einschalten');
+        toggle?.setAttribute('aria-pressed', String(dark));
+      };
+      syncToggle();
+      document.addEventListener('themechange', syncToggle);
+      toggle?.addEventListener('click', () => {
+        const next = effectiveTheme(getThemePref()) === 'dark' ? 'light' : 'dark';
+        setThemePref(next);
+      });
+
+      // Due review badge (Leitner box items that are due now)
+      const due = dueIds(load()).length;
+      document.querySelectorAll<HTMLElement>('[data-due-badge]').forEach((el) => {
+        if (due > 0) {
+          el.hidden = false;
+          if (el.classList.contains('due-badge')) el.textContent = String(due);
+          el.setAttribute('aria-label', `${due} fällig`);
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in oklch, var(--bg) 86%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .topbar__inner {
+    max-width: var(--wide);
+    margin: 0 auto;
+    height: var(--header-h);
+    padding: 0 var(--pad);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    margin-right: auto;
+    min-height: 44px;
+  }
+
+  .brand :global(.logo) {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .brand__name {
+    font-weight: 800;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  .brand__sub {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-3);
+    letter-spacing: 0.02em;
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+
+  @media (min-width: 900px) {
+    .desktop-nav {
+      display: flex;
+    }
+  }
+
+  .desktop-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: var(--r-sm);
+    color: var(--text-2);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition:
+      background-color var(--t-fast) var(--ease-out),
+      color var(--t-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .desktop-nav__link:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+  }
+
+  .desktop-nav__link[aria-current='page'] {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  .chev {
+    width: 16px;
+    height: 16px;
+  }
+
+  .due-badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--bad);
+    color: var(--on-accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 20px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :global([data-theme='dark']) .due-badge {
+    color: oklch(0.18 0.02 258);
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r);
+    border: 1px solid transparent;
+    background: none;
+    color: var(--text-2);
+    cursor: pointer;
+    transition:
+      background-color var(--t-fast) var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.94);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+  }
+
+  .icon--sun {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .icon--sun {
+    display: block;
+  }
+
+  :global([data-theme='dark']) .icon--moon {
+    display: none;
+  }
+
+  /* Mobile tab bar */
+  .tabbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    background: color-mix(in oklch, var(--surface) 92%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    box-shadow: var(--shadow-bar);
+  }
+
+  @media (min-width: 900px) {
+    .tabbar {
+      display: none;
+    }
+  }
+
+  .tabbar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    color: var(--text-3);
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .tabbar__item[aria-current='page'] {
+    color: var(--accent);
+  }
+
+  .tabbar__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    transition: background-color var(--t) var(--ease-out);
+  }
+
+  .tabbar__item[aria-current='page'] .tabbar__icon {
+    background: var(--accent-weak);
+  }
+
+  .tabbar__item:active .tabbar__icon {
+    transform: scale(0.94);
+  }
+
+  .tabbar__icon :global(.icon) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .due-dot {
+    position: absolute;
+    top: 1px;
+    right: 9px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bad);
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+
+  /* "Mehr" popover: bottom sheet on mobile, dropdown on desktop */
+  .more-menu {
+    margin: 0;
+    padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 85dvh;
+    overflow: auto;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -12px 40px oklch(0.2 0.02 258 / 0.18);
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 220ms var(--ease-out),
+      transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
+      overlay 320ms allow-discrete,
+      display 320ms allow-discrete;
+  }
+
+  .more-menu:popover-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    .more-menu:popover-open {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  .more-menu::backdrop {
+    background: oklch(0.15 0.02 258 / 0.35);
+    opacity: 0;
+    transition:
+      opacity 220ms var(--ease-out),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  .more-menu:popover-open::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .more-menu:popover-open::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .more-menu {
+      inset: calc(var(--header-h) + 8px) max(var(--pad), calc((100vw - var(--wide)) / 2 + var(--pad))) auto auto;
+      width: 320px;
+      border-radius: var(--r);
+      padding: 12px;
+      box-shadow: 0 12px 32px oklch(0.2 0.02 258 / 0.14);
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top right;
+    }
+
+    .more-menu:popover-open {
+      transform: none;
+    }
+
+    @starting-style {
+      .more-menu:popover-open {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+      }
+    }
+
+    .more-menu::backdrop {
+      background: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .more-menu,
+    .more-menu:popover-open {
+      transform: none;
+    }
+
+    @starting-style {
+      .more-menu:popover-open {
+        transform: none;
+      }
+    }
+  }
+
+  .more-menu__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px 4px 8px;
+  }
+
+  .more-menu__group {
+    margin: 12px 8px 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .more-menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .more-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 8px;
+    border-radius: var(--r-sm);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .more-menu__link[aria-current='page'] {
+    background: var(--accent-weak);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .more-menu__link:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+  }
+
+  .more-menu__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--accent);
+  }
+
+  .more-menu__label {
+    display: block;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .more-menu__hint {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--text-3);
+    line-height: 1.3;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    padding: 32px var(--pad) calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom));
+    font-size: 0.875rem;
+    color: var(--text-2);
+  }
+
+  @media (min-width: 900px) {
+    .site-footer {
+      padding-bottom: 40px;
+    }
+  }
+
+  .site-footer__inner {
+    max-width: var(--wide);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--text-2);
+  }
+
+  .page {
+    padding-bottom: 48px;
+  }
+</style>

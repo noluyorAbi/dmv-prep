@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { TOPICS } from '../../data/topics';
+import { BANK, countsByTopic } from '../../data/bank';
+
+const counts = countsByTopic();
+const ids = Object.fromEntries(TOPICS.map((t) => [t.id, BANK.filter((q) => q.topic === t.id).map((q) => q.id)]));
+---
+<Base
+  title="Lernen nach Thema"
+  description="California DMV Knowledge Test nach Themen üben: Vorfahrt, Schilder, Geschwindigkeit, Parken, Alkohol und mehr. Englische Originalfragen mit deutscher Übersetzung und Erklärung."
+>
+  <PageHeader
+    eyebrow="Lernen"
+    title="Lernen nach Thema"
+    lead="Wähle ein Thema. Du bekommst nach jeder Antwort sofort die Lösung, eine kurze Erklärung und die Stelle im Handbuch."
+  />
+
+  <div class="quick">
+    <a class="card quick__item" href="/lernen/mix/">
+      <span class="quick__icon"><Icon name="bolt" /></span>
+      <span><span class="quick__title">Zufallsmix</span><span class="quick__text">20 Fragen aus allen Themen, Schwächen zuerst</span></span>
+    </a>
+    <a class="card quick__item" href="/wiederholen/">
+      <span class="quick__icon quick__icon--bad"><Icon name="repeat" /></span>
+      <span><span class="quick__title">Fehler wiederholen</span><span class="quick__text" data-due-text>Deine falsch beantworteten Fragen</span></span>
+    </a>
+  </div>
+
+  <section class="section" aria-labelledby="topics-title">
+    <h2 id="topics-title" class="sr-only">Themen</h2>
+    <ul class="topics" data-topics data-ids={JSON.stringify(ids)}>
+      {TOPICS.map((t) => (
+        <li>
+          <a class="card topic" href={`/lernen/${t.id}/`} data-topic={t.id}>
+            <span class="topic__head">
+              <span class="topic__name">{t.de}</span>
+              <span class="topic__count num">{counts[t.id]} Fragen</span>
+            </span>
+            <span class="topic__en" lang="en">{t.en}</span>
+            <span class="topic__blurb">{t.blurb}</span>
+            <span class="topic__progress">
+              <span class="meter meter--ok" aria-hidden="true"><span></span></span>
+              <span class="topic__stat small" data-stat>Noch nicht geübt</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { load, dueIds } from '../../lib/storage';
+
+  const s = load();
+  const list = document.querySelector<HTMLElement>('[data-topics]');
+  const ids = JSON.parse(list?.dataset.ids ?? '{}') as Record<string, string[]>;
+  list?.querySelectorAll<HTMLElement>('[data-topic]').forEach((card) => {
+    const topicIds = ids[card.dataset.topic!] ?? [];
+    const total = topicIds.length;
+    let seen = 0;
+    let sure = 0;
+    for (const id of topicIds) {
+      const st = s.q[id];
+      if (!st) continue;
+      seen += 1;
+      if (st.last === 1) sure += 1;
+    }
+    const bar = card.querySelector<HTMLElement>('.meter > span');
+    bar?.style.setProperty('--p', String(total ? sure / total : 0));
+    const label = card.querySelector<HTMLElement>('[data-stat]');
+    if (label && seen > 0) label.textContent = `${sure} von ${total} sicher · ${seen} gesehen`;
+  });
+  const due = dueIds(s).length;
+  const dueText = document.querySelector<HTMLElement>('[data-due-text]');
+  if (dueText && due > 0) dueText.textContent = `${due} ${due === 1 ? 'Frage ist' : 'Fragen sind'} jetzt fällig`;
+</script>
+
+<style>
+  .quick {
+    display: grid;
+    gap: 8px;
+  }
+
+  @media (min-width: 640px) {
+    .quick {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .quick__item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 72px;
+  }
+
+  .quick__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-weak);
+    color: var(--accent);
+  }
+
+  .quick__icon--bad {
+    background: var(--bad-weak);
+    color: var(--bad);
+  }
+
+  .quick__title {
+    display: block;
+    font-weight: 800;
+  }
+
+  .quick__text {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-2);
+  }
+
+  .topics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .topic {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+  }
+
+  .topic__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .topic__name {
+    font-weight: 800;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  .topic__count {
+    flex: none;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--text-3);
+  }
+
+  .topic__en {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .topic__blurb {
+    font-size: 0.9063rem;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+
+  .topic__progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  .topic__stat {
+    color: var(--text-3);
+  }
+</style>

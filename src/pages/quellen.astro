@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { PRIMARY, PAGES, DATED, NOTES, RETRIEVED, type Source } from '../data/sources';
+
+const groups: { title: string; items: Source[] }[] = [
+  { title: 'Hauptquellen', items: PRIMARY },
+  { title: 'Seiten auf dmv.ca.gov', items: PAGES },
+  { title: 'Ältere DMV-Dokumente', items: DATED },
+];
+---
+<Base
+  narrow
+  title="Quellen"
+  description="Alle offiziellen Quellen dieser Lernhilfe: California Driver's Handbook (DL 600, REV. 6/2025), DMV-Seiten zu Führerschein, REAL ID, Gebühren und Fahrprüfung, mit Hinweisen zu Abweichungen."
+>
+  <article class="prose">
+    <p class="eyebrow">Transparenz</p>
+    <h1>Quellen</h1>
+    <p class="lead">
+      Alle Fragen, Zahlen und Checklisten wurden am {RETRIEVED} gegen die folgenden offiziellen Quellen geprüft.
+      Diese Seite ist eine inoffizielle Lernhilfe. Maßgeblich sind immer das Handbuch und dmv.ca.gov.
+    </p>
+
+    {groups.map((g) => (
+      <section>
+        <h2>{g.title}</h2>
+        <ul class="sources">
+          {g.items.map((s) => (
+            <li class="source">
+              <a href={s.url} rel="noopener" lang="en">{s.title}</a>
+              {s.edition && <span class="chip">{s.edition}</span>}
+              <p class="source__use">{s.use}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <h2>Abweichungen und Entscheidungen</h2>
+    <ul>
+      {NOTES.map((n) => <li>{n}</li>)}
+    </ul>
+
+    <h2>Fehler gefunden?</h2>
+    <p>
+      Wenn dir eine Frage falsch oder unklar vorkommt, öffne bitte ein Issue im
+      <a href="https://github.com/noluyorAbi/dmv-prep/issues" rel="noopener">GitHub-Repository</a> und nenne die Fragen-ID (steht in der Liste „Alle Fragen mit Lösungen“ jedes Themas als Anker).
+    </p>
+  </article>
+</Base>
+
+<style>
+  .sources {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .source {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--surface);
+  }
+
+  .source a {
+    font-weight: 700;
+    margin-right: 8px;
+  }
+
+  .source__use {
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    color: var(--text-2);
+  }
+
+  .prose li + li.source {
+    margin-top: 0;
+  }
+</style>

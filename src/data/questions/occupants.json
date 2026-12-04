@@ -1,0 +1,106 @@
+[
+  {
+    "id": "occ-01",
+    "topic": "occupants",
+    "q": { "en": "Your 15-year-old passenger is not wearing a seat belt. Who can get a ticket?", "de": "Dein 15-jähriger Mitfahrer ist nicht angeschnallt. Wer kann einen Strafzettel (ticket) bekommen?" },
+    "options": [
+      { "en": "Only the passenger", "de": "Nur der Mitfahrer" },
+      { "en": "You, the driver", "de": "Du als Fahrer" },
+      { "en": "No one, if the passenger sits in the back seat", "de": "Niemand, wenn der Mitfahrer hinten sitzt" }
+    ],
+    "answer": 1,
+    "explain": "Du und alle deine Mitfahrer müssen angeschnallt sein (seat belts). Ist ein Mitfahrer unter 16 Jahren nicht angeschnallt, kannst auch du als Fahrer einen Strafzettel (ticket) bekommen.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Seat Belts" }
+  },
+  {
+    "id": "occ-02",
+    "topic": "occupants",
+    "q": { "en": "How should you wear your seat belt?", "de": "Wie solltest du deinen Sicherheitsgurt tragen?" },
+    "options": [
+      { "en": "Shoulder belt under your arm, lap belt loose so you can move", "de": "Schultergurt unter dem Arm, Beckengurt locker, damit du dich bewegen kannst" },
+      { "en": "Shoulder belt behind your back, lap belt across your stomach", "de": "Schultergurt hinter dem Rücken, Beckengurt über dem Bauch" },
+      { "en": "Shoulder belt across your shoulder and chest, lap belt snug and low across your hips", "de": "Schultergurt über Schulter und Brust, Beckengurt straff und tief über den Hüften" }
+    ],
+    "answer": 2,
+    "explain": "Der Schultergurt (shoulder harness) verläuft über Schulter und Brust, mit wenig bis gar keinem Spiel, nie unter dem Arm oder hinter dem Rücken. Der Beckengurt (lap belt) muss straff und tief über den Hüften sitzen, sonst kannst du bei einem Unfall aus dem Gurt rutschen.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Seat Belts" }
+  },
+  {
+    "id": "occ-03",
+    "topic": "occupants",
+    "q": { "en": "A child is under 2 years old, weighs under 40 pounds, and is under 3 feet 4 inches tall. Your car has a passenger airbag. How must the child ride?", "de": "Ein Kind ist unter 2 Jahre alt, wiegt unter 40 Pfund und ist kleiner als 3 Fuß 4 Zoll. Dein Auto hat einen Beifahrer-Airbag. Wie muss das Kind mitfahren?" },
+    "options": [
+      { "en": "In a rear-facing child seat, not in the front seat", "de": "In einem rückwärtsgerichteten Kindersitz (rear-facing), nicht auf dem Vordersitz" },
+      { "en": "In a forward-facing child seat in the front seat", "de": "In einem vorwärtsgerichteten Kindersitz auf dem Vordersitz" },
+      { "en": "In a rear-facing child seat in the front seat, so you can watch the child", "de": "In einem rückwärtsgerichteten Kindersitz auf dem Vordersitz, damit du das Kind im Blick hast" }
+    ],
+    "answer": 0,
+    "explain": "Kinder unter 2 Jahren, unter 40 Pfund (ca. 18 kg) und kleiner als 3 Fuß 4 Zoll (ca. 1 m) gehören in einen rückwärtsgerichteten Kindersitz (rear-facing child passenger restraint system). Ein Kind in einem rückwärtsgerichteten Sitz darf nicht auf dem Vordersitz eines Fahrzeugs mit Airbag mitfahren.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Child Restraint System and Safety Seats" }
+  },
+  {
+    "id": "occ-04",
+    "topic": "occupants",
+    "q": { "en": "How must a 6-year-old child who is 4 feet tall ride in your car?", "de": "Wie muss ein 6-jähriges Kind, das 4 Fuß groß ist, in deinem Auto mitfahren?" },
+    "options": [
+      { "en": "In a child passenger restraint system in a rear seat", "de": "In einem Kinderrückhaltesystem (child passenger restraint system) auf einem Rücksitz" },
+      { "en": "With the regular safety belt in the front seat", "de": "Mit dem normalen Sicherheitsgurt auf dem Vordersitz" },
+      { "en": "On an adult's lap in the rear seat", "de": "Auf dem Schoß eines Erwachsenen auf dem Rücksitz" }
+    ],
+    "answer": 0,
+    "explain": "Kinder unter 8 Jahren oder kleiner als 4 Fuß 9 Zoll (ca. 1,45 m) müssen in einem Kinderrückhaltesystem (child passenger restraint system) auf einem Rücksitz sitzen. Vorne dürfen sie nur in Ausnahmefällen mitfahren, etwa wenn es keinen Rücksitz gibt, und auch dann nur im Kindersitz.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Child Restraint System and Safety Seats" }
+  },
+  {
+    "id": "occ-05",
+    "topic": "occupants",
+    "q": { "en": "A child may use a properly secured safety belt instead of a child passenger restraint system once the child is:", "de": "Ab wann darf ein Kind statt eines Kinderrückhaltesystems einen richtig angelegten Sicherheitsgurt benutzen?" },
+    "options": [
+      { "en": "At least 40 pounds", "de": "Ab 40 Pfund" },
+      { "en": "8 years old or older, or at least 4 feet 9 inches tall", "de": "Ab 8 Jahren oder ab einer Größe von 4 Fuß 9 Zoll" },
+      { "en": "6 years old or older, or at least 3 feet 4 inches tall", "de": "Ab 6 Jahren oder ab einer Größe von 3 Fuß 4 Zoll" }
+    ],
+    "answer": 1,
+    "explain": "Ab 8 Jahren oder ab 4 Fuß 9 Zoll (ca. 1,45 m) darf ein Kind einen richtig angelegten Sicherheitsgurt (safety belt) nutzen, der den Bundesnormen entspricht. 40 Pfund und 3 Fuß 4 Zoll sind Grenzen für den rückwärtsgerichteten Kindersitz, 6 Jahre ist die Altersgrenze beim Alleinlassen im Auto.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Child Restraint System and Safety Seats" }
+  },
+  {
+    "id": "occ-06",
+    "topic": "occupants",
+    "q": { "en": "Your steering wheel has an airbag. What is the minimum distance you should keep between the center of the wheel and your breastbone?", "de": "Dein Lenkrad hat einen Airbag. Welchen Mindestabstand solltest du zwischen der Lenkradmitte und deinem Brustbein einhalten?" },
+    "options": [
+      { "en": "5 inches", "de": "5 Zoll" },
+      { "en": "10 inches", "de": "10 Zoll" },
+      { "en": "18 inches", "de": "18 Zoll" }
+    ],
+    "answer": 1,
+    "explain": "Sitz mindestens 10 Zoll (ca. 25 cm) vom Airbag entfernt, gemessen von der Mitte des Lenkrads bis zum Brustbein (breastbone), solange du das Fahrzeug voll unter Kontrolle hast. Auch Mitfahrer sollten mindestens 10 Zoll Abstand zum Beifahrer-Airbag halten; 18 Zoll ist der maximale Abstand zum Bordstein beim Parallelparken.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Air Bags" }
+  },
+  {
+    "id": "occ-07",
+    "topic": "occupants",
+    "q": { "en": "You need to run into a store for a few minutes. Your 5-year-old child is in the car. What is true?", "de": "Du musst kurz in ein Geschäft. Dein 5-jähriges Kind sitzt im Auto. Was stimmt?" },
+    "options": [
+      { "en": "You may not leave the child alone unless a person at least 12 years old stays with the child", "de": "Du darfst das Kind nicht allein lassen, außer eine Person ab 12 Jahren bleibt bei ihm" },
+      { "en": "You may leave the child alone if a window is slightly open", "de": "Du darfst das Kind allein lassen, wenn ein Fenster einen Spalt offen ist" },
+      { "en": "You may leave the child alone for up to 10 minutes", "de": "Du darfst das Kind bis zu 10 Minuten allein lassen" }
+    ],
+    "answer": 0,
+    "explain": "Ein Kind von sechs Jahren oder jünger darfst du nicht unbeaufsichtigt im Auto lassen (unattended); es darf nur unter Aufsicht einer Person bleiben, die mindestens 12 Jahre alt ist. Kinder oder Tiere im heißen Auto zu lassen ist gefährlich und verboten, auch wenn ein Fenster einen Spalt offen ist.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Unattended Children and Pets" }
+  },
+  {
+    "id": "occ-08",
+    "topic": "occupants",
+    "q": { "en": "When may a person ride in the back of a pickup truck?", "de": "Wann darf eine Person auf der Ladefläche eines Pickups mitfahren?" },
+    "options": [
+      { "en": "When the truck drives slower than 25 mph", "de": "Wenn der Pickup langsamer als 25 mph fährt" },
+      { "en": "When the person is 18 or older", "de": "Wenn die Person mindestens 18 Jahre alt ist" },
+      { "en": "Only if the vehicle has secure seats and seat belts", "de": "Nur wenn das Fahrzeug sichere Sitze und Sicherheitsgurte hat" }
+    ],
+    "answer": 2,
+    "explain": "Niemand darf hinten auf einem Pickup oder anderen Lkw mitfahren, außer das Fahrzeug hat sichere Sitze und Sicherheitsgurte (secure seats and seat belts). Tiere auf der Ladefläche müssen so gesichert sein, dass sie nicht herunterfallen, springen oder herausgeschleudert werden.",
+    "ref": { "section": "Section 7: Laws and Rules of the Road", "heading": "Other Important Roadway Information" }
+  }
+]
