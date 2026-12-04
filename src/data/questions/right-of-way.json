@@ -3,8 +3,8 @@
     "id": "row-01",
     "topic": "right-of-way",
     "q": {
-      "en": "You reach an intersection that has no STOP or YIELD signs. A car coming from your left got there before you. Who has the right-of-way?",
-      "de": "Du erreichst eine Kreuzung ohne STOP- oder YIELD-Schilder. Ein Auto von links war vor dir dort. Wer hat Vorfahrt (right-of-way)?"
+      "en": "You reach a four-way intersection that has no STOP or YIELD signs. A car coming from your left got there before you. Who has the right-of-way?",
+      "de": "Du erreichst eine normale Kreuzung (four-way intersection) ohne STOP- oder YIELD-Schilder. Ein Auto von links war vor dir dort. Wer hat Vorfahrt (right-of-way)?"
     },
     "options": [
       { "en": "You, because the driver on the right always goes first", "de": "Du, weil der Fahrer von rechts immer zuerst fährt" },
@@ -35,8 +35,8 @@
     "id": "row-03",
     "topic": "right-of-way",
     "q": {
-      "en": "You are on a road that ends at a T intersection without STOP or YIELD signs. A car is coming from your left on the through road. Who has the right-of-way?",
-      "de": "Du fährst auf einer Straße, die an einer T-Kreuzung ohne STOP- oder YIELD-Schilder endet. Von links kommt ein Auto auf der durchgehenden Straße. Wer hat Vorfahrt (right-of-way)?"
+      "en": "You are on a road that ends at a T intersection without STOP or YIELD signs. A car on the through road is coming from your left, going straight. Who has the right-of-way?",
+      "de": "Du fährst auf einer Straße, die an einer T-Kreuzung ohne STOP- oder YIELD-Schilder endet. Auf der durchgehenden Straße kommt von links ein Auto, das geradeaus fährt. Wer hat Vorfahrt (right-of-way)?"
     },
     "options": [
       { "en": "You, because the car is coming from your left", "de": "Du, weil das Auto von links kommt" },

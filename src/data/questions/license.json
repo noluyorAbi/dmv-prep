@@ -60,7 +60,7 @@
       { "en": "When you next renew your license", "de": "Erst bei der nächsten Verlängerung deines Führerscheins" }
     ],
     "answer": 0,
-    "explain": "Nach einem Umzug musst du der DMV deine neue Adresse innerhalb von 10 Tagen melden, online unter dmv.ca.gov/addresschange oder per Post; einen neuen Führerschein bekommst du dadurch nicht automatisch. Die 20 Tage gelten für etwas anderes: So lange hast du Zeit, ein Fahrzeug aus einem anderen Bundesstaat anzumelden, nachdem du in Kalifornien ansässig wirst oder hier eine Arbeit annimmst.",
+    "explain": "Nach einem Umzug musst du der DMV deine neue Adresse innerhalb von 10 Tagen melden (change of address), online unter dmv.ca.gov/addresschange oder per Post; einen neuen Führerschein bekommst du dadurch nicht automatisch. Die 20 Tage gelten für etwas anderes: So lange hast du Zeit, ein Fahrzeug aus einem anderen Bundesstaat anzumelden, nachdem du in Kalifornien ansässig geworden bist oder hier eine Arbeit angenommen hast.",
     "ref": { "section": "Section 4: Changing, Replacing, and Renewing Your Driver's License", "heading": "Change Your Address" }
   },
   {
@@ -92,7 +92,7 @@
       { "en": "20 days", "de": "20 Tage" }
     ],
     "answer": 2,
-    "explain": "Nachdem du in Kalifornien ansässig wirst oder hier eine Arbeit annimmst, hast du 20 Tage, um dein Fahrzeug anzumelden. Es muss die kalifornischen Anforderungen erfüllen, auch die Abgasvorschriften (emission controls), sonst kann die DMV es nicht zulassen.",
+    "explain": "Sobald du in Kalifornien ansässig wirst oder hier eine Arbeit annimmst, hast du 20 Tage Zeit, um dein Fahrzeug anzumelden. Es muss die kalifornischen Anforderungen erfüllen, auch die Abgasvorschriften (emission controls), sonst kann die DMV es nicht zulassen.",
     "ref": { "section": "Section 11: Vehicle Registration Requirements", "heading": "Out-of-State Vehicles" }
   },
   {

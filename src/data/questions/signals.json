@@ -121,7 +121,7 @@
     "options": [
       { "en": "Go, because the green light gives you the right-of-way", "de": "Fahren, weil Grün dir Vorfahrt gibt" },
       { "en": "Wait until the pedestrian has finished crossing", "de": "Warten, bis der Fußgänger ganz hinüber ist" },
-      { "en": "Drive around the pedestrian if there is room", "de": "Um den Fußgänger herumfahren, wenn Platz ist" }
+      { "en": "Go, because you reached the intersection before the pedestrian", "de": "Fahren, weil du vor dem Fußgänger an der Kreuzung warst" }
     ],
     "answer": 1,
     "explain": "Grün (green light) bedeutet GO, aber du musst trotzdem für jedes Fahrzeug, jeden Radfahrer und jeden Fußgänger anhalten, die noch auf der Kreuzung sind. Auch bei Grün haben Fußgänger Vorrang (right-of-way).",
@@ -152,7 +152,7 @@
     },
     "options": [
       { "en": "Go, because pedestrians may not be in the crosswalk anymore", "de": "Fahren, weil Fußgänger jetzt nicht mehr auf dem Überweg sein dürfen" },
-      { "en": "Drive slowly past the pedestrian if there is room", "de": "Langsam am Fußgänger vorbeifahren, wenn Platz ist" },
+      { "en": "Go, because a flashing DON'T WALK gives drivers the right-of-way", "de": "Fahren, weil ein blinkendes DON'T WALK Autofahrern Vorrang gibt" },
       { "en": "Yield to the pedestrian until they have finished crossing", "de": "Dem Fußgänger Vorrang lassen, bis er ganz hinüber ist" }
     ],
     "answer": 2,

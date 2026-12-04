@@ -57,10 +57,10 @@
     "options": [
       { "en": "Slow down gradually and do not use the brakes", "de": "Allmählich langsamer werden und nicht bremsen" },
       { "en": "Brake hard to stop as quickly as possible", "de": "Kräftig bremsen, um so schnell wie möglich anzuhalten" },
-      { "en": "Speed up so the tires cut through the water", "de": "Beschleunigen, damit sich die Reifen durch das Wasser schneiden" }
+      { "en": "Speed up so the tires cut through the water", "de": "Beschleunigen, damit die Reifen durch das Wasser schneiden" }
     ],
     "answer": 0,
-    "explain": "Beim Aquaplaning (hydroplaning) verlieren die Reifen jeden Kontakt zur Straße: allmählich langsamer werden und nicht bremsen, denn plötzliches Bremsen kann zum Kontrollverlust führen. Vorbeugen kannst du, indem du langsam fährst, stehendem Wasser ausweichst und langsamer wirst, wenn die Reifen plätschern (sloshing sounds).",
+    "explain": "Beim Aquaplaning (hydroplaning) verlieren die Reifen jeden Kontakt zur Straße: allmählich langsamer werden und nicht bremsen, denn plötzliches Bremsen kann zum Kontrollverlust führen. Vorbeugen kannst du, indem du langsam fährst, stehendem Wasser ausweichst und langsamer wirst, wenn du Plätschergeräusche (sloshing sounds) von den Reifen hörst.",
     "ref": { "section": "Section 8: Safe Driving", "heading": "Hydroplaning" }
   },
   {
@@ -156,7 +156,7 @@
       { "en": "Take your foot off the accelerator at once and steer quickly onto the shoulder", "de": "Sofort den Fuß vom Gas nehmen und schnell auf den Seitenstreifen lenken" }
     ],
     "answer": 0,
-    "explain": "Bei einem Reifenplatzer (tire blowout) hältst du das Lenkrad mit beiden Händen, hältst das Tempo, wenn möglich und sicher, und gehst dann langsam vom Gas. Plötzliches Bremsen oder abruptes Gaswegnehmen kann zum Kontrollverlust führen; erst wenn das Fahrzeug stabil ist, bremst du weiter ab und fährst an sicherer Stelle von der Straße.",
+    "explain": "Bei einem Reifenplatzer (tire blowout) hältst du das Lenkrad mit beiden Händen, behältst das Tempo bei, wenn möglich und sicher, und gehst dann langsam vom Gas. Plötzliches Bremsen oder abruptes Gaswegnehmen kann zum Kontrollverlust führen; erst wenn das Fahrzeug stabil ist, bremst du weiter ab und fährst an sicherer Stelle von der Straße.",
     "ref": { "section": "Section 8: Safe Driving", "heading": "Tire Blowout" }
   },
   {
@@ -172,7 +172,7 @@
       { "en": "Speed up and steer back quickly before you lose control", "de": "Beschleunigen und schnell zurücklenken, bevor du die Kontrolle verlierst" }
     ],
     "answer": 1,
-    "explain": "Kommen deine Räder von der Fahrbahn ab: Lenkrad fest halten, Fuß vom Gas, sanft bremsen, auf den Verkehr hinter dir achten und vorsichtig zurück auf die Fahrbahn lenken. Reißt du das Lenkrad zu kräftig herum, kannst du in den Gegenverkehr geraten.",
+    "explain": "Kommen deine Räder von der Fahrbahn ab (drift off the pavement): Lenkrad fest halten, Fuß vom Gas, sanft bremsen, auf den Verkehr hinter dir achten und vorsichtig zurück auf die Fahrbahn lenken. Reißt du das Lenkrad zu kräftig herum, kannst du in den Gegenverkehr geraten.",
     "ref": { "section": "Section 8: Safe Driving", "heading": "Driving Off the Pavement" }
   },
   {

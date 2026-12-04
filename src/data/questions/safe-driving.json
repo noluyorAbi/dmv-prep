@@ -76,7 +76,7 @@
       { "en": "Turn your whole body and the steering wheel toward that side", "de": "Den ganzen Oberkörper und das Lenkrad zu dieser Seite drehen" }
     ],
     "answer": 1,
-    "explain": "Tote Winkel siehst du weder beim Blick nach vorn noch in den Spiegeln. Prüfe sie mit einem Schulterblick durch das Seitenfenster und dreh nur den Kopf, nicht den Körper oder das Lenkrad: vor Spurwechsel, Abbiegen, Einfädeln, Rückwärtsfahren, Ausparken, Einparken, Anfahren vom Bordstein und Türöffnen. Den Verkehr hinter dir prüfst du oft mit Spiegeln und Kopfdrehung, etwa bevor du langsamer wirst, um Auffahrunfälle zu vermeiden.",
+    "explain": "Tote Winkel (blind spots) siehst du weder beim Blick nach vorn noch in den Spiegeln. Prüfe sie mit einem Schulterblick durch das Seitenfenster und dreh nur den Kopf, nicht den Körper oder das Lenkrad: vor Spurwechsel, Abbiegen, Einfädeln, Rückwärtsfahren, Ausparken, Einparken, Anfahren vom Bordstein und Türöffnen. Den Verkehr hinter dir prüfst du oft mit Spiegeln und Kopfdrehung, etwa bevor du langsamer wirst, um Auffahrunfälle zu vermeiden.",
     "ref": { "section": "Section 8: Safe Driving", "heading": "Blind Spots" }
   },
   {
@@ -124,7 +124,7 @@
       { "en": "One hand at the 12 o'clock position", "de": "Eine Hand auf der 12-Uhr-Position" }
     ],
     "answer": 0,
-    "explain": "Beim Push/Pull-Lenken liegen die Hände auf 9 und 3 Uhr oder 8 und 4 Uhr, bleiben auch beim Abbiegen dort und überkreuzen nie die Lenkradmitte. Hand-over-hand lenkst du beim langsamen Abbiegen, beim Parken oder um ein Schleudern abzufangen. Lenkst du beim Rückwärtsfahren mit einer Hand, um nach hinten zu schauen, liegt sie auf 12 Uhr.",
+    "explain": "Beim Lenken von Hand zu Hand (push/pull) liegen die Hände auf 9 und 3 Uhr oder 8 und 4 Uhr, bleiben auch beim Abbiegen dort und überkreuzen nie die Lenkradmitte. Übergreifend (hand-over-hand) lenkst du beim langsamen Abbiegen, beim Parken oder um ein Schleudern abzufangen. Lenkst du beim Rückwärtsfahren mit einer Hand, um nach hinten zu schauen, liegt sie auf 12 Uhr.",
     "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Hand-to-Hand Steering (Push/Pull)" }
   },
   {

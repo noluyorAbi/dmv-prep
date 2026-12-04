@@ -91,7 +91,6 @@ const names = Object.fromEntries(TOPICS.map((t) => [t.id, t.de]));
   const root = document.querySelector<HTMLElement>('[data-stats]')!;
   const ids = JSON.parse(root.dataset.ids!) as Record<string, string[]>;
   const names = JSON.parse(root.dataset.names!) as Record<string, string>;
-  const total = Number(root.dataset.total) || 0;
 
   function render() {
     const s = load();
