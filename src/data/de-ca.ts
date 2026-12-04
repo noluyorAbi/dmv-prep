@@ -147,8 +147,8 @@ export const CARDS: readonly DeCaCard[] = [
     },
     ca: {
       short: 'Vorrang auch ohne Markierung',
-      text: 'Fußgänger haben Vorrang in markierten und unmarkierten Überwegen (<span lang="en">marked or unmarked crosswalks</span>). Nicht jeder Überweg ist markiert. Gibt es eine Haltelinie (<span lang="en">limit line</span>), hältst du dort.',
-      refs: [hb(S7, 'Crosswalks', 'laws-and-rules-of-the-road')],
+      text: 'Fußgänger haben Vorrang in markierten und unmarkierten Überwegen (<span lang="en">marked or unmarked crosswalks</span>). Nicht jeder Überweg ist markiert. Gibt es eine Haltelinie (<span lang="en">limit line</span>), hältst du dort. Hält ein Auto vor einem Überweg, überholst du es nicht: Es kann einen Fußgänger verdecken.',
+      refs: [hb(S7, 'Crosswalks', 'laws-and-rules-of-the-road'), hb(S7, 'Pedestrians', 'laws-and-rules-of-the-road')],
     },
     tip: 'Ein Überweg kann auch ohne weiße Streifen da sein. Wer darin geht, hat Vorrang.',
     questions: ['row-08', 'row-09'],
@@ -207,7 +207,7 @@ export const CARDS: readonly DeCaCard[] = [
     },
     ca: {
       short: 'Vorher in den Radstreifen',
-      text: 'Vor dem Rechtsabbiegen fährst du höchstens 200 Fuß (ca. 60 m) vor dem Abbiegen in den Radstreifen (<span lang="en">bike lane</span>), hinter Radfahrern und erst nach dem Blick in den toten Winkel.',
+      text: 'Zum Rechtsabbiegen fährst du höchstens 200 Fuß (ca. 60 m) vorher in den Radstreifen (<span lang="en">bike lane</span>), hinter Radfahrern und erst nach dem Blick in den toten Winkel.',
       refs: [hb(S6, 'Right Turns', 'navigating-the-roads'), hb(S7, 'Passing a Bicyclist', 'laws-and-rules-of-the-road-cont1')],
     },
     tip: 'Beim Rechtsabbiegen: blinken, Schulterblick, höchstens 200 Fuß vorher hinter dem Radfahrer in den Radstreifen, dann abbiegen.',
@@ -286,7 +286,7 @@ export const CARDS: readonly DeCaCard[] = [
     },
     ca: {
       short: 'Gleiches Prinzip',
-      text: 'Der Verkehr auf dem Highway hat Vorrang. Auf der Auffahrt (<span lang="en">on-ramp</span>) bringst du dein Auto auf oder nahe an das Tempo des Verkehrs und fädelst ein, sobald es sicher ist. Anhalten nur, wenn es absolut nötig ist. Fährt jemand auf, machst du ihm Platz, auch wenn du Vorfahrt hast.',
+      text: 'Der Verkehr auf dem Highway hat Vorrang. Auf der Auffahrt (<span lang="en">on-ramp</span>) bringst du dein Auto auf oder nahe an das Tempo des Verkehrs und fädelst ein, sobald es sicher ist. Anhalten nur, wenn es absolut nötig ist. Bist du schon auf dem Highway, machst du Autos auf der Auffahrt Platz, auch wenn du Vorrang hast.',
       refs: [hb(S6, 'Merging', 'navigating-the-roads'), hb(S8, 'Know What is At Your Side', 'safe-driving')],
     },
     tip: 'Wie zu Hause: auf der Auffahrt beschleunigen, Lücke suchen, einfädeln. Stehen bleiben nur im Notfall.',
@@ -329,7 +329,7 @@ export const CARDS: readonly DeCaCard[] = [
       text: 'Mindestens 3 Fuß Abstand zum Radfahrer. Geht das nicht, überholst du erst, wenn genug Platz ist.',
       refs: [hb(S7, 'Passing a Bicyclist', 'laws-and-rules-of-the-road-cont1')],
     },
-    tip: 'Im Test ist die Zahl 3 feet gefragt. Mehr Abstand darfst du natürlich immer lassen.',
+    tip: 'Im Test ist die Zahl 3 feet gefragt. Mehr Abstand darfst du natürlich immer lassen.',
     questions: ['shr-09'],
   },
 
@@ -444,15 +444,15 @@ export const CARDS: readonly DeCaCard[] = [
     kind: 'anders',
     de: {
       short: '0,5 Promille, Probezeit und unter 21: Alkoholverbot',
-      text: 'Ab 0,5 Promille (0.05 %) Blutalkohol ist Fahren eine Ordnungswidrigkeit. In der Probezeit und unter 21 Jahren gilt ein Alkoholverbot.',
+      text: 'Ab 0,5 Promille (0.05 %) Blutalkohol ist Fahren eine Ordnungswidrigkeit. In der Probezeit und unter 21 Jahren gilt ein Alkoholverbot.',
       refs: [stvg('§ 24a Abs. 1 StVG', '__24a'), stvg('§ 24c Abs. 1 StVG', '__24c')],
     },
     ca: {
-      short: '0.08 %, unter 21: 0.01 %',
-      text: 'Ab 21 Jahren gilt 0.08 % (0,8 Promille), unter 21 schon 0.01 % (0,1 Promille). Auch darunter ist Fahren nicht sicher, und wer beeinträchtigt ist, kann auch ohne BAC-Messung wegen DUI verurteilt werden.',
+      short: '0.08 %, unter 21: 0.01 %',
+      text: 'Ab 21 Jahren gilt 0.08 % (0,8 Promille), unter 21 schon 0.01 % (0,1 Promille). Auch darunter ist Fahren nicht sicher, und wer beeinträchtigt ist, kann auch ohne BAC-Messung wegen DUI verurteilt werden.',
       refs: [hb(S9, 'Blood Alcohol Concentration (BAC) Limits', 'alcohol-and-drugs')],
     },
-    tip: 'Achtung Einheit: In den USA steht der Wert in Prozent. 0.08 % sind 0,8 Promille, nicht 0,08.',
+    tip: 'Achtung Einheit: In den USA steht der Wert in Prozent. 0.08 % sind 0,8 Promille, nicht 0,08.',
     questions: ['alc-02', 'alc-03'],
   },
   {

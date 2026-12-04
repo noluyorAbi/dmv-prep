@@ -123,9 +123,9 @@ function rightOnRed(s: number): string {
 
   // pedestrian on the south crosswalk, walking east with the green cross traffic
   const pt = span(s, 1.1, 4.1);
-  const px = lerp(258, 476, pt);
-  const pOp = span(s, 1.1, 1.3) - span(s, 4.0, 4.25);
-  if (pOp > 0) b += person(px, 436, 90, '#6d4fc2', P.skin[1]!, s * 1.7, false, pOp);
+  const px = lerp(258, 430, pt);
+  const pOp = span(s, 1.1, 1.3) - span(s, 3.85, 4.1);
+  if (pOp > 0) b += person(px, 436, 90, '#6d4fc2', P.skin[1]!, s * 1.7, false, pOp, 1.5);
 
   // cross traffic with green
   const cx = -50 + 420 * (s - 2.35);
@@ -144,8 +144,8 @@ function rightOnRed(s: number): string {
     b += car(x, y, a, { color: P.you, blink: s > 0.4 && s < 6 ? 'right' : undefined, lit: blink(s), brake: waiting, settle: span(s, 1.5, 1.75) });
     b += tag(x, y + 66, 'Du', P.you, 1 - span(s, 4.55, 4.9), L);
   }
-  b += tag(314, 500, 'Halt', P.red, span(s, 1.55, 1.85) - span(s, 2.6, 2.9), L);
-  b += mark(330, 500, 'wait', span(s, 2.75, 3.05) - span(s, 4.1, 4.4), 26);
+  b += tag(314, 500, 'Halt', P.red, span(s, 1.55, 1.85) - span(s, 2.55, 2.8), L);
+  b += mark(330, 500, 'wait', span(s, 2.8, 3.1) - span(s, 4.1, 4.4), 26);
   return svg(S, S, b);
 }
 
@@ -426,7 +426,7 @@ function hov(): string {
   b += dashedH(300, 470, 101.5, P.line, 18, 14, 4);
   b += dashedH(0, W, 166, P.line) + dashedH(12, W, 230, P.line);
   b += diamond(140, 70) + diamond(620, 70);
-  b += car(400, 70, 90, { color: P.mint, people: 2 }) + tag(470, 70, '2+', P.green, 1, 1.6);
+  b += car(400, 70, 90, { color: P.mint, people: 2 }) + tag(470, 70, '2+', P.green, 1, 1.85);
   b += car(230, 134, 90, { color: P.coral, people: 1 });
   b += car(560, 198, 90, { color: P.butter, people: 1 }) + car(90, 262, 90, { color: P.lilac, people: 1 });
   b += tree(80, 308, 0);
@@ -482,7 +482,7 @@ export const SCENES: Record<SceneId, Scene> = {
     deAlt: 'Rechts abbiegen in Deutschland: Du bleibst in deiner Spur und lässt den Radfahrer geradeaus durchfahren.',
     caAlt: 'Rechts abbiegen in Kalifornien: Du fährst hinter dem Radfahrer in den Radstreifen und biegst von dort ab.',
     deCaption: 'In deiner Spur bleiben, den Radfahrer geradeaus durchlassen, dann abbiegen.',
-    caCaption: 'Höchstens 200 Fuß vorher hinter dem Radfahrer in den Radstreifen, dann abbiegen.',
+    caCaption: 'Höchstens 200 Fuß vorher hinter dem Radfahrer in den Radstreifen, dann abbiegen.',
   },
   curbs: {
     kind: 'still', w: 720, h: 330, render: curbs,

@@ -354,21 +354,21 @@
     "id": "row-13",
     "topic": "right-of-way",
     "q": {
-      "en": "At an intersection with STOP signs on all four corners, a car on your left arrived and stopped before you. Who goes first?",
-      "de": "An einer Kreuzung mit STOP-Schildern an allen vier Ecken ist ein Auto links von dir vor dir angekommen und hat angehalten. Wer fährt zuerst?"
+      "en": "At an intersection with STOP signs on all four corners, a car on your left arrived and stopped before you did. Who goes first?",
+      "de": "An einer Kreuzung mit STOP-Schildern an allen vier Ecken hat das Auto links von dir schon vor dir angehalten. Wer fährt zuerst?"
     },
     "options": [
       {
-        "en": "The car on your left, because it arrived first",
-        "de": "Das Auto links von dir, weil es zuerst angekommen ist"
+        "en": "The car on your left",
+        "de": "Das Auto links von dir"
       },
       {
         "en": "You, because you are on its right",
         "de": "Du, weil du von rechts kommst"
       },
       {
-        "en": "Whoever starts moving first",
-        "de": "Wer zuerst losfährt"
+        "en": "You, if you are going straight",
+        "de": "Du, wenn du geradeaus fährst"
       }
     ],
     "answer": 0,

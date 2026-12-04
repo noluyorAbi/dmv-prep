@@ -36,13 +36,13 @@ const img = (name: string) => `/media/scenes/${name}.svg`;
       <div class="compare__grid">
         <div class="compare__panel">
           <p class="compare__who"><span class="cc cc--de" aria-hidden="true">D</span>Deutschland</p>
-          <img src={img(`${id}-de`)} alt={sc.deAlt} width={sc.w} height={sc.h} loading="lazy" decoding="async" />
-          <p class="compare__cap">{sc.deCaption}</p>
+          <img src={img(`${id}-de`)} alt={sc.deAlt} width={sc.w} height={sc.h} loading="lazy" decoding="async" aria-describedby={`cap-${id}-de`} />
+          <p class="compare__cap" id={`cap-${id}-de`}>{sc.deCaption}</p>
         </div>
         <div class="compare__panel compare__panel--ca">
           <p class="compare__who"><span class="cc cc--ca" aria-hidden="true">CA</span>Kalifornien</p>
-          <img src={img(`${id}-ca`)} alt={sc.caAlt} width={sc.w} height={sc.h} loading="lazy" decoding="async" />
-          <p class="compare__cap">{sc.caCaption}</p>
+          <img src={img(`${id}-ca`)} alt={sc.caAlt} width={sc.w} height={sc.h} loading="lazy" decoding="async" aria-describedby={`cap-${id}-ca`} />
+          <p class="compare__cap" id={`cap-${id}-ca`}>{sc.caCaption}</p>
         </div>
       </div>
       <figcaption class="compare__fig">Dieselbe Situation, einmal nach deutscher und einmal nach kalifornischer Regel.</figcaption>
