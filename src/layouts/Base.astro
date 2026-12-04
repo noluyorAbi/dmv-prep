@@ -345,15 +345,15 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
     }
   }
 
-  .icon--sun {
+  .icon-btn :global(.icon--sun) {
     display: none;
   }
 
-  :global([data-theme='dark']) .icon--sun {
+  :global([data-theme='dark']) .icon-btn :global(.icon--sun) {
     display: block;
   }
 
-  :global([data-theme='dark']) .icon--moon {
+  :global([data-theme='dark']) .icon-btn :global(.icon--moon) {
     display: none;
   }
 
@@ -613,7 +613,7 @@ const repoUrl = 'https://github.com/noluyorAbi/dmv-prep';
   }
 
   .site-footer__inner {
-    max-width: var(--wide);
+    max-width: calc(var(--wide) - 2 * var(--pad));
     margin: 0 auto;
     display: flex;
     flex-direction: column;

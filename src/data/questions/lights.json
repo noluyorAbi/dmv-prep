@@ -76,7 +76,7 @@
       { "en": "Look toward the right edge of your lane", "de": "Zum rechten Rand deiner Spur schauen" }
     ],
     "answer": 2,
-    "explain": "Ist das Licht des Gegenverkehrs zu hell, schaust du nicht hinein, sondern zum rechten Rand deiner Spur (right edge of your lane) und behältst das andere Fahrzeug aus dem Augenwinkel im Blick. Reagiere nicht mit deinem eigenen Fernlicht, das macht die Sicht für euch beide schlechter.",
+    "explain": "Ist das Licht des Gegenverkehrs zu hell, schaust du nicht hinein, sondern zum rechten Rand deiner Spur (right edge of your lane) und behältst das andere Fahrzeug aus dem Augenwinkel im Blick. Reagiere nicht mit deinem eigenen Fernlicht, das macht die Sicht für euch beide schlechter. Kommt dir ein Fahrzeug mit nur einem Licht entgegen, fahr so weit rechts wie möglich; es kann ein Radfahrer, ein Motorradfahrer oder ein Auto mit ausgefallenem Scheinwerfer sein.",
     "ref": { "section": "Section 8: Safe Driving", "heading": "Darkness" }
   },
   {
@@ -108,7 +108,7 @@
       { "en": "As you start to move into the new lane", "de": "Erst wenn du beginnst, in die neue Spur zu ziehen" }
     ],
     "answer": 1,
-    "explain": "Vor einem Spurwechsel auf dem Freeway blinkst du mindestens fünf Sekunden vorher (signal), auch wenn du keine anderen Fahrzeuge siehst. Vor dem Abbiegen blinkst du mindestens 100 Fuß (ca. 30 m) vorher; blinken musst du auch, bevor du an den Bordstein heranfährst oder von dort losfährst. Funktionieren die Blinker nicht oder macht helles Sonnenlicht sie schwer sichtbar, nutzt du Handzeichen (hand-and-arm signals).",
+    "explain": "Vor einem Spurwechsel auf dem Freeway blinkst du mindestens fünf Sekunden vorher (signal), auch wenn du keine anderen Fahrzeuge siehst. Blinken musst du auch vor jedem anderen Spurwechsel und bevor du an den Bordstein heranfährst oder von dort losfährst. Funktionieren die Blinker nicht oder macht helles Sonnenlicht sie schwer sichtbar, nutzt du Handzeichen (hand-and-arm signals).",
     "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Signaling" }
   },
   {

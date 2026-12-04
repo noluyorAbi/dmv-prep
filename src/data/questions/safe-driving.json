@@ -1,0 +1,146 @@
+[
+  {
+    "id": "sfd-01",
+    "topic": "safe-driving",
+    "q": {
+      "en": "How far ahead of your vehicle should you scan the road?",
+      "de": "Wie weit vor deinem Fahrzeug solltest du die Straße im Blick haben (scan)?"
+    },
+    "options": [
+      { "en": "At least 10 seconds ahead", "de": "Mindestens 10 Sekunden voraus" },
+      { "en": "About 3 seconds ahead", "de": "Etwa 3 Sekunden voraus" },
+      { "en": "Only as far as the vehicle directly in front of you", "de": "Nur bis zum Fahrzeug direkt vor dir" }
+    ],
+    "answer": 0,
+    "explain": "Halte die Augen in Bewegung und schau mindestens 10 Sekunden voraus (scan at least 10 seconds ahead), damit du Zeit zum Reagieren hast und Manöver in letzter Sekunde vermeidest. Die 3 Sekunden gehören zur Abstandsregel (three-second rule), nicht zum Vorausschauen.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Scan Your Surroundings" }
+  },
+  {
+    "id": "sfd-02",
+    "topic": "safe-driving",
+    "q": {
+      "en": "The car ahead of you passes a road sign. You start counting and reach the same sign before you finish counting three seconds. What does this mean?",
+      "de": "Das Auto vor dir passiert ein Verkehrsschild. Du beginnst zu zählen und erreichst dasselbe Schild, bevor du bis drei Sekunden gezählt hast. Was bedeutet das?"
+    },
+    "options": [
+      { "en": "You are keeping a safe following distance", "de": "Du hältst einen sicheren Abstand" },
+      { "en": "You are following too closely", "de": "Du fährst zu dicht auf" },
+      { "en": "You should speed up to keep up with traffic", "de": "Du solltest schneller fahren, um mit dem Verkehr mitzuhalten" }
+    ],
+    "answer": 1,
+    "explain": "Drei-Sekunden-Regel (three-second rule): Passiert das Fahrzeug vor dir einen festen Punkt, etwa ein Schild, zählst du drei Sekunden. Erreichst du den Punkt, bevor du fertig gezählt hast, fährst du zu dicht auf (following too closely) und solltest mehr Abstand lassen.",
+    "ref": { "section": "Section 14: Glossary", "heading": "Section 14: Glossary" }
+  },
+  {
+    "id": "sfd-03",
+    "topic": "safe-driving",
+    "q": {
+      "en": "A driver behind you is following too closely (tailgating). What should you do?",
+      "de": "Ein Fahrer hinter dir fährt zu dicht auf (tailgating). Was tust du?"
+    },
+    "options": [
+      { "en": "Brake suddenly to warn the driver", "de": "Plötzlich bremsen, um den Fahrer zu warnen" },
+      { "en": "Speed up to get away from the driver", "de": "Schneller fahren, um von ihm wegzukommen" },
+      { "en": "Allow more space ahead, keep your course and speed, and merge right when safe so the driver can pass", "de": "Mehr Abstand nach vorn lassen, Kurs und Tempo halten und nach rechts wechseln, sobald es sicher ist, damit er überholen kann" }
+    ],
+    "answer": 2,
+    "explain": "Fährt dir jemand zu dicht auf (tailgater), vergrößere den Abstand nach vorn, halte Kurs und Tempo und wechsle nach rechts, sobald es sicher ist, damit er überholen kann. Mehr Abstand nach vorn brauchst du auch hinter Motorradfahrern auf Metallflächen wie Brückengittern oder Schienen und auf Schotter (gravel).",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Tailgating (Following Too Closely)" }
+  },
+  {
+    "id": "sfd-04",
+    "topic": "safe-driving",
+    "q": {
+      "en": "Another vehicle merges into your lane too closely in front of you. What should you do?",
+      "de": "Ein anderes Fahrzeug schert zu knapp vor dir in deine Spur ein. Was tust du?"
+    },
+    "options": [
+      { "en": "Take your foot off the accelerator", "de": "Den Fuß vom Gas nehmen" },
+      { "en": "Speed up and pass it right away", "de": "Beschleunigen und es sofort überholen" },
+      { "en": "Stay close behind it so no other car can cut in", "de": "Dicht dahinter bleiben, damit kein weiteres Auto einschert" }
+    ],
+    "answer": 0,
+    "explain": "Schert jemand zu knapp vor dir ein, nimm den Fuß vom Gas (take your foot off the accelerator). So entsteht wieder Abstand zwischen dir und dem Fahrzeug vor dir.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Tailgating (Following Too Closely)" }
+  },
+  {
+    "id": "sfd-05",
+    "topic": "safe-driving",
+    "q": {
+      "en": "On most vehicles, the blind spots are at the sides, slightly behind the driver. How should you check them?",
+      "de": "Bei den meisten Fahrzeugen liegen die toten Winkel (blind spots) seitlich, leicht hinter dem Fahrer. Wie prüfst du sie?"
+    },
+    "options": [
+      { "en": "Use only your rearview and side mirrors", "de": "Nur Innen- und Außenspiegel benutzen" },
+      { "en": "Look over your shoulder out of the side window, turning only your head", "de": "Über die Schulter durch das Seitenfenster schauen und dabei nur den Kopf drehen" },
+      { "en": "Turn your whole body and the steering wheel toward that side", "de": "Den ganzen Oberkörper und das Lenkrad zu dieser Seite drehen" }
+    ],
+    "answer": 1,
+    "explain": "Tote Winkel siehst du weder beim Blick nach vorn noch in den Spiegeln. Prüfe sie mit einem Schulterblick durch das Seitenfenster und dreh nur den Kopf, nicht den Körper oder das Lenkrad: vor Spurwechsel, Abbiegen, Einfädeln, Rückwärtsfahren, Ausparken, Einparken, Anfahren vom Bordstein und Türöffnen. Den Verkehr hinter dir prüfst du oft mit Spiegeln und Kopfdrehung, etwa bevor du langsamer wirst, um Auffahrunfälle zu vermeiden.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Blind Spots" }
+  },
+  {
+    "id": "sfd-06",
+    "topic": "safe-driving",
+    "q": {
+      "en": "Which of these helps you keep enough space to the sides of your vehicle?",
+      "de": "Was davon hilft dir, seitlich genug Platz um dein Fahrzeug zu behalten?"
+    },
+    "options": [
+      { "en": "Stay in another driver's blind spot until you are ready to pass", "de": "Im toten Winkel eines anderen Fahrers bleiben, bis du überholen willst" },
+      { "en": "Drive close to parked cars to give oncoming traffic more room", "de": "Nah an geparkten Autos fahren, um dem Gegenverkehr mehr Platz zu lassen" },
+      { "en": "Avoid driving directly alongside other vehicles", "de": "Nicht direkt neben anderen Fahrzeugen herfahren" }
+    ],
+    "answer": 2,
+    "explain": "Damit du seitlich genug Platz zum Ausweichen hast: nicht direkt neben anderen Fahrzeugen herfahren, nicht im toten Winkel eines anderen Fahrers bleiben und Abstand zu geparkten Autos halten. Mach außerdem Platz für Fahrzeuge, die auf den Freeway auffahren, auch wenn du Vorfahrt (right-of-way) hast.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Know What is At Your Side" }
+  },
+  {
+    "id": "sfd-07",
+    "topic": "safe-driving",
+    "q": {
+      "en": "On a two-lane road, a car is coming toward you on the left and a bicyclist is riding ahead of you on the right. What should you do?",
+      "de": "Auf einer zweispurigen Straße kommt dir links ein Auto entgegen, und rechts vor dir fährt ein Radfahrer. Was tust du?"
+    },
+    "options": [
+      { "en": "Speed up and pass the bicyclist before the car arrives", "de": "Beschleunigen und den Radfahrer überholen, bevor das Auto da ist" },
+      { "en": "Slow down, let the car pass, then pass the bicyclist with plenty of space", "de": "Langsamer werden, das Auto vorbeilassen und dann den Radfahrer mit viel Abstand überholen" },
+      { "en": "Drive between the car and the bicyclist at your current speed", "de": "Mit unverändertem Tempo zwischen Auto und Radfahrer hindurchfahren" }
+    ],
+    "answer": 1,
+    "explain": "Nimm eine Gefahr nach der anderen (take one danger at a time): langsamer werden, den Gegenverkehr vorbeilassen und dann mit viel Abstand, mindestens 3 Fuß (ca. 0,9 m), am Radfahrer vorbeifahren. Ist eine Gefahr größer als die andere, gib ihr mehr Platz.",
+    "ref": { "section": "Section 8: Safe Driving", "heading": "Choose Between Hazards" }
+  },
+  {
+    "id": "sfd-08",
+    "topic": "safe-driving",
+    "q": {
+      "en": "Where should your hands be on the steering wheel when you use hand-to-hand (push/pull) steering?",
+      "de": "Wo sollten deine Hände beim Hand-to-Hand-Lenken (push/pull) am Lenkrad sein?"
+    },
+    "options": [
+      { "en": "At 9 and 3 o'clock or 8 and 4 o'clock", "de": "Auf 9 und 3 Uhr oder auf 8 und 4 Uhr" },
+      { "en": "At 10 and 2 o'clock, crossing your hands over the middle when you turn", "de": "Auf 10 und 2 Uhr, beim Abbiegen über der Lenkradmitte überkreuzt" },
+      { "en": "One hand at the 12 o'clock position", "de": "Eine Hand auf der 12-Uhr-Position" }
+    ],
+    "answer": 0,
+    "explain": "Beim Push/Pull-Lenken liegen die Hände auf 9 und 3 Uhr oder 8 und 4 Uhr, bleiben auch beim Abbiegen dort und überkreuzen nie die Lenkradmitte. Hand-over-hand lenkst du beim langsamen Abbiegen, beim Parken oder um ein Schleudern abzufangen. Lenkst du beim Rückwärtsfahren mit einer Hand, um nach hinten zu schauen, liegt sie auf 12 Uhr.",
+    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Hand-to-Hand Steering (Push/Pull)" }
+  },
+  {
+    "id": "sfd-09",
+    "topic": "safe-driving",
+    "q": {
+      "en": "Which statement about your health and driving is true?",
+      "de": "Welche Aussage über Gesundheit und Autofahren ist richtig?"
+    },
+    "options": [
+      { "en": "Fatigue shortens your reaction time to hazards", "de": "Müdigkeit verkürzt deine Reaktionszeit auf Gefahren" },
+      { "en": "Physicians report conditions such as lapse of consciousness only for patients age 70 or older", "de": "Ärzte melden Erkrankungen wie Bewusstseinsverlust nur bei Patienten ab 70 Jahren" },
+      { "en": "It is your responsibility to know the effects of the medications you take", "de": "Du bist selbst dafür verantwortlich, die Wirkung deiner Medikamente zu kennen" }
+    ],
+    "answer": 2,
+    "explain": "Verschreibungspflichtige und frei verkäufliche Medikamente (over-the-counter) können dein Fahren unsicher machen, deshalb musst du ihre Wirkung kennen. Müdigkeit (fatigue) beeinträchtigt die Sicht und verlängert die Reaktionszeit. Ärzte müssen der DMV Patienten ab 14 Jahren mit Erkrankungen wie Bewusstseinsverlust (lapse of consciousness) melden.",
+    "ref": { "section": "Section 5: An Introduction to Driving", "heading": "Section 5: An Introduction to Driving" }
+  }
+]
